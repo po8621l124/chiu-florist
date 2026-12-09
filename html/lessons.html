@@ -81,6 +81,7 @@
 .chl_d{position: relative;z-index: 1;padding: calc(var(--pdy) * 1.2) var(--pdx);background: var(--color-dark);overflow: hidden;}
 .chl_d::before{content: '';position: absolute;inset: 0;z-index: -1;background: radial-gradient(circle at 15% 50%, rgba(180,141,85,.16) 0%, rgba(180,141,85,0) 55%);}
 .chl_d01{display: flex;justify-content: space-between;align-items: center;gap: 50px;max-width: 1400px;width: 100%;margin: auto;}
+.chl_d01 + .chl_d01{margin-top: calc(var(--pdy) * .8);}   /* 多筆合作紀錄的間距 */
 .chl_d01_l{flex: 0 1 640px;}
 .chl_d01_l figure{aspect-ratio: 16 / 9;overflow: hidden;max-width: 640px;}
 .chl_d01_l figure img{width: 100%;height: 100%;object-fit: cover;}
@@ -261,21 +262,17 @@
         </div>
     </section>
 
-    <section class="chl_d" id="collab">
+    <section class="chl_d" id="collab"><!--collab:list-->
         <div class="chl_d01">
             <div class="chl_d01_l">
-                <figure data-animate-in="fadeIn"><img src="../image/chiu/w_persia.webp" srcset="../image/chiu/480/w_persia.webp 480w, ../image/chiu/960/w_persia.webp 960w, ../image/chiu/w_persia.webp 2000w" sizes="(max-width: 768px) 100vw, 50vw" alt="希拉茲的秋光｜波斯色調花藝課程作品" class="anima_blur" loading="lazy"></figure>
+                <figure data-animate-in="fadeIn"><img src="../image/chiu/w_persia.webp" srcset="../image/chiu/480/w_persia.webp 480w, ../image/chiu/960/w_persia.webp 960w, ../image/chiu/w_persia.webp 2000w" sizes="(max-width: 768px) 100vw, 50vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="希拉茲的秋光｜波斯色調花藝課程作品" width="2000" height="1125" class="anima_blur" loading="lazy"></figure>
             </div>
             <article class="chl_d01_r" data-animate-in="right">
                 <b>合作課程紀錄</b>
                 <h3>希拉茲的秋光｜波斯色調</h3>
                 <p>Autumn Light of Shiraz</p>
                 <p class="chl_d_desc">與 Arsham 皇家波斯地毯合作的品牌花藝課程。將波斯粉紅寺流動的光影美學，和地毯沉穩內斂的織品底蘊，揉合成秋天最迷人的浪漫——用微醺的紅褐、煙燻粉紫與秋日花材來對話。</p>
-                <dl>
-                    <dt>合作品牌</dt><dd>Arsham 皇家波斯地毯</dd>
-                    <dt>課程時間</dt><dd>2026 秋季</dd>
-                    <dt>課程形式</dt><dd>品牌合作・預約制</dd>
-                </dl>
+                <dl><dt>合作品牌</dt><dd>Arsham 皇家波斯地毯</dd><dt>課程時間</dt><dd>2026 秋季</dd><dt>課程形式</dt><dd>品牌合作・預約制</dd></dl>
                 <p class="chl_d_note">品牌合作課程同樣採預約制，歡迎私訊洽談。</p>
                 <div class="ch_btns">
                     <a class="ch_btn fill" href="https://www.instagram.com/chiu.florist/" target="_blank" rel="noopener"><span>私訊洽談合作</span><i></i></a>
@@ -283,7 +280,7 @@
                 </div>
             </article>
         </div>
-    </section>
+    <!--/collab:list--></section>
 
     <section class="chl_e">
         <div class="chl_e01">
@@ -306,7 +303,8 @@
                 <div class="ch_en">FAQ</div>
                 <h2>常見問題</h2>
             </div>
-            <div class="QA_function">
+            <!-- 常見問題、合作課程紀錄由 .github/scripts/render_pages.py 依 data/ 自動產生，不要手動改標記之間的內容 -->
+            <div class="QA_function"><!--faq:list-->
                 <dl data-animate-in="up">
                     <dt><button type="button" aria-expanded="false"><b>Q1</b><span>課程有公開報名嗎？</span><i></i></button></dt>
                     <dd><p>課程皆採預約包班，不對外公開招生。歡迎透過 Instagram 或 Facebook 私訊告訴我們你的需求，我們再為你安排。</p></dd>
@@ -323,7 +321,7 @@
                     <dt><button type="button" aria-expanded="false"><b>Q4</b><span>完成的作品可以帶回家嗎？</span><i></i></button></dt>
                     <dd><p>可以，課程中完成的作品都可以帶回家，我們也會提供花材照顧的小建議。</p></dd>
                 </dl>
-            </div>
+            <!--/faq:list--></div>
         </div>
     </section>
 

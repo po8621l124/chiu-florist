@@ -5,8 +5,8 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>CHIU.FLORIST｜台中花藝・訂製花禮・婚禮佈置・空間軟裝・花藝課程</title>
-	<!-- 檔期開關：早鳥 11/22 截止（is-eb-end）、最後取件 12/12 後本季結束（is-season-end）。改日期只要改這裡 -->
-	<script>(function(){var n=Date.now(),c=document.documentElement.classList;if(n>Date.parse('2026-11-22T23:59:59+08:00'))c.add('is-eb-end');if(n>Date.parse('2026-12-12T23:59:59+08:00'))c.add('is-season-end');})();</script>
+	<!-- 檔期開關：依 data/festival.json 的日期自動產生（後台「聖誕預購」修改） -->
+	<!--fest:switch--><script>(function(){var n=Date.now(),c=document.documentElement.classList;if(n>Date.parse('2026-11-22T23:59:59+08:00'))c.add('is-eb-end');if(n>Date.parse('2026-12-12T23:59:59+08:00'))c.add('is-season-end');})();</script><!--/fest:switch-->
 	<!-- Google Analytics (GA4) -->
 	<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-TN85Y7GN7T');
 	window.addEventListener('load', function () { setTimeout(function () { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TN85Y7GN7T'; document.head.appendChild(s); }, 2000); });</script>
@@ -370,21 +370,22 @@
         </div>
     </section>
 
+    <!--fest:home_hide--><!--/fest:home_hide-->
     <section class="chi_e">
         <div class="chi_e01">
             <div class="chi_e01_head">
                 <div>
                     <div class="ch_title whi" data-animate-in="left">
                         <div class="ch_en">Christmas Collection</div>
-                        <h2>2026 聖誕花禮預購</h2>
+                        <h2><!--fest:year-->2026<!--/fest:year--> 聖誕花禮預購</h2>
                     </div>
-                    <div class="chi_e_badge" data-animate-in="up"><span class="eb-on">11/22（日）前預訂</span><b class="eb-on">單件 9.5 折・2 件 9 折</b><b class="eb-off season-on">早鳥優惠已截止</b><span class="eb-off season-on">預購狀況請私訊詢問</span><b class="season-off">本季預購已結束</b><span class="season-off">感謝大家的支持</span></div>
+                    <div class="chi_e_badge" data-animate-in="up"><span class="eb-on"><!--fest:eb_label-->11/22（日）前預訂<!--/fest:eb_label--></span><b class="eb-on"><!--fest:discount-->單件 9.5 折・2 件 9 折<!--/fest:discount--></b><b class="eb-off season-on">早鳥優惠已截止</b><span class="eb-off season-on">預購狀況請私訊詢問</span><b class="season-off">本季預購已結束</b><span class="season-off">感謝大家的支持</span></div>
                 </div>
-                <p data-animate-in="up">當冬夜微光點亮，我們在深綠松柏間，<span class="ch_s">綴上一抹高訂的珠光。</span>這不單是一份花禮，<span class="ch_s">更是獻給冬夜的光影情書，</span><span class="ch_s">為你靜靜典藏一整季的璀璨與閃耀。</span></p>
+                <p data-animate-in="up"><!--fest:lead--><span class="ch_s">當冬夜微光點亮，我們在深綠松柏間，</span><span class="ch_s">綴上一抹高訂的珠光。</span><span class="ch_s">這不單是一份花禮，</span><span class="ch_s">更是獻給冬夜的光影情書，</span><span class="ch_s">為你靜靜典藏一整季的璀璨與閃耀。</span><!--/fest:lead--></p>
             </div>
-            <ul class="chi_e02">
+            <ul class="chi_e02"><!--fest:home_cards-->
                 <li data-animate-in="up" data-tilt>
-                    <figure><img src="../image/chiu/w_xmas_tree.webp" srcset="../image/chiu/480/w_xmas_tree.webp 480w, ../image/chiu/960/w_xmas_tree.webp 960w, ../image/chiu/w_xmas_tree.webp 3044w" sizes="(max-width: 1024px) 85vw, 33vw" alt="《珍珠星序 Astro Pearl》聖誕花禮" width="3044" height="1714" loading="lazy"></figure>
+                    <figure><img src="../image/chiu/w_xmas_tree.webp" srcset="../image/chiu/480/w_xmas_tree.webp 480w, ../image/chiu/960/w_xmas_tree.webp 960w, ../image/chiu/w_xmas_tree.webp 2000w" sizes="(max-width: 1024px) 85vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="《珍珠星序 Astro Pearl》聖誕花禮" width="2000" height="1126" loading="lazy"></figure>
                     <div class="chi_e02_txt">
                         <b>聖誕樹花禮</b>
                         <h3>《 珍珠星序 》<em>Astro Pearl</em></h3>
@@ -396,7 +397,7 @@
                     </div>
                 </li>
                 <li data-animate-in="up" data-tilt>
-                    <figure><img src="../image/chiu/w_xmas_opera.webp" srcset="../image/chiu/480/w_xmas_opera.webp 480w, ../image/chiu/960/w_xmas_opera.webp 960w, ../image/chiu/w_xmas_opera.webp 1640w" sizes="(max-width: 1024px) 85vw, 33vw" alt="《緋紅歌劇 Crimson Opera》聖誕桌花" width="1640" height="697" loading="lazy"></figure>
+                    <figure><img src="../image/chiu/w_xmas_opera.webp" srcset="../image/chiu/480/w_xmas_opera.webp 480w, ../image/chiu/960/w_xmas_opera.webp 960w, ../image/chiu/w_xmas_opera.webp 1640w" sizes="(max-width: 1024px) 85vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="《緋紅歌劇 Crimson Opera》聖誕花禮" width="1640" height="697" loading="lazy"></figure>
                     <div class="chi_e02_txt">
                         <b>聖誕桌花花禮</b>
                         <h3>《 緋紅歌劇 》<em>Crimson Opera</em></h3>
@@ -408,7 +409,7 @@
                     </div>
                 </li>
                 <li data-animate-in="up" data-tilt>
-                    <figure><img src="../image/chiu/w_xmas_wreath.webp" srcset="../image/chiu/480/w_xmas_wreath.webp 480w, ../image/chiu/960/w_xmas_wreath.webp 960w, ../image/chiu/w_xmas_wreath.webp 1640w" sizes="(max-width: 1024px) 85vw, 33vw" alt="《琉光松影 Velvet Luce》聖誕花禮" width="1640" height="697" loading="lazy"></figure>
+                    <figure><img src="../image/chiu/w_xmas_wreath.webp" srcset="../image/chiu/480/w_xmas_wreath.webp 480w, ../image/chiu/960/w_xmas_wreath.webp 960w, ../image/chiu/w_xmas_wreath.webp 1640w" sizes="(max-width: 1024px) 85vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="《琉光松影 Velvet Luce》聖誕花禮" width="1640" height="697" loading="lazy"></figure>
                     <div class="chi_e02_txt">
                         <b>聖誕花圈花禮</b>
                         <h3>《 琉光松影 》<em>Velvet Luce</em></h3>
@@ -419,12 +420,12 @@
                         </dl>
                     </div>
                 </li>
-            </ul>
+            <!--/fest:home_cards--></ul>
             <div class="chi_e_dots" role="group" aria-label="切換花禮"></div>
             <div class="chi_e03" data-animate-in="up">
                 <dl>
-                    <dt>取件日期</dt><dd>首批 11/30（一）– 12/04（五）／第二批 12/07（一）– 12/12（六）</dd>
-                    <dt>配送方式</dt><dd>宅配・自取（運費另計，台中地區滿 NT$ 3,500 免運）</dd>
+                    <dt>取件日期</dt><dd><!--fest:pickup_slash-->首批 11/30（一）– 12/04（五）／第二批 12/07（一）– 12/12（六）<!--/fest:pickup_slash--></dd>
+                    <dt>配送方式</dt><dd><!--ship:inline-->宅配・自取（運費另計，台中地區滿 NT$ 3,500 免運）<!--/ship:inline--></dd>
                 </dl>
                 <div class="ch_btns">
                     <a class="ch_btn fill" href="https://www.instagram.com/chiu.florist/" target="_blank" rel="noopener"><span>私訊預訂</span><i></i></a>

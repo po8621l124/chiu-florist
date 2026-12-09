@@ -12,6 +12,7 @@ content:
     type: file
     path: data/works.json
     format: json
+    delete: false
     fields:
       - name: _說明
         type: text
@@ -74,3 +75,134 @@ content:
           - name: height
             type: number
             hidden: true
+
+  - name: festival
+    label: 聖誕預購
+    type: file
+    path: data/festival.json
+    format: json
+    delete: false
+    fields:
+      - name: _說明
+        type: text
+        hidden: true
+      - name: show_home
+        label: 首頁顯示聖誕宣傳區
+        type: boolean
+        description: 檔期結束後可以取消勾選，首頁就不會再出現
+      - name: year
+        label: 年份
+        type: string
+        required: true
+        description: 例如 2026，會出現在頁面標題「2026 聖誕花禮預購」
+      - name: lead
+        label: 引言
+        type: text
+        description: 每一行在網頁上會盡量保持在同一行、不從中間斷開
+      - name: early_bird_end
+        label: 早鳥優惠截止日
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+        description: 過了這天，頁面會自動改成「早鳥優惠已截止」，倒數計時也會跟著這天
+      - name: discount
+        label: 早鳥優惠內容
+        type: string
+        description: 例如「單件 9.5 折・2 件 9 折」
+      - name: pickup
+        label: 取件批次
+        type: object
+        list: { min: 1 }
+        description: 最後一批的結束日過後，整個頁面會自動改成「本季預購已結束」
+        fields:
+          - { name: name, label: 批次名稱, type: string, required: true }
+          - { name: start, label: 開始日, type: date, required: true, options: { format: yyyy-MM-dd } }
+          - { name: end, label: 結束日, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - name: products
+        label: 花禮商品（順序＝網站上的順序，第一款會當主視覺）
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
+        fields:
+          - { name: name, label: 中文名稱, type: string, required: true, description: "例如「珍珠星序」，不用加《》" }
+          - { name: name_en, label: 英文名稱, type: string, required: true }
+          - { name: category, label: 類別, type: string, required: true, description: "例如「聖誕樹花禮」" }
+          - { name: image, label: 照片, type: image, required: true, description: "建議橫式照片，存檔後系統會自動處理尺寸" }
+          - { name: price, label: 售價（數字）, type: number, required: true, description: "只填數字，例如 3680，網站會顯示成 NT$ 3,680" }
+          - { name: size, label: 尺寸, type: string, description: "例如「約 48 × 30 cm」" }
+          - { name: material, label: 材質, type: string }
+          - { name: desc, label: 介紹, type: text }
+          - { name: width, type: number, hidden: true }
+          - { name: height, type: number, hidden: true }
+
+  - name: collab
+    label: 課程合作紀錄
+    type: file
+    path: data/collab.json
+    format: json
+    delete: false
+    fields:
+      - name: _說明
+        type: text
+        hidden: true
+      - name: items
+        label: 合作紀錄（最新的放最上面）
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - { name: title, label: 標題, type: string, required: true }
+          - { name: title_en, label: 英文副標, type: string }
+          - { name: image, label: 照片, type: image, required: true, description: "會裁成 16:9 橫式顯示" }
+          - { name: desc, label: 介紹, type: text }
+          - name: details
+            label: 資訊列
+            type: object
+            list: true
+            description: 例如「合作品牌：○○」「課程時間：2026 秋季」
+            fields:
+              - { name: label, label: 項目, type: string }
+              - { name: value, label: 內容, type: string }
+          - { name: width, type: number, hidden: true }
+          - { name: height, type: number, hidden: true }
+
+  - name: faq
+    label: 常見問題
+    type: file
+    path: data/faq.json
+    format: json
+    delete: false
+    fields:
+      - name: _說明
+        type: text
+        hidden: true
+      - name: items
+        label: 問答（課程頁，順序＝網站上的順序）
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.q}"
+        fields:
+          - { name: q, label: 問題, type: string, required: true }
+          - { name: a, label: 回答, type: text, required: true }
+
+  - name: shipping
+    label: 運費與配送
+    type: file
+    path: data/shipping.json
+    format: json
+    delete: false
+    fields:
+      - name: _說明
+        type: text
+        hidden: true
+      - { name: delivery, label: 配送方式（短）, type: string, required: true, description: "例如「宅配・自取（運費另計）」，顯示在首頁、聯絡頁、聖誕頁" }
+      - { name: delivery_note, label: 配送說明（句子）, type: string, required: true, description: "例如「提供宅配與自取，運費另計。」，顯示在訂購須知" }
+      - { name: free_shipping, label: 免運條件, type: string, required: true, description: "例如「台中地區滿 NT$ 3,500 免運」，結尾不用加句號" }
