@@ -12,9 +12,9 @@ content:
     type: file
     path: data/works.json
     format: json
-    delete: false
+    operations: false
     fields:
-      - name: _說明
+      - name: _note
         type: text
         hidden: true
       - name: categories
@@ -81,9 +81,9 @@ content:
     type: file
     path: data/festival.json
     format: json
-    delete: false
+    operations: false
     fields:
-      - name: _說明
+      - name: _note
         type: text
         hidden: true
       - name: show_home
@@ -144,9 +144,9 @@ content:
     type: file
     path: data/collab.json
     format: json
-    delete: false
+    operations: false
     fields:
-      - name: _說明
+      - name: _note
         type: text
         hidden: true
       - name: items
@@ -177,9 +177,9 @@ content:
     type: file
     path: data/faq.json
     format: json
-    delete: false
+    operations: false
     fields:
-      - name: _說明
+      - name: _note
         type: text
         hidden: true
       - name: items
@@ -198,9 +198,9 @@ content:
     type: file
     path: data/shipping.json
     format: json
-    delete: false
+    operations: false
     fields:
-      - name: _說明
+      - name: _note
         type: text
         hidden: true
       - { name: delivery, label: 配送方式（短）, type: string, required: true, description: "例如「宅配・自取（運費另計）」，顯示在首頁、聯絡頁、聖誕頁" }

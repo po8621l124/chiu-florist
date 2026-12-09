@@ -1,5 +1,5 @@
 {
-  "_說明": "作品頁資料。新增作品：在 works 陣列加一筆，排序就是畫面上的順序。圖片放在 image/chiu/，width 與 height 填原圖尺寸（避免版面跳動）。category 要對應 categories 的 id。story 裡的 \n 是換行、\n\n 是空一行分段。instagram 填貼文網址 /p/ 後面那串代碼。加上 featured: true 會出現在首頁「作品精選」，建議用直式 3:4 的照片，順序依本檔排列。",
+  "_note": "作品頁資料。新增作品：在 works 陣列加一筆，排序就是畫面上的順序。圖片放在 image/chiu/，width 與 height 填原圖尺寸（避免版面跳動）。category 要對應 categories 的 id。story 裡的 \n 是換行、\n\n 是空一行分段。instagram 填貼文網址 /p/ 後面那串代碼。加上 featured: true 會出現在首頁「作品精選」，建議用直式 3:4 的照片，順序依本檔排列。",
   "categories": [
     {
       "id": "gift",
