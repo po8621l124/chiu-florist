@@ -68,7 +68,7 @@ def put(path, parts, attrs=None):
 
 # ---------- 作品（作品頁、首頁作品精選） ----------
 data = load('works')
-works = data['works']
+works = data.get('works') or []
 
 
 def work_img(w, sizes):
@@ -112,12 +112,12 @@ faq = [
     f'                    <dt><button type="button" aria-expanded="false"><b>Q{i}</b><span>{esc(it["q"])}</span><i></i></button></dt>\n'
     f'                    <dd>{"".join(f"<p>{esc(l)}</p>" for l in lines(it["a"]))}</dd>\n'
     f'                </dl>'
-    for i, it in enumerate(load('faq')['items'], 1)]
+    for i, it in enumerate(load('faq').get('items') or [], 1)]
 
-collab_items = load('collab')['items']
+collab_items = load('collab').get('items') or []
 collab = []
 for i, it in enumerate(collab_items):
-    det = ''.join(f'<dt>{esc(d["label"])}</dt><dd>{esc(d["value"])}</dd>' for d in it.get('details', []))
+    det = ''.join(f'<dt>{esc(d["label"])}</dt><dd>{esc(d["value"])}</dd>' for d in it.get('details') or [])
     en = f'\n                <p>{esc(it["title_en"])}</p>' if it.get('title_en') else ''
     tail = ''
     if i == len(collab_items) - 1:   # 洽談說明與按鈕只放在最後一筆
@@ -139,7 +139,10 @@ for i, it in enumerate(collab_items):
         f'                <dl>{det}</dl>{tail}\n'
         f'            </article>\n'
         f'        </div>')
-put('html/lessons.html', {'faq:list': block(faq, 16), 'collab:list': block(collab, 8)})
+# 清單是空的（後台全部刪掉）就整個區塊隱藏
+faq_out = block(faq, 16) if faq else '<style>.chl_f{display: none;}</style>'
+collab_out = block(collab, 8) if collab else '<style>#collab{display: none;}</style>'
+put('html/lessons.html', {'faq:list': faq_out, 'collab:list': collab_out})
 
 # ---------- 聖誕預購（聖誕頁、首頁宣傳區） ----------
 fx = load('festival')
@@ -156,6 +159,8 @@ def md(s, week=False):
 
 
 eb = str(fx['early_bird_end'])[:10]
+if not fx.get('pickup') or not fx.get('products'):
+    raise SystemExit('festival.json 至少要有一個取件批次和一款商品')
 season_end = max(str(p['end'])[:10] for p in fx['pickup'])
 products = fx['products']
 count = '一兩三四五六七八九十'[len(products) - 1] if 0 < len(products) <= 10 else str(len(products))
