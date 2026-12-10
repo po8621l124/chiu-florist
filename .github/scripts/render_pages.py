@@ -114,19 +114,24 @@ def header_html(page):
 
 
 def footer_html():
-    links = ''.join(f'<li><a href="{h}">{zh}</a></li>' for h, zh, _, _ in NAV)
+    """頁尾：左邊品牌與聯絡、右邊像雜誌目錄的大字選單"""
+    links = ''.join(f'<li><a href="{h}"><b>{zh}</b><i>{en}</i></a></li>' for h, zh, en, _ in NAV)
+    arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
     return (
         '<footer class="ch_footer"><div class="ch_footer_in">'
-        '<div class="ch_footer_a"><a class="ch_footer_logo" href="index.html" aria-label="CHIU.FLORIST 首頁"><i>Chiu</i><span>FLORIST</span></a>'
-        '<p>The Art of Florals and Spaces.</p></div>'
-        '<div class="ch_footer_b">'
-        '<div><h3>About</h3><p>台中花藝工作室。訂製花禮、婚慶活動視覺佈置、商業軟裝空間設計、企業商用週花與花藝課程。</p>'
-        f'<a class="ch_footer_ig" href="{IG}" target="_blank" rel="noopener">{IG_ICON}<span>@chiu.florist</span></a>'
-        f'<a class="ch_footer_ig" href="{FB}" target="_blank" rel="noopener">{FB_ICON}<span>Chiuflorist</span></a></div>'
-        f'<div><h3>Menu</h3><ul>{links}</ul></div>'
-        '<div><h3>Services</h3><ul><li>訂製花禮</li><li>婚慶活動視覺佈置</li><li>商業軟裝空間設計</li><li>企業商用週花</li><li>專屬黃銅家飾選品</li></ul></div>'
-        '<div><h3>Contact</h3><ul><li>工作室｜台中市西屯區</li><li>採預約制，詳細地點請私訊詢問</li><li><a href="contact.html">私訊小幫手</a></li></ul></div>'
-        '</div>'
+        '<div class="ch_footer_top">'
+        '<a class="ch_footer_logo" href="index.html" aria-label="CHIU.FLORIST 首頁"><i>Chiu</i><span>FLORIST</span></a>'
+        '<p class="ch_footer_sns">'
+        f'<a href="{IG}" target="_blank" rel="noopener">Instagram{arrow}</a>'
+        f'<a href="{FB}" target="_blank" rel="noopener">Facebook{arrow}</a></p></div>'
+        '<div class="ch_footer_main">'
+        '<div class="ch_footer_brand">'
+        '<p class="ch_footer_tag">The Art of Florals<br>and Spaces.</p>'
+        '<p>台中花藝工作室。訂製花禮、婚慶活動視覺佈置、商業軟裝空間設計、企業商用週花與花藝課程。</p>'
+        '<p>工作室｜台中市西屯區<br>採預約制，詳細地點請私訊詢問</p>'
+        '<a class="ch_footer_cta" href="contact.html">私訊小幫手<span aria-hidden="true">→</span></a></div>'
+        f'<nav class="ch_footer_nav" aria-label="頁尾選單"><ul>{links}</ul></nav></div>'
+        '<p class="ch_footer_svc"><b>Services</b>訂製花禮<span>・</span>婚慶活動視覺佈置<span>・</span>商業軟裝空間設計<span>・</span>企業商用週花<span>・</span>專屬黃銅家飾選品</p>'
         f'<div class="ch_footer_c"><p>© {YEAR} CHIU.FLORIST. All rights reserved.</p><p>Taichung, Taiwan</p></div>'
         '</div></footer>')
 
