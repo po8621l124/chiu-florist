@@ -272,20 +272,8 @@ for old in os.listdir('html/works'):   # 作品刪掉 → 頁面一起移除
     if old.endswith('.html') and f'works/{old}' not in pages:
         os.remove(f'html/works/{old}')
         print('已刪除', f'html/works/{old}')
-# 舊網址 html/work-*.html → 轉址到 html/works/*.html（別人收藏或分享的舊連結不會壞，Google 也會改收新網址）
-moved = {'work-' + n[len('works/'):]: n for n in pages}
-for old_name, new in moved.items():
-    stub = ('<!DOCTYPE html>\n<html lang="zh-Hant-TW">\n<head>\n<meta charset="UTF-8">\n'
-            f'<title>頁面已搬家｜CHIU.FLORIST</title>\n<link rel="canonical" href="{SITE}/html/{new}">\n'
-            f'<meta http-equiv="refresh" content="0; url={new}">\n</head>\n'
-            f'<body><p>這個頁面已搬到 <a href="{new}">新網址</a>。</p></body>\n</html>\n')
-    path = f'html/{old_name}'
-    if not os.path.exists(path) or open(path, encoding='utf-8', newline='').read() != stub:
-        with open(path, 'w', encoding='utf-8', newline='\n') as f:
-            f.write(stub)
-        print('已更新', path)
-for old in os.listdir('html'):   # 作品刪掉 → 轉址頁一起移除
-    if old.startswith('work-') and old.endswith('.html') and old not in moved:
+for old in os.listdir('html'):   # 舊版 html/work-*.html（舊網址改由 404.html 轉到 works/）
+    if old.startswith('work-') and old.endswith('.html'):
         os.remove(f'html/{old}')
         print('已刪除', f'html/{old}')
 

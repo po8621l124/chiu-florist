@@ -6,6 +6,8 @@
 	<meta name="robots" content="noindex">
 	<!-- 找不到頁面時 GitHub Pages 會顯示這頁；網址可能在任何層級，用 base 固定相對路徑（換正式網域時改成 /html/） -->
 	<base href="/chiu-florist/html/">
+	<!-- 舊作品網址 html/work-xxx.html 已搬到 html/works/xxx.html：直接帶過去 -->
+	<script>if (/\/html\/work-[\w-]+\.html$/.test(location.pathname)) location.replace(location.pathname.replace('/html/work-', '/html/works/') + location.search + location.hash);</script>
 	<title>找不到頁面｜CHIU.FLORIST 台中花藝工作室</title>
 	<meta name="description" content="找不到這個頁面，可能已經移動或不存在。回到 CHIU.FLORIST 首頁，或看看我們最近的花藝作品。">
 	<!-- Google Analytics (GA4) -->
