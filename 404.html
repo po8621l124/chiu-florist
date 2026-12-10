@@ -7,6 +7,7 @@
 	<!-- 找不到頁面時 GitHub Pages 會顯示這頁；網址可能在任何層級，用 base 固定相對路徑（換正式網域時改成 /html/） -->
 	<base href="/chiu-florist/html/">
 	<title>找不到頁面｜CHIU.FLORIST 台中花藝工作室</title>
+	<meta name="description" content="找不到這個頁面，可能已經移動或不存在。回到 CHIU.FLORIST 首頁，或看看我們最近的花藝作品。">
 	<!-- Google Analytics (GA4) -->
 	<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-TN85Y7GN7T');
 	window.addEventListener('load', function () { setTimeout(function () { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TN85Y7GN7T'; document.head.appendChild(s); }, 2000); });</script>
@@ -29,6 +30,11 @@
 .hs_box .ch404 h1{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f30);letter-spacing: .3em;color: var(--colorText-whi);margin-top: 20px;}
 .hs_box .ch404 p{color: rgba(244,239,230,.8);margin-top: 18px;}
 .ch404 .ch_btns{justify-content: center;margin-top: 40px;}
+.ch404_works{display: grid;grid-template-columns: repeat(3, 1fr);gap: 12px;margin-top: 48px;}
+.ch404_works figure{aspect-ratio: 1;overflow: hidden;}
+.ch404_works img{width: 100%;height: 100%;object-fit: cover;transition: transform 1.2s var(--ease);}
+.ch404_works a:hover img{transform: scale(1.06);}
+.hs_box .ch404_works h2{font-family: var(--Seriffont);font-weight: 400;font-size: var(--f14);letter-spacing: .1em;color: rgba(244,239,230,.85);margin-top: 10px;}
 .hs_box .ch404 .ch_btn:not(.fill) span{color: var(--colorText-whi);}
 
 @media (max-width: 480px) {
@@ -55,6 +61,11 @@
                 <a class="ch_btn fill" href="index.html"><span>回到首頁</span><i></i></a>
                 <a class="ch_btn" href="works.html#portfolio"><span>瀏覽作品</span><i></i></a>
             </div>
+            <ul class="ch404_works"><!--works:latest-->
+                <li><a href="works/xmas-wall.html"><figure><img src="../image/chiu/w_xmas_wall.webp" srcset="../image/chiu/480/w_xmas_wall.webp 480w, ../image/chiu/960/w_xmas_wall.webp 960w, ../image/chiu/w_xmas_wall.webp 1286w" sizes="(max-width: 768px) 33vw, 200px" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜壁掛諾貝松聖誕樹" width="1286" height="1714" loading="lazy"></figure><h2>壁掛諾貝松聖誕樹</h2></a></li>
+                <li><a href="works/jhwrap.html"><figure><img src="../image/chiu/w_jhwrap.webp" srcset="../image/chiu/480/w_jhwrap.webp 480w, ../image/chiu/960/w_jhwrap.webp 960w, ../image/chiu/w_jhwrap.webp 1364w" sizes="(max-width: 768px) 33vw, 200px" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜JH Wrap 台中公益店｜聖誕空間佈置" width="1364" height="768" loading="lazy"></figure><h2>JH Wrap 台中公益店｜聖誕空間佈置</h2></a></li>
+                <li><a href="works/wagor.html"><figure><img src="../image/chiu/w_wagor.webp" srcset="../image/chiu/480/w_wagor.webp 480w, ../image/chiu/960/w_wagor.webp 960w, ../image/chiu/w_wagor.webp 2000w" sizes="(max-width: 768px) 33vw, 200px" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜WAGOR｜聖誕迎賓花藝" width="2000" height="1047" loading="lazy"></figure><h2>WAGOR｜聖誕迎賓花藝</h2></a></li>
+            <!--/works:latest--></ul>
         </div>
     </section>
 </main>

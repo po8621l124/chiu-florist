@@ -28,7 +28,7 @@ jobs:
       - run: python .github/scripts/render_pages.py
       - name: Commit
         run: |
-          git add -A data image html sitemap.xml
+          git add -A data image html sitemap.xml 404.html
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -190,6 +190,11 @@ feat = [
     for w in works if w.get('featured')]
 index_parts = {'works:featured': block(feat, 16)}
 
+# 404 頁：最新 3 件作品，讓走錯路的人有地方去
+put('404.html', {'works:latest': block([
+    f'<li><a href="{work_page(w)}"><figure>{img(w, "(max-width: 768px) 33vw, 200px", w["label"] + "｜" + w["title"])}</figure>'
+    f'<h2>{esc(w["title"])}</h2></a></li>' for w in works[:3]], 16)})
+
 # ---------- 單一作品頁（html/works/*.html，每個作品一頁，讓 Google 能個別收錄） ----------
 with open('.github/templates/work.html', encoding='utf-8') as f:
     WORK_TPL = f.read()
@@ -227,10 +232,17 @@ for i, w in enumerate(works):
     same = [x for x in works[i + 1:] + works[:i] if x['category'] == w['category']]
     other = [x for x in works[i + 1:] + works[:i] if x['category'] != w['category']]
     url = f'{SITE}/html/{name}'
-    ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-        {'@type': 'ListItem', 'position': 1, 'name': '首頁', 'item': f'{SITE}/html/index.html'},
-        {'@type': 'ListItem', 'position': 2, 'name': '作品', 'item': f'{SITE}/html/works.html'},
-        {'@type': 'ListItem', 'position': 3, 'name': w['title'], 'item': url}]}
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': '首頁', 'item': f'{SITE}/html/index.html'},
+            {'@type': 'ListItem', 'position': 2, 'name': '作品', 'item': f'{SITE}/html/works.html'},
+            {'@type': 'ListItem', 'position': 3, 'name': w['title'], 'item': url}]},
+        # 作品照片資訊：Google 圖片搜尋會標出作者與來源
+        {'@type': 'ImageObject', 'contentUrl': f'{SITE}/image/chiu/{w["image"]}', 'url': url,
+         'name': f'{w["label"]}｜{w["title"]}', 'description': short_desc(w),
+         'width': w.get('width'), 'height': w.get('height'),
+         'creator': {'@type': 'Organization', 'name': 'CHIU.FLORIST', 'url': f'{SITE}/html/index.html'},
+         'creditText': 'CHIU.FLORIST'}]}
     land = int(w.get('width') or 0) >= int(w.get('height') or 1) * 1.15
     vals = {
         'title_full': esc(f'{w["title"]}｜{w["label"]}｜CHIU.FLORIST 台中花藝'),
@@ -260,8 +272,20 @@ for old in os.listdir('html/works'):   # 作品刪掉 → 頁面一起移除
     if old.endswith('.html') and f'works/{old}' not in pages:
         os.remove(f'html/works/{old}')
         print('已刪除', f'html/works/{old}')
-for old in os.listdir('html'):   # 舊版放在 html/work-*.html 的作品頁
-    if old.startswith('work-') and old.endswith('.html'):
+# 舊網址 html/work-*.html → 轉址到 html/works/*.html（別人收藏或分享的舊連結不會壞，Google 也會改收新網址）
+moved = {'work-' + n[len('works/'):]: n for n in pages}
+for old_name, new in moved.items():
+    stub = ('<!DOCTYPE html>\n<html lang="zh-Hant-TW">\n<head>\n<meta charset="UTF-8">\n'
+            f'<title>頁面已搬家｜CHIU.FLORIST</title>\n<link rel="canonical" href="{SITE}/html/{new}">\n'
+            f'<meta http-equiv="refresh" content="0; url={new}">\n</head>\n'
+            f'<body><p>這個頁面已搬到 <a href="{new}">新網址</a>。</p></body>\n</html>\n')
+    path = f'html/{old_name}'
+    if not os.path.exists(path) or open(path, encoding='utf-8', newline='').read() != stub:
+        with open(path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(stub)
+        print('已更新', path)
+for old in os.listdir('html'):   # 作品刪掉 → 轉址頁一起移除
+    if old.startswith('work-') and old.endswith('.html') and old not in moved:
         os.remove(f'html/{old}')
         print('已刪除', f'html/{old}')
 
