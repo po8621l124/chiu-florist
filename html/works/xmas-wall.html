@@ -31,39 +31,32 @@
 <style>
 /* ===== 單一作品 chwd_ ===== */
 
-/* a 作品主體：深色底，照片＋文字（和作品集燈箱同一種氛圍） */
-.chwd_a{background: var(--color-dark2);padding: calc(var(--hd_h) + clamp(24px, 3vw, 50px)) var(--pdx) clamp(70px, 8vw, 130px);}
-.chwd_a01{max-width: 1440px;margin: auto;display: grid;grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);gap: clamp(40px, 6vw, 120px);align-items: start;}
-.chwd_pic{position: sticky;top: 100px;}
-.chwd_pic img{width: auto;max-width: 100%;height: auto;max-height: calc(100vh - 150px);margin: 0 auto;}
-.chwd_info{padding-top: clamp(10px, 2vw, 40px);}
-.hs_box .chwd_info .ch_crumb{margin-bottom: clamp(30px, 4vw, 60px);}
-.hs_box .chwd_en{font-family: var(--Corfont);font-style: italic;font-size: var(--f20);letter-spacing: .04em;color: var(--color-Sub);}
-.hs_box .chwd_en b{font-family: var(--Seriffont);font-style: normal;font-weight: 400;font-size: var(--f14);letter-spacing: .25em;color: var(--color-Sub);margin-left: 12px;padding-left: 14px;border-left: 1px solid rgba(180,141,85,.5) !important;}
-.hs_box .chwd_info h1{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f32);line-height: 1.55;letter-spacing: .12em;color: var(--colorText-whi);margin-top: 16px;}
-.chwd_info h1::after{content: '';display: block;width: 40px;height: 1px;background: var(--color-Sub);margin: clamp(26px, 3vw, 40px) 0;}
-.hs_box .chwd_story p{font-size: var(--f15);line-height: 2.15;letter-spacing: .1em;color: rgba(244,239,230,.74);}
-.chwd_story p + p{margin-top: 1.3em;}
-.hs_box .chwd_story a{font-size: inherit;color: var(--color-Sub);text-decoration: underline;text-decoration-color: rgba(180,141,85,.45);text-underline-offset: 4px;transition: text-decoration-color .3s;}
-.hs_box .chwd_story a:hover{text-decoration-color: currentColor;}
-.chwd_btns{display: flex;flex-wrap: wrap;gap: 14px;margin-top: clamp(36px, 4vw, 56px);}
-.hs_box .chwd_btns .ch_btn:not(.fill) span{color: var(--colorText-whi);}
-.hs_box .chwd_btns .ch_btn.fill{background: var(--color-Sub);}
-.hs_box .chwd_btns .ch_btn.fill span{color: #fff;}
-.chwd_btns .ch_btn.fill i{background: #fff;}
+/* 頁首：作品頁一開頭就是米白底，選單直接用深色字 */
+.ch_header:not(.is-scrolled) :is(.ch_logo span, .ch_nav a, .ch_hd_ig, .ch_hd_btn, .ch_burger){color: var(--colorText);}
+.ch_header:not(.is-scrolled) .ch_nav a[aria-current="page"] b{color: var(--color-Sub-txt);}
 
-/* 橫圖：照片在上、文字在下分左右 */
-.chwd_a01.is-land{grid-template-columns: minmax(0, 1fr);max-width: 1200px;gap: clamp(40px, 5vw, 70px);}
-.is-land .chwd_pic{position: static;}
-.is-land .chwd_pic img{max-height: 78vh;}
-.is-land .chwd_info{padding-top: 0;display: grid;grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);grid-template-areas: "head story" "btns story";grid-template-rows: auto 1fr;column-gap: clamp(40px, 6vw, 100px);align-items: start;}
-.is-land .chwd_head{grid-area: head;}
-.is-land .chwd_story{grid-area: story;}
-.is-land .chwd_btns{grid-area: btns;align-self: start;}
-.is-land .chwd_info h1::after{margin-bottom: 0;}
+/* a 作品主體：雜誌式置中（標題 → 大照片 → 窄欄故事），直式橫式同一種排法 */
+.chwd_a{padding: calc(var(--hd_h) + clamp(30px, 4vw, 70px)) var(--pdx) clamp(70px, 8vw, 120px);}
+.chwd_head{max-width: 900px;margin: 0 auto;text-align: center;}
+.hs_box .chwd_head .ch_crumb{justify-content: center;margin-bottom: clamp(26px, 3vw, 44px);}
+.hs_box .chwd_head .ch_crumb :is(a, span, li){color: var(--colorText-sub, #6b645a);}
+.hs_box .chwd_head .ch_crumb a:hover{color: var(--color-Sub-txt);}
+.chwd_head .ch_crumb li + li::before{color: rgba(0,0,0,.25);}
+.hs_box .chwd_en{font-family: var(--Corfont);font-style: italic;font-size: var(--f20);letter-spacing: .04em;color: var(--color-Sub-txt);}
+.hs_box .chwd_en b{font-family: var(--Seriffont);font-style: normal;font-weight: 400;font-size: var(--f14);letter-spacing: .25em;color: var(--color-Sub-txt);margin-left: 12px;padding-left: 14px;border-left: 1px solid rgba(131,100,58,.4) !important;}
+.hs_box .chwd_head h1{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f32);line-height: 1.55;letter-spacing: .12em;color: var(--colorText);margin-top: 14px;}
+.chwd_pic{margin: clamp(36px, 4vw, 60px) auto 0;max-width: 1200px;}
+.chwd_pic img{width: auto;max-width: 100%;height: auto;max-height: 82vh;margin: 0 auto;}
+.chwd_body{max-width: 640px;margin: clamp(44px, 5vw, 76px) auto 0;}
+.chwd_body::before{content: '';display: block;width: 40px;height: 1px;background: var(--color-Sub);margin: 0 auto clamp(36px, 4vw, 52px);}
+.hs_box .chwd_story p{font-size: var(--f16);line-height: 2.15;letter-spacing: .1em;color: var(--colorText);}
+.chwd_story p + p{margin-top: 1.3em;}
+.hs_box .chwd_story a{font-size: inherit;color: var(--color-Sub-txt);text-decoration: underline;text-decoration-color: rgba(131,100,58,.4);text-underline-offset: 4px;transition: text-decoration-color .3s;}
+.hs_box .chwd_story a:hover{text-decoration-color: currentColor;}
+.chwd_btns{display: flex;flex-wrap: wrap;justify-content: center;gap: 14px;margin-top: clamp(40px, 4.5vw, 60px);}
 
 /* b 上一件／下一件＋更多作品 */
-.chwd_b{padding: clamp(70px, 8vw, 120px) var(--pdx) calc(var(--pdy) * 1.2);}
+.chwd_b{padding: 0 var(--pdx) calc(var(--pdy) * 1.2);}
 .chwd_b01{max-width: 1200px;margin: auto;}
 .chwd_nav{display: grid;grid-template-columns: 1fr 1fr;border-top: 1px solid var(--color-line) !important;border-bottom: 1px solid var(--color-line) !important;margin-bottom: clamp(70px, 8vw, 120px);}
 .chwd_nav a{display: grid;grid-template-columns: 96px minmax(0, 1fr);align-items: center;gap: 24px;padding: 26px 0;}
@@ -81,16 +74,12 @@
 .chwd_rel figure img{aspect-ratio: 1 / 1;object-fit: cover;}
 
 @media (max-width: 1024px){
-    .chwd_a01, .chwd_a01.is-land{grid-template-columns: minmax(0, 1fr);gap: 36px;}
     .chwd_a{padding-left: 0;padding-right: 0;}
-    .chwd_pic{position: static;}
-    .chwd_pic img, .is-land .chwd_pic img{max-height: 85vh;}
-    .chwd_info, .is-land .chwd_info{display: block;padding: 0 var(--pdx);}
-    .is-land .chwd_info h1::after{margin-bottom: clamp(26px, 3vw, 40px);}
-    .hs_box .chwd_info .ch_crumb{margin-bottom: 26px;}
+    .chwd_head, .chwd_body{padding: 0 var(--pdx);}
+    .chwd_pic img{max-height: 85vh;}
 }
 @media (max-width: 768px){
-    .hs_box .chwd_info h1{font-size: var(--f24);letter-spacing: .08em;}
+    .hs_box .chwd_head h1{font-size: var(--f24);letter-spacing: .08em;}
     .hs_box .chwd_story p{font-size: var(--f15);letter-spacing: .06em;line-height: 2.05;}
     .chwd_btns{flex-direction: column;align-items: stretch;}
     .chwd_btns .ch_btn{justify-content: center;}
@@ -114,19 +103,17 @@
 <main id="main">
 
     <section class="chwd_a">
-        <div class="chwd_a01">
-            <div class="chwd_pic"><figure><img src="../../image/chiu/w_xmas_wall.webp" srcset="../../image/chiu/480/w_xmas_wall.webp 480w, ../../image/chiu/960/w_xmas_wall.webp 960w, ../../image/chiu/w_xmas_wall.webp 1286w" sizes="(max-width: 1024px) 100vw, 55vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜壁掛諾貝松聖誕樹" width="1286" height="1714" fetchpriority="high"></figure></div>
-            <div class="chwd_info">
-                <div class="chwd_head">
-                    <ol class="ch_crumb"><li><a href="../index.html">首頁</a></li><li><a href="../works.html#portfolio">作品</a></li><li><span>訂製花禮</span></li></ol>
-                    <div class="chwd_en">Works<b>訂製花禮</b></div>
-                    <h1>壁掛諾貝松聖誕樹</h1>
-                </div>
-                <div class="chwd_story"><p>最近很多客人問：「 想要有真樹的香氣與質感，但家裡怕佔空間、又怕貓主子或小朋友推倒怎麼辦？ 」</p><p>答案就是它——<br>【 December Limited｜壁掛諾貝松聖誕樹 】✨</p><p>嚴選枝葉飽滿的進口諾貝松，純手工製出立體層次。一靠近就能聞到天然的森林松香，不僅不佔地面一絲空間，掛在玄關、客廳主牆或餐桌旁，瞬間就能讓家裡的質感升級。</p><p>一面牆就能撐起整個冬天的儀式感 🎄</p><p>為什麼這棵🎄值得收藏？</p><p>1. 進口新鮮諾貝松：針葉厚實不掉葉，隨時間自然風乾後會轉為復古的霧綠色，整整一個冬天都美得像幅畫。</p><p>2. 獨家訂製配飾：捨棄俗氣的亮面塑膠感，選用酒紅絲絨緞帶、古典珍珠鍊、紅酒軟木塞與霧面質感玻璃球飾，低調卻處處是細節。</p><p>3. 零難度佈置：收到即可直接懸掛，聖誕節過後也無需煩惱大型樹體的回收問題。</p><p>今年，用一份有溫度的森林氣息<br>犒賞辛苦一年的自己吧✨✨</p></div>
-                <div class="chwd_btns">
-                    <a class="ch_btn fill" href="../contact.html"><span>預約諮詢</span><i></i></a>
-                    <a class="ch_btn" href="https://www.instagram.com/p/DgoT_S5kYO9/" target="_blank" rel="noopener"><span>在 Instagram 查看</span><i></i></a>
-                </div>
+        <div class="chwd_head">
+            <ol class="ch_crumb"><li><a href="../index.html">首頁</a></li><li><a href="../works.html#portfolio">作品</a></li><li><span>訂製花禮</span></li></ol>
+            <div class="chwd_en">Works<b>訂製花禮</b></div>
+            <h1>壁掛諾貝松聖誕樹</h1>
+        </div>
+        <div class="chwd_pic"><figure><img src="../../image/chiu/w_xmas_wall.webp" srcset="../../image/chiu/480/w_xmas_wall.webp 480w, ../../image/chiu/960/w_xmas_wall.webp 960w, ../../image/chiu/w_xmas_wall.webp 1286w" sizes="(max-width: 1024px) 100vw, 55vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜壁掛諾貝松聖誕樹" width="1286" height="1714" fetchpriority="high"></figure></div>
+        <div class="chwd_body">
+            <div class="chwd_story"><p>最近很多客人問：「 想要有真樹的香氣與質感，但家裡怕佔空間、又怕貓主子或小朋友推倒怎麼辦？ 」</p><p>答案就是它——<br>【 December Limited｜壁掛諾貝松聖誕樹 】✨</p><p>嚴選枝葉飽滿的進口諾貝松，純手工製出立體層次。一靠近就能聞到天然的森林松香，不僅不佔地面一絲空間，掛在玄關、客廳主牆或餐桌旁，瞬間就能讓家裡的質感升級。</p><p>一面牆就能撐起整個冬天的儀式感 🎄</p><p>為什麼這棵🎄值得收藏？</p><p>1. 進口新鮮諾貝松：針葉厚實不掉葉，隨時間自然風乾後會轉為復古的霧綠色，整整一個冬天都美得像幅畫。</p><p>2. 獨家訂製配飾：捨棄俗氣的亮面塑膠感，選用酒紅絲絨緞帶、古典珍珠鍊、紅酒軟木塞與霧面質感玻璃球飾，低調卻處處是細節。</p><p>3. 零難度佈置：收到即可直接懸掛，聖誕節過後也無需煩惱大型樹體的回收問題。</p><p>今年，用一份有溫度的森林氣息<br>犒賞辛苦一年的自己吧✨✨</p></div>
+            <div class="chwd_btns">
+                <a class="ch_btn fill" href="../contact.html"><span>預約諮詢</span><i></i></a>
+                <a class="ch_btn" href="https://www.instagram.com/p/DgoT_S5kYO9/" target="_blank" rel="noopener"><span>在 Instagram 查看</span><i></i></a>
             </div>
         </div>
     </section>

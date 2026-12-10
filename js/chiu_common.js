@@ -18,7 +18,9 @@
         }
         if (totop) {
             var max = document.documentElement.scrollHeight - window.innerHeight;
-            totop.classList.toggle('is-show', y > 600);
+            /* 手機畫面小：只有往上滑（想回頂端）時才出現，平常不擋內容 */
+            var narrow = window.innerWidth <= 768;
+            totop.classList.toggle('is-show', y > 600 && (!narrow || y < lastY || y >= max - 10));
             totop.style.setProperty('--p', max > 0 ? (y / max).toFixed(3) : 0);
         }
         lastY = y;
