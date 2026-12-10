@@ -3,7 +3,7 @@
 import json
 import os
 import re
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from urllib.parse import quote
 
@@ -65,6 +65,81 @@ def put(path, parts, attrs=None):
             f.write(out)
         print('已更新', path)
 
+
+
+# ---------- 共用選單與頁尾（直接寫進每頁 HTML，不靠 JS 產生） ----------
+# 改選單或頁尾只要改這裡，存檔後所有頁面（含作品頁、404）會一起更新。
+FB = 'https://www.facebook.com/p/Chiuflorist-100071734697100/'
+FB_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3H17v3.5h-2.2a1 1 0 0 0-1 1V10H17l-.5 3.5h-2.7V21h-3.6v-7.5H8V10h2.2V7a4 4 0 0 1 4-4z"/></svg>'
+IG_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>'
+NAV = [  # (連結, 中文, 英文, 是否顯示在上方選單)
+    ('index.html', '首頁', 'Home', False),
+    ('about.html', '關於', 'About', True),
+    ('works.html#portfolio', '作品', 'Works', True),
+    ('lessons.html', '花藝課程', 'Lessons', True),
+    ('contact.html', '聯絡', 'Contact', True),
+]
+YEAR = datetime.now(timezone(timedelta(hours=8))).year
+
+
+def header_html(page):
+    cur = lambda href: ' aria-current="page"' if href.split('#')[0] == page else ''
+    nav = ''.join(f'<li><a href="{h}"{cur(h)}><b>{zh}</b><i>{en}</i></a></li>' for h, zh, en, show in NAV if show)
+    menu = ''.join(f'<li><a href="{h}" style="--i:{i}"{cur(h)}><span class="ch_menu_num">{i + 1:02d}</span><b>{zh}</b><i>{en}</i></a></li>'
+                   for i, (h, zh, en, _) in enumerate(NAV))
+    return (
+        '<a class="ch_skip" href="#main">跳到主要內容</a>'
+        '<header class="ch_header"><div class="ch_header_in">'
+        '<a class="ch_logo" href="index.html" aria-label="CHIU.FLORIST 首頁"><i>Chiu</i><span>FLORIST</span></a>'
+        f'<nav class="ch_nav" aria-label="主選單"><ul>{nav}</ul></nav>'
+        '<div class="ch_hd_r">'
+        f'<a class="ch_hd_ig" href="{IG}" target="_blank" rel="noopener" aria-label="Instagram（另開視窗）">{IG_ICON}</a>'
+        f'<a class="ch_hd_ig" href="{FB}" target="_blank" rel="noopener" aria-label="Facebook（另開視窗）">{FB_ICON}</a>'
+        '<a class="ch_hd_btn" href="contact.html">預約諮詢</a>'
+        '<button class="ch_burger" type="button" aria-expanded="false" aria-controls="ch_menu" aria-label="開啟選單"><span></span><span></span><span></span></button>'
+        '</div></div></header>'
+        f'<div class="ch_menu" id="ch_menu"><ul>{menu}</ul><div class="ch_menu_info">'
+        '<p>台中市西屯區・工作室採預約制</p>'
+        f'<p>Instagram <a href="{IG}" target="_blank" rel="noopener">@chiu.florist</a></p>'
+        f'<p>Facebook <a href="{FB}" target="_blank" rel="noopener">Chiuflorist</a></p>'
+        '</div></div>'
+        '<button class="ch_totop" type="button" aria-label="回到頂端"><svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24"/></svg><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>'
+        '<div class="ch_chat"><ul class="ch_chat_list" id="ch_chat_list">'
+        f'<li><a href="{IG}" target="_blank" rel="noopener"><span>Instagram 私訊</span><i class="ig">{IG_ICON}</i></a></li>'
+        f'<li><a href="{FB}" target="_blank" rel="noopener"><span>Facebook 粉專</span><i class="fb">{FB_ICON}</i></a></li>'
+        '</ul><button class="ch_chat_btn" type="button" aria-expanded="false" aria-controls="ch_chat_list" aria-label="聯絡我們：Instagram、Facebook">'
+        '<svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>'
+        '<svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+        '</button></div>')
+
+
+def footer_html():
+    links = ''.join(f'<li><a href="{h}">{zh}</a></li>' for h, zh, _, _ in NAV)
+    return (
+        '<footer class="ch_footer"><div class="ch_footer_in">'
+        '<div class="ch_footer_a"><a class="ch_footer_logo" href="index.html" aria-label="CHIU.FLORIST 首頁"><i>Chiu</i><span>FLORIST</span></a>'
+        '<p>The Art of Florals and Spaces.</p></div>'
+        '<div class="ch_footer_b">'
+        '<div><h3>About</h3><p>台中花藝工作室。訂製花禮、婚慶活動視覺佈置、商業軟裝空間設計、企業商用週花與花藝課程。</p>'
+        f'<a class="ch_footer_ig" href="{IG}" target="_blank" rel="noopener">{IG_ICON}<span>@chiu.florist</span></a>'
+        f'<a class="ch_footer_ig" href="{FB}" target="_blank" rel="noopener">{FB_ICON}<span>Chiuflorist</span></a></div>'
+        f'<div><h3>Menu</h3><ul>{links}</ul></div>'
+        '<div><h3>Services</h3><ul><li>訂製花禮</li><li>婚慶活動視覺佈置</li><li>商業軟裝空間設計</li><li>企業商用週花</li><li>專屬黃銅家飾選品</li></ul></div>'
+        '<div><h3>Contact</h3><ul><li>工作室｜台中市西屯區</li><li>採預約制，詳細地點請私訊詢問</li><li><a href="contact.html">私訊小幫手</a></li></ul></div>'
+        '</div>'
+        f'<div class="ch_footer_c"><p>© {YEAR} CHIU.FLORIST. All rights reserved.</p><p>Taichung, Taiwan</p></div>'
+        '</div></footer>')
+
+
+def layout(html, page):
+    """把舊的 <script src="../js/chiu_layout.js" data-part="..."> 換成標記，再填入選單／頁尾"""
+    for part in ('header', 'footer'):
+        html = html.replace(f'<script src="../js/chiu_layout.js" data-part="{part}"></script>',
+                            f'<!--layout:{part}--><!--/layout:{part}-->')
+    page = 'works.html' if page.startswith('work-') else page   # 單一作品頁：選單標示在「作品」
+    for part, inner in (('header', header_html(page)), ('footer', footer_html())):
+        html = re.sub(rf'(<!--layout:{part}-->).*?(<!--/layout:{part}-->)', lambda m: m.group(1) + inner + m.group(2), html, flags=re.S)
+    return html
 
 # ---------- 作品（作品頁、首頁作品精選） ----------
 data = load('works')
@@ -151,7 +226,7 @@ for i, w in enumerate(works):
         'next_href': work_page(next_w), 'next_title': esc(next_w['title']),
         'related': block([rel_card(x) for x in (same + other)[:3]], 16),
     }
-    pages[name] = re.sub(r'\{\{(\w+)\}\}', lambda m: str(vals[m.group(1)]), WORK_TPL)
+    pages[name] = layout(re.sub(r'\{\{(\w+)\}\}', lambda m: str(vals[m.group(1)]), WORK_TPL), name)
 
 for name, html in pages.items():
     path = f'html/{name}'
@@ -337,9 +412,18 @@ put('html/index.html', {
     'ship:inline': esc(inline),
 })
 
+# ---------- 所有固定頁面套用共用選單與頁尾 ----------
+for path in sorted(f'html/{n}' for n in os.listdir('html') if n.endswith('.html') and not n.startswith('work-')) + ['404.html']:
+    with open(path, encoding='utf-8', newline='') as f:
+        src = f.read()
+    out = layout(src, os.path.basename(path))
+    if out != src:
+        with open(path, 'w', encoding='utf-8', newline='') as f:
+            f.write(out)
+        print('已更新', path)
+
 # ---------- sitemap.xml（lastmod＝頁面最後修改日；這次被改到的頁面填今天） ----------
 import subprocess
-from datetime import datetime, timedelta, timezone
 
 TODAY = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
 
