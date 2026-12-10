@@ -179,8 +179,9 @@ def ratio(w):
     return round(W / H, 3) if W and H else 1
 
 
-filters = ['<li><button type="button" data-filter="all" aria-pressed="true"><span>全部</span><sup></sup></button></li>'] + [
-    f'<li><button type="button" data-filter="{esc(c["id"])}" aria-pressed="false"><span>{esc(c["name"])}</span><sup></sup></button></li>'
+_n = {c['id']: sum(1 for w in works if w['category'] == c['id']) for c in data['categories']}
+filters = [f'<li><a href="works.html#portfolio" aria-current="page"><span>全部</span><sup>{len(works)}</sup></a></li>'] + [
+    f'<li><a href="works/{esc(c["id"])}.html"><span>{esc(c["name"])}</span><sup>{_n[c["id"]]}</sup></a></li>'
     for c in data['categories']]
 cards = [
     f'<li class="ch_work" data-cat="{esc(w["category"])}" style="--r:{ratio(w)}">'
@@ -296,7 +297,6 @@ for c in data['categories']:
         'cards': block([cards[works.index(w)] for w in mine], 16),
     }
     pages[name] = deeper(layout(re.sub(r'\{\{(\w+)\}\}', lambda m: str(vals[m.group(1)]), CAT_TPL), name))
-put('html/works.html', {'works:cats': ''.join(f'<a href="works/{c["id"]}.html">{esc(c["name"])}</a>' for c in data['categories'])})
 
 os.makedirs('html/works', exist_ok=True)
 for name, html in pages.items():
