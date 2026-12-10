@@ -87,6 +87,7 @@ body{margin: 0;background-color: #F5F0E8;}
 
     --color-Main:#4E0E13;   /* 酒紅 */
     --color-Sub:#B48D55;    /* 古銅金 */
+    --color-Sub-txt:#83643A;   /* 古銅金（淺色底上的小字用，對比 4.8:1） */
     --color-alt:#93A598;    /* 灰綠 */
 
     --colorText:#322F2D;
@@ -279,6 +280,7 @@ html.is-eb-end .eb-on, html:not(.is-eb-end) .eb-off, html.is-season-end .season-
 .ch_header.is-scrolled{background-color: rgba(245,240,232,.94);-webkit-backdrop-filter: blur(10px);backdrop-filter: blur(10px);box-shadow: 0 1px 0 var(--color-line);}
 .ch_header.is-scrolled .ch_header_in{height: 74px;}
 .ch_header.is-scrolled :is(.ch_logo span, .ch_nav a, .ch_hd_ig, .ch_hd_btn, .ch_burger){color: var(--colorText);}
+.ch_header.is-scrolled .ch_nav a[aria-current="page"] b{color: var(--color-Sub-txt);}
 .ch_header.is-hidden{transform: translateY(-100%);}
 /* 選單開啟 */
 body.menu-open{overflow: hidden;}
@@ -357,7 +359,8 @@ body.menu-open .ch_burger span:nth-child(3){top: 23px;width: 24px;transform: rot
 .ch_btn{display: inline-flex;align-items: center;gap: 16px;padding: 14px 32px;border: 1px solid var(--color-Sub) !important;position: relative;overflow: hidden;isolation: isolate;cursor: pointer;background: transparent;}
 .ch_btn::before{content: '';position: absolute;inset: 0;background: var(--color-Sub);transform: scaleX(0);transform-origin: right;transition: transform .6s var(--ease);z-index: -1;}
 .ch_btn:hover::before, .ch_btn:focus-visible::before{transform: scaleX(1);transform-origin: left;}
-.hs_box .ch_btn span{font-family: var(--Seriffont);font-size: var(--f15);letter-spacing: .2em;line-height: 1.5;color: var(--color-Sub);transition: color .5s;}
+.hs_box .ch_btn span{font-family: var(--Seriffont);font-size: var(--f15);letter-spacing: .2em;line-height: 1.5;color: var(--color-Sub-txt);transition: color .5s;}
+.hs_box :is(.chi_a, .chi_e, .ch_cta, .chx_f, .chwd_a) .ch_btn span{color: var(--color-Sub);}   /* 深色底維持原本的金色 */
 .hs_box .ch_btn:is(:hover, :focus-visible) span{color: #fff;}
 .ch_btn i{position: relative;flex: none;width: 26px;height: 1px;background: var(--color-Sub);transition: transform .5s var(--ease), background-color .5s;}
 .ch_btn i::after{content: '';position: absolute;right: 0;top: -3px;width: 7px;height: 7px;border-top: 1px solid var(--color-Sub);border-right: 1px solid var(--color-Sub);transform: rotate(45deg);transition: border-color .5s;}
@@ -403,7 +406,7 @@ body.menu-open .ch_burger span:nth-child(3){top: 23px;width: 24px;transform: rot
 .ch_work figure img{width: 100%;height: auto;transition: transform 1.2s var(--ease), filter .6s;}
 .ch_work a:hover figure img{transform: scale(1.06);}
 .ch_work_txt{padding-top: 18px;display: flex;flex-direction: column;gap: 4px;}
-.hs_box .ch_work_txt i{font-size: var(--f14);color: var(--color-Sub);letter-spacing: .15em;}
+.hs_box .ch_work_txt i{font-size: var(--f14);color: var(--color-Sub-txt);letter-spacing: .15em;}
 .hs_box .ch_work_txt h3{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f20);letter-spacing: .12em;line-height: 1.6;transition: color .4s;}
 .hs_box .ch_work a:hover h3{color: var(--color-Main);}
 .hs_box .ch_work_txt p{font-size: var(--f15);color: var(--colorText-sub);}

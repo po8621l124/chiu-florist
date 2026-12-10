@@ -180,9 +180,15 @@ with open('.github/templates/work.html', encoding='utf-8') as f:
     WORK_TPL = f.read()
 
 
+def mention_links(text):
+    """作品故事裡的 @帳號 → 連到對方 IG（合作品牌比較願意轉發）"""
+    return re.sub(r'(?<![\w.])@([A-Za-z0-9_](?:[A-Za-z0-9_.]{0,28}[A-Za-z0-9_])?)',
+                  r'<a href="https://www.instagram.com/\1/" target="_blank" rel="noopener">@\1</a>', text)
+
+
 def story_html(s):
     paras = [p.strip() for p in re.split(r'\n\s*\n', str(s or '')) if p.strip()]
-    return ''.join('<p>' + '<br>'.join(esc(l.strip()) for l in p.split('\n')) + '</p>' for p in paras)
+    return ''.join('<p>' + '<br>'.join(mention_links(esc(l.strip())) for l in p.split('\n')) + '</p>' for p in paras)
 
 
 def short_desc(w):

@@ -235,4 +235,22 @@
         [].forEach.call(chat.querySelectorAll('a'), function (a) { a.addEventListener('click', function () { set(false); }); });
     })();
 
+    /* ---------- GA4：記錄「想聯絡」的點擊（IG 私訊／FB／預約諮詢），在 GA 報表「事件」裡看 ---------- */
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || typeof window.gtag !== 'function') return;
+        var h = a.getAttribute('href') || '', name = '';
+        if (/instagram\.com\/chiu\.florist\/?$/i.test(h)) name = 'click_instagram';          /* 店家 IG 主頁／私訊 */
+        else if (/instagram\.com\/p\//i.test(h)) name = 'view_instagram_post';             /* 作品的 IG 貼文 */
+        else if (/facebook\.com/i.test(h)) name = 'click_facebook';
+        else if (/(^|\/)contact\.html/.test(h)) name = 'click_contact';                    /* 預約諮詢、聯絡 */
+        if (!name) return;
+        var sec = a.closest('section, header, footer, .ch_chat, .ch_menu');
+        window.gtag('event', name, {
+            link_text: (a.textContent || a.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 60),
+            link_section: sec ? (String(sec.className).split(' ')[0] || sec.tagName.toLowerCase()) : '',
+            transport_type: 'beacon'
+        });
+    });
+
 })();
