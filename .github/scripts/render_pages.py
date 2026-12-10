@@ -181,7 +181,7 @@ def ratio(w):
 
 _n = {c['id']: sum(1 for w in works if w['category'] == c['id']) for c in data['categories']}
 filters = [f'<li><a href="works.html#portfolio" aria-current="page"><span>全部</span><sup>{len(works)}</sup></a></li>'] + [
-    f'<li><a href="works/{esc(c["id"])}.html"><span>{esc(c["name"])}</span><sup>{_n[c["id"]]}</sup></a></li>'
+    f'<li><a href="works/{esc(c["id"])}.html#portfolio"><span>{esc(c["name"])}</span><sup>{_n[c["id"]]}</sup></a></li>'
     for c in data['categories']]
 cards = [
     f'<li class="ch_work" data-cat="{esc(w["category"])}" style="--r:{ratio(w)}">'
@@ -285,15 +285,25 @@ for c in data['categories']:
         {'@type': 'CollectionPage', 'name': c.get('title') or c['name'], 'url': url, 'description': c.get('intro', ''),
          'hasPart': [{'@type': 'CreativeWork', 'name': w['title'], 'url': f'{SITE}/html/{work_page(w)}'} for w in mine]}]}
     tabs = ''.join(
-        f'<a href="works/{x["id"]}.html"' + (' aria-current="page"' if x['id'] == c['id'] else '')
-        + f'><span>{esc(x["name"])}</span><sup>{counts[x["id"]]}</sup></a>' for x in data['categories'])
+        f'<li><a href="works/{x["id"]}.html#portfolio"' + (' aria-current="page"' if x['id'] == c['id'] else '')
+        + f'><span>{esc(x["name"])}</span><sup>{counts[x["id"]]}</sup></a></li>' for x in data['categories'])
+    # 橫幅照片：電腦用該分類第一張橫式作品、手機用第一張直式（沒有就用第一件）
+    land = [w for w in mine if int(w.get('width') or 0) > int(w.get('height') or 0)]
+    tall = [w for w in mine if int(w.get('height') or 0) >= int(w.get('width') or 0)]
+    def bn_url(w, small):
+        stem = re.sub(r'\.webp$', '', str(w['image']))
+        if small and os.path.exists(f'image/chiu/960/{stem}.webp'):
+            return f'../../image/chiu/960/{stem}.webp'
+        return f'../../image/chiu/{w["image"]}'
     vals = {
         'title_full': esc(f'{c.get("title") or c["name"]}作品｜CHIU.FLORIST 台中花藝'),
         'desc': esc(c.get('intro') or f'CHIU.FLORIST {c["name"]}作品。'), 'url': url,
         'og_image': esc(share_img(mine[0])) if mine else esc(f'{SITE}/image/icon/icon-192.png'),
         'ld': json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
         'name': esc(c['name']), 'en': esc(c.get('en') or ''), 'intro': esc(c.get('intro') or ''),
-        'tabs': '<a href="works.html#portfolio"><span>全部</span>' + f'<sup>{len(works)}</sup></a>' + tabs,
+        'title': esc(c.get('title') or c['name']), 'count': len(mine),
+        'bn': bn_url(next((w for w in mine if w['image'] == c.get('banner')), (land or mine)[0]), False) if mine else '', 'bn_m': bn_url((tall or mine)[0], True) if mine else '',
+        'tabs': f'<li><a href="works.html#portfolio"><span>全部</span><sup>{len(works)}</sup></a></li>' + tabs,
         'cards': block([cards[works.index(w)] for w in mine], 16),
     }
     pages[name] = deeper(layout(re.sub(r'\{\{(\w+)\}\}', lambda m: str(vals[m.group(1)]), CAT_TPL), name))

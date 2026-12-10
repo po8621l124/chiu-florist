@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&family=Noto+Serif+TC:wght@400;500&family=Pinyon+Script&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&family=Noto+Serif+TC:wght@400;500&family=Pinyon+Script&display=swap"></noscript>
     <link rel="stylesheet" href="../../css/chiu_common.css">
-    <link rel="stylesheet" href="../../css/chiu_category.css">
+    <link rel="stylesheet" href="../../css/chiu_works.css">
 </head>
 <body>
 
@@ -37,15 +37,33 @@
 <div class="hs_box">
 <main id="main">
 
-    <section class="chcat_a">
-        <div class="chcat_in">
-            <div class="chcat_head">
-                <ol class="ch_crumb"><li><a href="../index.html">首頁</a></li><li><a href="../works.html#portfolio">作品</a></li><li><span>訂製花禮</span></li></ol>
-                <div class="chcat_en">Works · Floral Gifts</div>
+    <!-- 版面和作品集頁（works.html）完全相同，切換分類時只有照片、標題和作品會變 -->
+    <section class="ch_banner" style="--bn_img:url(../../image/chiu/w_xmas_tree.webp);--bn_pos:center 50%;--bn_img_m:url(../../image/chiu/960/w_xmas_wall.webp);--bn_pos_m:center 40%">
+        <div class="ch_banner_bg"></div>
+        <div class="ch_banner_in">
+            <div data-animate-in="up">
+                <div class="ch_en">Works</div>
                 <h1>訂製花禮</h1>
-                <p>依場合與送禮對象訂製的花禮：開幕祝賀、私人訂製花禮、季節盆花，以及聖誕、新年等節慶系列。從配色、花材到花器，每一份都依需求搭配，台中可宅配或自取。</p>
             </div>
-            <nav class="chcat_tabs" aria-label="作品分類"><a href="../works.html#portfolio"><span>全部</span><sup>29</sup></a><a href="../works/gift.html" aria-current="page"><span>訂製花禮</span><sup>12</sup></a><a href="../works/wedding.html"><span>婚禮</span><sup>3</sup></a><a href="../works/space.html"><span>空間佈置</span><sup>7</sup></a><a href="../works/weekly.html"><span>商業週花</span><sup>3</sup></a><a href="../works/event.html"><span>活動・課程</span><sup>4</sup></a></nav>
+            <ol class="ch_crumb" data-animate-in="up"><li><a href="../index.html">首頁</a></li><li><a href="../works.html#portfolio">作品</a></li><li><span>訂製花禮</span></li></ol>
+        </div>
+    </section>
+
+    <section class="chw_b" id="portfolio">
+        <div class="chw_b01">
+            <div class="chw_b01_head">
+                <div class="ch_title" data-animate-in="left">
+                    <div class="ch_en">Floral Gifts</div>
+                    <h2>台中訂製花禮・開幕花禮</h2>
+                </div>
+                <p data-animate-in="up">依場合與送禮對象訂製的花禮：開幕祝賀、私人訂製花禮、季節盆花，以及聖誕、新年等節慶系列。從配色、花材到花器，每一份都依需求搭配，台中可宅配或自取。</p>
+            </div>
+
+            <div class="chw_filter">
+                <ul aria-label="作品分類"><li><a href="../works.html#portfolio"><span>全部</span><sup>29</sup></a></li><li><a href="../works/gift.html#portfolio" aria-current="page"><span>訂製花禮</span><sup>12</sup></a></li><li><a href="../works/wedding.html#portfolio"><span>婚禮</span><sup>3</sup></a></li><li><a href="../works/space.html#portfolio"><span>空間佈置</span><sup>7</sup></a></li><li><a href="../works/weekly.html#portfolio"><span>商業週花</span><sup>3</sup></a></li><li><a href="../works/event.html#portfolio"><span>活動・課程</span><sup>4</sup></a></li></ul>
+                <p class="chw_count">共 <b>12</b> 件作品</p>
+            </div>
+
             <ul class="chw_grid">
                 <li class="ch_work" data-cat="gift" style="--r:0.75"><a href="../works/xmas-wall.html" data-cursor="View"><figure><img src="../../image/chiu/w_xmas_wall.webp" srcset="../../image/chiu/480/w_xmas_wall.webp 480w, ../../image/chiu/960/w_xmas_wall.webp 960w, ../../image/chiu/w_xmas_wall.webp 1286w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜壁掛諾貝松聖誕樹" width="1286" height="1714" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>壁掛諾貝松聖誕樹</h3></div></a></li>
                 <li class="ch_work" data-cat="gift" style="--r:0.75"><a href="../works/opera.html" data-cursor="View"><figure><img src="../../image/chiu/w_opera.webp" srcset="../../image/chiu/480/w_opera.webp 480w, ../../image/chiu/960/w_opera.webp 960w, ../../image/chiu/w_opera.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜《 緋紅歌劇 · Crimson Opera 》" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>《 緋紅歌劇 · Crimson Opera 》</h3></div></a></li>
@@ -60,10 +78,6 @@
                 <li class="ch_work" data-cat="gift" style="--r:1.91"><a href="../works/box.html" data-cursor="View"><figure><img src="../../image/chiu/w_box.webp" srcset="../../image/chiu/480/w_box.webp 480w, ../../image/chiu/960/w_box.webp 960w, ../../image/chiu/w_box.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜《 綻於夜中的凜光 》" width="2000" height="1047" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>《 綻於夜中的凜光 》</h3></div></a></li>
                 <li class="ch_work" data-cat="gift" style="--r:1.91"><a href="../works/newyear.html" data-cursor="View"><figure><img src="../../image/chiu/w_newyear.webp" srcset="../../image/chiu/480/w_newyear.webp 480w, ../../image/chiu/960/w_newyear.webp 960w, ../../image/chiu/w_newyear.webp 1440w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜2026 新年系列｜歲序之光" width="1440" height="754" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>2026 新年系列｜歲序之光</h3></div></a></li>
             </ul>
-            <div class="chcat_btns">
-                <a class="ch_btn fill" href="../contact.html"><span>預約諮詢</span><i></i></a>
-                <a class="ch_btn" href="../works.html#portfolio"><span>看全部作品</span><i></i></a>
-            </div>
         </div>
     </section>
 

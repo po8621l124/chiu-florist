@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&family=Noto+Serif+TC:wght@400;500&family=Pinyon+Script&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&family=Noto+Serif+TC:wght@400;500&family=Pinyon+Script&display=swap"></noscript>
     <link rel="stylesheet" href="../../css/chiu_common.css">
-    <link rel="stylesheet" href="../../css/chiu_category.css">
+    <link rel="stylesheet" href="../../css/chiu_works.css">
 </head>
 <body>
 
@@ -37,24 +37,38 @@
 <div class="hs_box">
 <main id="main">
 
-    <section class="chcat_a">
-        <div class="chcat_in">
-            <div class="chcat_head">
-                <ol class="ch_crumb"><li><a href="../index.html">首頁</a></li><li><a href="../works.html#portfolio">作品</a></li><li><span>婚禮</span></li></ol>
-                <div class="chcat_en">Works · Wedding</div>
+    <!-- 版面和作品集頁（works.html）完全相同，切換分類時只有照片、標題和作品會變 -->
+    <section class="ch_banner" style="--bn_img:url(../../image/chiu/w_bridal.webp);--bn_pos:center 50%;--bn_img_m:url(../../image/chiu/960/w_bridal.webp);--bn_pos_m:center 40%">
+        <div class="ch_banner_bg"></div>
+        <div class="ch_banner_in">
+            <div data-animate-in="up">
+                <div class="ch_en">Works</div>
                 <h1>婚禮</h1>
-                <p>證婚捧花、新人捧花與婚紗拍攝捧花。我們會先和新人細聊婚紗、場合與喜歡的色調，保留花材自然的姿態，配出剛剛好的一束。</p>
             </div>
-            <nav class="chcat_tabs" aria-label="作品分類"><a href="../works.html#portfolio"><span>全部</span><sup>29</sup></a><a href="../works/gift.html"><span>訂製花禮</span><sup>12</sup></a><a href="../works/wedding.html" aria-current="page"><span>婚禮</span><sup>3</sup></a><a href="../works/space.html"><span>空間佈置</span><sup>7</sup></a><a href="../works/weekly.html"><span>商業週花</span><sup>3</sup></a><a href="../works/event.html"><span>活動・課程</span><sup>4</sup></a></nav>
+            <ol class="ch_crumb" data-animate-in="up"><li><a href="../index.html">首頁</a></li><li><a href="../works.html#portfolio">作品</a></li><li><span>婚禮</span></li></ol>
+        </div>
+    </section>
+
+    <section class="chw_b" id="portfolio">
+        <div class="chw_b01">
+            <div class="chw_b01_head">
+                <div class="ch_title" data-animate-in="left">
+                    <div class="ch_en">Wedding</div>
+                    <h2>台中婚禮捧花・新人捧花</h2>
+                </div>
+                <p data-animate-in="up">證婚捧花、新人捧花與婚紗拍攝捧花。我們會先和新人細聊婚紗、場合與喜歡的色調，保留花材自然的姿態，配出剛剛好的一束。</p>
+            </div>
+
+            <div class="chw_filter">
+                <ul aria-label="作品分類"><li><a href="../works.html#portfolio"><span>全部</span><sup>29</sup></a></li><li><a href="../works/gift.html#portfolio"><span>訂製花禮</span><sup>12</sup></a></li><li><a href="../works/wedding.html#portfolio" aria-current="page"><span>婚禮</span><sup>3</sup></a></li><li><a href="../works/space.html#portfolio"><span>空間佈置</span><sup>7</sup></a></li><li><a href="../works/weekly.html#portfolio"><span>商業週花</span><sup>3</sup></a></li><li><a href="../works/event.html#portfolio"><span>活動・課程</span><sup>4</sup></a></li></ul>
+                <p class="chw_count">共 <b>3</b> 件作品</p>
+            </div>
+
             <ul class="chw_grid">
                 <li class="ch_work" data-cat="wedding" style="--r:0.75"><a href="../works/bridal.html" data-cursor="View"><figure><img src="../../image/chiu/w_bridal.webp" srcset="../../image/chiu/480/w_bridal.webp 480w, ../../image/chiu/960/w_bridal.webp 960w, ../../image/chiu/w_bridal.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="婚禮｜證婚捧花｜柔粉與奶油杏" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>婚禮</i><h3>證婚捧花｜柔粉與奶油杏</h3></div></a></li>
                 <li class="ch_work" data-cat="wedding" style="--r:1.0"><a href="../works/couple.html" data-cursor="View"><figure><img src="../../image/chiu/w_couple.webp" srcset="../../image/chiu/480/w_couple.webp 480w, ../../image/chiu/960/w_couple.webp 960w, ../../image/chiu/w_couple.webp 1369w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="婚禮｜新人捧花｜時髦又漂亮" width="1369" height="1369" loading="lazy"></figure><div class="ch_work_txt"><i>婚禮</i><h3>新人捧花｜時髦又漂亮</h3></div></a></li>
                 <li class="ch_work" data-cat="wedding" style="--r:0.75"><a href="../works/yellow.html" data-cursor="View"><figure><img src="../../image/chiu/w_yellow.webp" srcset="../../image/chiu/480/w_yellow.webp 480w, ../../image/chiu/960/w_yellow.webp 960w, ../../image/chiu/w_yellow.webp 1200w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="婚禮｜婚紗拍攝捧花｜鵝黃與珍珠" width="1200" height="1600" loading="lazy"></figure><div class="ch_work_txt"><i>婚禮</i><h3>婚紗拍攝捧花｜鵝黃與珍珠</h3></div></a></li>
             </ul>
-            <div class="chcat_btns">
-                <a class="ch_btn fill" href="../contact.html"><span>預約諮詢</span><i></i></a>
-                <a class="ch_btn" href="../works.html#portfolio"><span>看全部作品</span><i></i></a>
-            </div>
         </div>
     </section>
 

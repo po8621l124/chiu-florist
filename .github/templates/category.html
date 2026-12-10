@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&family=Noto+Serif+TC:wght@400;500&family=Pinyon+Script&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&family=Noto+Serif+TC:wght@400;500&family=Pinyon+Script&display=swap"></noscript>
     <link rel="stylesheet" href="../css/chiu_common.css">
-    <link rel="stylesheet" href="../css/chiu_category.css">
+    <link rel="stylesheet" href="../css/chiu_works.css">
 </head>
 <body>
 
@@ -37,20 +37,34 @@
 <div class="hs_box">
 <main id="main">
 
-    <section class="chcat_a">
-        <div class="chcat_in">
-            <div class="chcat_head">
-                <ol class="ch_crumb"><li><a href="index.html">首頁</a></li><li><a href="works.html#portfolio">作品</a></li><li><span>{{name}}</span></li></ol>
-                <div class="chcat_en">Works · {{en}}</div>
+    <!-- 版面和作品集頁（works.html）完全相同，切換分類時只有照片、標題和作品會變 -->
+    <section class="ch_banner" style="--bn_img:url({{bn}});--bn_pos:center 50%;--bn_img_m:url({{bn_m}});--bn_pos_m:center 40%">
+        <div class="ch_banner_bg"></div>
+        <div class="ch_banner_in">
+            <div data-animate-in="up">
+                <div class="ch_en">Works</div>
                 <h1>{{name}}</h1>
-                <p>{{intro}}</p>
             </div>
-            <nav class="chcat_tabs" aria-label="作品分類">{{tabs}}</nav>
+            <ol class="ch_crumb" data-animate-in="up"><li><a href="index.html">首頁</a></li><li><a href="works.html#portfolio">作品</a></li><li><span>{{name}}</span></li></ol>
+        </div>
+    </section>
+
+    <section class="chw_b" id="portfolio">
+        <div class="chw_b01">
+            <div class="chw_b01_head">
+                <div class="ch_title" data-animate-in="left">
+                    <div class="ch_en">{{en}}</div>
+                    <h2>{{title}}</h2>
+                </div>
+                <p data-animate-in="up">{{intro}}</p>
+            </div>
+
+            <div class="chw_filter">
+                <ul aria-label="作品分類">{{tabs}}</ul>
+                <p class="chw_count">共 <b>{{count}}</b> 件作品</p>
+            </div>
+
             <ul class="chw_grid">{{cards}}</ul>
-            <div class="chcat_btns">
-                <a class="ch_btn fill" href="contact.html"><span>預約諮詢</span><i></i></a>
-                <a class="ch_btn" href="works.html#portfolio"><span>看全部作品</span><i></i></a>
-            </div>
         </div>
     </section>
 
