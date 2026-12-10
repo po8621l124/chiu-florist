@@ -114,28 +114,16 @@ def header_html(page):
 
 
 def footer_html():
-    """頁尾：拱形作品照＋品牌文字＋雜誌目錄式選單"""
-    links = ''.join(f'<li><a href="{h}"><b>{zh}</b><i>{en}</i></a></li>' for h, zh, en, _ in NAV)
-    arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
-    # 拱形照片：《緋紅歌劇》；這件作品被刪掉的話改用第一件直式作品
-    tall = [w for w in works if int(w.get('height') or 0) > int(w.get('width') or 0) * 1.15]
-    pic = next((w for w in works if w['image'] == 'w_opera.webp'), None) or tall[0]
+    """頁尾：置中簡約（Logo、選單、地點與社群、版權）"""
+    links = ''.join(f'<li><a href="{h}">{zh}</a></li>' for h, zh, _, _ in NAV)
     return (
         '<footer class="ch_footer"><div class="ch_footer_in">'
-        '<div class="ch_footer_main">'
-        f'<a class="ch_footer_pic" href="{work_page(pic)}" aria-label="作品：{esc(pic["title"])}">'
-        f'<img src="../image/chiu/480/{esc(pic["image"])}" alt="" width="480" height="640" loading="lazy"></a>'
-        '<div class="ch_footer_brand">'
         '<a class="ch_footer_logo" href="index.html" aria-label="CHIU.FLORIST 首頁"><i>Chiu</i><span>FLORIST</span></a>'
-        '<p class="ch_footer_tag">The Art of Florals<br><em>and</em> Spaces.</p>'
-        '<p>台中花藝工作室。訂製花禮、婚慶活動視覺佈置、商業軟裝空間設計、企業商用週花與花藝課程。</p>'
-        '<p>工作室｜台中市西屯區<br>採預約制，詳細地點請私訊詢問</p>'
-        '<a class="ch_footer_cta" href="contact.html">私訊小幫手<span aria-hidden="true">→</span></a>'
+        f'<nav class="ch_footer_nav" aria-label="頁尾選單"><ul>{links}</ul></nav>'
+        '<p class="ch_footer_addr">台中市西屯區・工作室採預約制</p>'
         '<p class="ch_footer_sns">'
-        f'<a href="{IG}" target="_blank" rel="noopener">Instagram{arrow}</a>'
-        f'<a href="{FB}" target="_blank" rel="noopener">Facebook{arrow}</a></p></div>'
-        f'<nav class="ch_footer_nav" aria-label="頁尾選單"><ul>{links}</ul></nav></div>'
-        '<p class="ch_footer_svc"><b>Services</b>訂製花禮<span>・</span>婚慶活動視覺佈置<span>・</span>商業軟裝空間設計<span>・</span>企業商用週花<span>・</span>專屬黃銅家飾選品</p>'
+        f'<a href="{IG}" target="_blank" rel="noopener">Instagram</a><span aria-hidden="true">·</span>'
+        f'<a href="{FB}" target="_blank" rel="noopener">Facebook</a></p>'
         f'<div class="ch_footer_c"><p>© {YEAR} CHIU.FLORIST. All rights reserved.</p>'
         '<p>Taichung, Taiwan<span class="ch_footer_time" hidden></span></p></div>'
         '</div></footer>')
