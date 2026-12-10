@@ -136,7 +136,7 @@ def layout(html, page):
     for part in ('header', 'footer'):
         html = html.replace(f'<script src="../js/chiu_layout.js" data-part="{part}"></script>',
                             f'<!--layout:{part}--><!--/layout:{part}-->')
-    page = 'works.html' if page.startswith('work-') else page   # 單一作品頁：選單標示在「作品」
+    page = 'works.html' if page.startswith('works/') else page   # 單一作品頁：選單標示在「作品」
     for part, inner in (('header', header_html(page)), ('footer', footer_html())):
         html = re.sub(rf'(<!--layout:{part}-->).*?(<!--/layout:{part}-->)', lambda m: m.group(1) + inner + m.group(2), html, flags=re.S)
     return html
@@ -147,9 +147,24 @@ works = data.get('works') or []
 
 
 def work_page(w):
-    """單一作品頁檔名：用照片檔名（w_bridal.webp → work-bridal.html），照片不換網址就不會變"""
+    """單一作品頁路徑（相對 html/）：用照片檔名（w_bridal.webp → works/bridal.html），照片不換網址就不會變"""
     stem = re.sub(r'\.webp$', '', str(w['image']))
-    return 'work-' + re.sub(r'^w_', '', stem).replace('_', '-').lower() + '.html'
+    return 'works/' + re.sub(r'^w_', '', stem).replace('_', '-').lower() + '.html'
+
+
+def deeper(html):
+    """作品頁放在 html/works/，比其他頁深一層：所有相對連結前面補一個 ../"""
+    def fix(u):
+        return u if not u or re.match(r'^([a-z][a-z0-9+.-]*:|#|/)', u) else '../' + u
+
+    def attr(m):
+        name, val = m.group(1), m.group(2)
+        if name == 'srcset':
+            val = ', '.join(' '.join([fix(part.split()[0])] + part.split()[1:]) for part in val.split(','))
+        else:
+            val = fix(val)
+        return f'{name}="{val}"'
+    return re.sub(r'(?<![\w-])(href|src|srcset)="([^"]*)"', attr, html)
 
 
 def work_img(w, sizes):
@@ -175,7 +190,7 @@ feat = [
     for w in works if w.get('featured')]
 index_parts = {'works:featured': block(feat, 16)}
 
-# ---------- 單一作品頁（html/work-*.html，每個作品一頁，讓 Google 能個別收錄） ----------
+# ---------- 單一作品頁（html/works/*.html，每個作品一頁，讓 Google 能個別收錄） ----------
 with open('.github/templates/work.html', encoding='utf-8') as f:
     WORK_TPL = f.read()
 
@@ -231,8 +246,9 @@ for i, w in enumerate(works):
         'next_href': work_page(next_w), 'next_title': esc(next_w['title']),
         'related': block([rel_card(x) for x in (same + other)[:3]], 16),
     }
-    pages[name] = layout(re.sub(r'\{\{(\w+)\}\}', lambda m: str(vals[m.group(1)]), WORK_TPL), name)
+    pages[name] = deeper(layout(re.sub(r'\{\{(\w+)\}\}', lambda m: str(vals[m.group(1)]), WORK_TPL), name))
 
+os.makedirs('html/works', exist_ok=True)
 for name, html in pages.items():
     path = f'html/{name}'
     old = open(path, encoding='utf-8', newline='').read() if os.path.exists(path) else None
@@ -240,8 +256,12 @@ for name, html in pages.items():
         with open(path, 'w', encoding='utf-8', newline='\n') as f:
             f.write(html)
         print('已更新', path)
-for old in os.listdir('html'):   # 作品刪掉 → 頁面一起移除
-    if old.startswith('work-') and old.endswith('.html') and old not in pages:
+for old in os.listdir('html/works'):   # 作品刪掉 → 頁面一起移除
+    if old.endswith('.html') and f'works/{old}' not in pages:
+        os.remove(f'html/works/{old}')
+        print('已刪除', f'html/works/{old}')
+for old in os.listdir('html'):   # 舊版放在 html/work-*.html 的作品頁
+    if old.startswith('work-') and old.endswith('.html'):
         os.remove(f'html/{old}')
         print('已刪除', f'html/{old}')
 
