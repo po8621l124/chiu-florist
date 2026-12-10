@@ -217,12 +217,12 @@ for i, w in enumerate(works):
         'title': esc(w['title']), 'label': esc(w['label']), 'cat': quote(str(w['category'])),
         'desc': esc(short_desc(w)), 'url': url, 'og_image': esc(share_img(w)),
         'ld': json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
-        'banner': '--bn_img:url(../image/chiu/w_fair.webp);--bn_pos:center 55%;--bn_img_m:url(../image/chiu/960/w_bridal.webp);--bn_pos_m:center 35%',   # 和作品頁同一張 Banner
         'land': ' is-land' if land else '',
-        'img': work_img(w, '(max-width: 1024px) 100vw, 600px' if not land else '(max-width: 1024px) 100vw, 1000px').replace('loading="lazy"', 'fetchpriority="high"'),
+        'img': work_img(w, '(max-width: 1024px) 100vw, 55vw' if not land else '(max-width: 1200px) 100vw, 1200px').replace('loading="lazy"', 'fetchpriority="high"'),
         'story': story_html(w.get('story')),
         'ig': esc(f'https://www.instagram.com/p/{w["instagram"]}/' if w.get('instagram') else IG),
         'prev_href': work_page(prev_w), 'prev_title': esc(prev_w['title']),
+        'prev_img': work_img(prev_w, '96px'), 'next_img': work_img(next_w, '96px'),
         'next_href': work_page(next_w), 'next_title': esc(next_w['title']),
         'related': block([rel_card(x) for x in (same + other)[:3]], 16),
     }

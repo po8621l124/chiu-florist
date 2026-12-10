@@ -30,37 +30,77 @@
     <link rel="stylesheet" href="../css/chiu_common.css">
 <style>
 /* ===== 單一作品 chwd_ ===== */
-.chwd_b{padding: calc(var(--pdy) * 1.1) var(--pdx) var(--pdy);}
-.chwd_b01{max-width: 1200px;width: 100%;margin: auto;display: grid;grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);gap: clamp(36px, 5vw, 90px);align-items: start;}
-.chwd_b01.is-land{grid-template-columns: minmax(0, 1fr);max-width: 1000px;}
-.chwd_b01 figure{background: var(--color-bg2);}
-.chwd_b01 figure img{width: 100%;height: auto;display: block;}
-.chwd_txt{position: sticky;top: 110px;}
-.is-land .chwd_txt{position: static;max-width: 760px;}
-.hs_box .chwd_txt > i{font-family: var(--Seriffont);font-style: normal;font-size: var(--f14);letter-spacing: .2em;color: var(--color-Sub);}
-.hs_box .chwd_txt h2{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f26);line-height: 1.6;letter-spacing: .12em;margin: 10px 0 28px;}
-.hs_box .chwd_story p{font-size: var(--f15);line-height: 2.1;letter-spacing: .08em;color: var(--colorText-sub);}
-.chwd_story p + p{margin-top: 1.2em;}
-.chwd_btns{display: flex;flex-wrap: wrap;gap: 14px;margin-top: 40px;}
-.chwd_nav{max-width: 1200px;margin: clamp(60px, 7vw, 100px) auto 0;display: grid;grid-template-columns: 1fr 1fr;gap: 30px;padding-top: 30px;border-top: 1px solid var(--color-line) !important;}
-.chwd_nav a{display: flex;flex-direction: column;gap: 6px;}
-.chwd_nav a.next{text-align: right;}
-.hs_box .chwd_nav small{font-family: var(--Corfont);font-style: italic;font-size: var(--f18);color: var(--color-Sub);}
-.hs_box .chwd_nav span{font-family: var(--Seriffont);font-size: var(--f15);letter-spacing: .1em;transition: color .3s;}
+
+/* a 作品主體：深色底，照片＋文字（和作品集燈箱同一種氛圍） */
+.chwd_a{background: var(--color-dark2);padding: calc(var(--hd_h) + clamp(24px, 3vw, 50px)) var(--pdx) clamp(70px, 8vw, 130px);}
+.chwd_a01{max-width: 1440px;margin: auto;display: grid;grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);gap: clamp(40px, 6vw, 120px);align-items: start;}
+.chwd_pic{position: sticky;top: 100px;}
+.chwd_pic img{width: auto;max-width: 100%;height: auto;max-height: calc(100vh - 150px);margin: 0 auto;}
+.chwd_info{padding-top: clamp(10px, 2vw, 40px);}
+.hs_box .chwd_info .ch_crumb{margin-bottom: clamp(30px, 4vw, 60px);}
+.hs_box .chwd_en{font-family: var(--Corfont);font-style: italic;font-size: var(--f20);letter-spacing: .04em;color: var(--color-Sub);}
+.hs_box .chwd_en b{font-family: var(--Seriffont);font-style: normal;font-weight: 400;font-size: var(--f14);letter-spacing: .25em;color: var(--color-Sub);margin-left: 12px;padding-left: 14px;border-left: 1px solid rgba(180,141,85,.5) !important;}
+.hs_box .chwd_info h1{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f32);line-height: 1.55;letter-spacing: .12em;color: var(--colorText-whi);margin-top: 16px;}
+.chwd_info h1::after{content: '';display: block;width: 40px;height: 1px;background: var(--color-Sub);margin: clamp(26px, 3vw, 40px) 0;}
+.hs_box .chwd_story p{font-size: var(--f15);line-height: 2.15;letter-spacing: .1em;color: rgba(244,239,230,.74);}
+.chwd_story p + p{margin-top: 1.3em;}
+.chwd_btns{display: flex;flex-wrap: wrap;gap: 14px;margin-top: clamp(36px, 4vw, 56px);}
+.hs_box .chwd_btns .ch_btn:not(.fill) span{color: var(--colorText-whi);}
+.hs_box .chwd_btns .ch_btn.fill{background: var(--color-Sub);}
+.hs_box .chwd_btns .ch_btn.fill span{color: #fff;}
+.chwd_btns .ch_btn.fill i{background: #fff;}
+
+/* 橫圖：照片在上、文字在下分左右 */
+.chwd_a01.is-land{grid-template-columns: minmax(0, 1fr);max-width: 1200px;gap: clamp(40px, 5vw, 70px);}
+.is-land .chwd_pic{position: static;}
+.is-land .chwd_pic img{max-height: 78vh;}
+.is-land .chwd_info{padding-top: 0;display: grid;grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);grid-template-areas: "head story" "btns story";grid-template-rows: auto 1fr;column-gap: clamp(40px, 6vw, 100px);align-items: start;}
+.is-land .chwd_head{grid-area: head;}
+.is-land .chwd_story{grid-area: story;}
+.is-land .chwd_btns{grid-area: btns;align-self: start;}
+.is-land .chwd_info h1::after{margin-bottom: 0;}
+
+/* b 上一件／下一件＋更多作品 */
+.chwd_b{padding: clamp(70px, 8vw, 120px) var(--pdx) calc(var(--pdy) * 1.2);}
+.chwd_b01{max-width: 1200px;margin: auto;}
+.chwd_nav{display: grid;grid-template-columns: 1fr 1fr;border-top: 1px solid var(--color-line) !important;border-bottom: 1px solid var(--color-line) !important;margin-bottom: clamp(70px, 8vw, 120px);}
+.chwd_nav a{display: grid;grid-template-columns: 96px minmax(0, 1fr);align-items: center;gap: 24px;padding: 26px 0;}
+.chwd_nav a + a{border-left: 1px solid var(--color-line) !important;padding-left: clamp(20px, 3vw, 50px);}
+.chwd_nav a.next{grid-template-columns: minmax(0, 1fr) 96px;text-align: right;}
+.chwd_nav a.next figure{order: 2;}
+.chwd_nav figure{overflow: hidden;}
+.chwd_nav img{width: 96px;height: 96px;object-fit: cover;transition: transform 1s var(--ease);}
+.chwd_nav a:hover img{transform: scale(1.08);}
+.hs_box .chwd_nav small{display: block;font-family: var(--Corfont);font-style: italic;font-size: var(--f18);color: var(--color-Sub);}
+.hs_box .chwd_nav span{display: block;font-family: var(--Seriffont);font-size: var(--f16);letter-spacing: .1em;line-height: 1.7;margin-top: 4px;transition: color .3s;}
 .hs_box .chwd_nav a:hover span{color: var(--color-Main);}
-.chwd_c{padding: clamp(40px, 5vw, 80px) var(--pdx) calc(var(--pdy) * 1.2);}
-.chwd_c01{max-width: 1200px;margin: auto;}
-.chwd_c01 .ch_title{margin-bottom: 44px;}
-.chwd_rel{display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 36px;align-items: start;}
+.chwd_b01 > .ch_title{margin-bottom: clamp(36px, 4vw, 54px);}
+.chwd_rel{display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: clamp(20px, 3vw, 40px);}
+.chwd_rel figure img{aspect-ratio: 1 / 1;object-fit: cover;}
+
 @media (max-width: 1024px){
-    .chwd_b01{grid-template-columns: minmax(0, 1fr);}
-    .chwd_txt{position: static;}
+    .chwd_a01, .chwd_a01.is-land{grid-template-columns: minmax(0, 1fr);gap: 36px;}
+    .chwd_a{padding-left: 0;padding-right: 0;}
+    .chwd_pic{position: static;}
+    .chwd_pic img, .is-land .chwd_pic img{max-height: 85vh;}
+    .chwd_info, .is-land .chwd_info{display: block;padding: 0 var(--pdx);}
+    .is-land .chwd_info h1::after{margin-bottom: clamp(26px, 3vw, 40px);}
+    .hs_box .chwd_info .ch_crumb{margin-bottom: 26px;}
 }
 @media (max-width: 768px){
+    .hs_box .chwd_info h1{font-size: var(--f24);letter-spacing: .08em;}
+    .hs_box .chwd_story p{font-size: var(--f15);letter-spacing: .06em;line-height: 2.05;}
+    .chwd_btns{flex-direction: column;align-items: stretch;}
+    .chwd_btns .ch_btn{justify-content: center;}
+    .chwd_nav{grid-template-columns: 1fr;margin-bottom: 64px;}
+    .chwd_nav a, .chwd_nav a.next{grid-template-columns: 72px minmax(0, 1fr);gap: 18px;padding: 18px 0;text-align: left;}
+    .chwd_nav a + a{border-left: 0 !important;border-top: 1px solid var(--color-line) !important;padding-left: 0;}
+    .chwd_nav a.next figure{order: 0;}
+    .chwd_nav img{width: 72px;height: 72px;}
     .chwd_rel{grid-template-columns: repeat(2, minmax(0, 1fr));gap: 14px;}
     .chwd_rel > :nth-child(3){display: none;}
-    .chwd_nav{grid-template-columns: 1fr;gap: 20px;}
-    .chwd_nav a.next{text-align: left;}
+    .chwd_rel .ch_work_txt{padding-top: 10px;gap: 0;}
+    .hs_box .chwd_rel .ch_work_txt h3{font-size: var(--f15);line-height: 1.55;letter-spacing: .05em;}
 }
 </style>
 </head>
@@ -71,38 +111,30 @@
 <div class="hs_box">
 <main id="main">
 
-    <section class="ch_banner" style="--bn_img:url(../image/chiu/w_fair.webp);--bn_pos:center 55%;--bn_img_m:url(../image/chiu/960/w_bridal.webp);--bn_pos_m:center 35%">
-        <div class="ch_banner_bg"></div>
-        <div class="ch_banner_in">
-            <div data-animate-in="up">
-                <div class="ch_en">Works</div>
-                <h1>藍紫色調｜慵懶日子</h1>
+    <section class="chwd_a">
+        <div class="chwd_a01 is-land">
+            <div class="chwd_pic"><figure><img src="../image/chiu/w_blue.webp" srcset="../image/chiu/480/w_blue.webp 480w, ../image/chiu/960/w_blue.webp 960w, ../image/chiu/w_blue.webp 2000w" sizes="(max-width: 1200px) 100vw, 1200px" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜藍紫色調｜慵懶日子" width="2000" height="1124" fetchpriority="high"></figure></div>
+            <div class="chwd_info">
+                <div class="chwd_head">
+                    <ol class="ch_crumb"><li><a href="index.html">首頁</a></li><li><a href="works.html#portfolio">作品</a></li><li><span>訂製花禮</span></li></ol>
+                    <div class="chwd_en">Works<b>訂製花禮</b></div>
+                    <h1>藍紫色調｜慵懶日子</h1>
+                </div>
+                <div class="chwd_story"><p>藍紫色調，美得讓人移不開目光。</p><p>揉合了萬代蘭、繡球與神祕的洋薊，隨性優雅、帶點個性的生命力。擺在桌上一隅，空氣彷彿都安靜了下來，很有幾分慵懶日子的氛圍。</p></div>
+                <div class="chwd_btns">
+                    <a class="ch_btn fill" href="contact.html"><span>預約諮詢</span><i></i></a>
+                    <a class="ch_btn" href="https://www.instagram.com/p/Dda-5t3kYC9/" target="_blank" rel="noopener"><span>在 Instagram 查看</span><i></i></a>
+                </div>
             </div>
-            <ol class="ch_crumb" data-animate-in="up"><li><a href="index.html">首頁</a></li><li><a href="works.html#portfolio">作品</a></li><li><span>訂製花禮</span></li></ol>
         </div>
     </section>
 
     <section class="chwd_b">
-        <div class="chwd_b01 is-land">
-            <figure data-animate-in="up"><img src="../image/chiu/w_blue.webp" srcset="../image/chiu/480/w_blue.webp 480w, ../image/chiu/960/w_blue.webp 960w, ../image/chiu/w_blue.webp 2000w" sizes="(max-width: 1024px) 100vw, 1000px" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜藍紫色調｜慵懶日子" width="2000" height="1124" fetchpriority="high"></figure>
-            <div class="chwd_txt">
-                <i>訂製花禮</i>
-                <h2>藍紫色調｜慵懶日子</h2>
-                <div class="chwd_story"><p>藍紫色調，美得讓人移不開目光。</p><p>揉合了萬代蘭、繡球與神祕的洋薊，隨性優雅、帶點個性的生命力。擺在桌上一隅，空氣彷彿都安靜了下來，很有幾分慵懶日子的氛圍。</p></div>
-                <div class="chwd_btns">
-                    <a class="ch_btn" href="https://www.instagram.com/p/Dda-5t3kYC9/" target="_blank" rel="noopener"><span>在 Instagram 查看</span><i></i></a>
-                    <a class="ch_btn" href="works.html?cat=gift#portfolio"><span>更多訂製花禮作品</span><i></i></a>
-                </div>
-            </div>
-        </div>
-        <nav class="chwd_nav" aria-label="其他作品">
-            <a class="prev" href="work-altar.html"><small>Prev</small><span>神聖領域｜對稱線條花藝</span></a>
-            <a class="next" href="work-box.html"><small>Next</small><span>《 綻於夜中的凜光 》</span></a>
-        </nav>
-    </section>
-
-    <section class="chwd_c">
-        <div class="chwd_c01">
+        <div class="chwd_b01">
+            <nav class="chwd_nav" aria-label="上一件與下一件作品">
+                <a class="prev" href="work-altar.html"><figure><img src="../image/chiu/w_altar.webp" srcset="../image/chiu/480/w_altar.webp 480w, ../image/chiu/960/w_altar.webp 960w, ../image/chiu/w_altar.webp 2000w" sizes="96px" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜神聖領域｜對稱線條花藝" width="2000" height="1125" loading="lazy"></figure><div><small>Prev</small><span>神聖領域｜對稱線條花藝</span></div></a>
+                <a class="next" href="work-box.html"><figure><img src="../image/chiu/w_box.webp" srcset="../image/chiu/480/w_box.webp 480w, ../image/chiu/960/w_box.webp 960w, ../image/chiu/w_box.webp 2000w" sizes="96px" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜《 綻於夜中的凜光 》" width="2000" height="1047" loading="lazy"></figure><div><small>Next</small><span>《 綻於夜中的凜光 》</span></div></a>
+            </nav>
             <div class="ch_title" data-animate-in="left">
                 <div class="ch_en">More Works</div>
                 <h2>你可能也會喜歡</h2>
