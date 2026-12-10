@@ -21,6 +21,7 @@
     ];
 
     var page = location.pathname.split('/').pop() || 'index.html';
+    if (page.indexOf('work-') === 0) page = 'works.html';   /* 單一作品頁：選單標示在「作品」 */
     function cur(href) { return href.split('#')[0] === page ? ' aria-current="page"' : ''; }
     function pad(n) { return (n < 10 ? '0' : '') + n; }
 

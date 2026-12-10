@@ -71,6 +71,12 @@ data = load('works')
 works = data.get('works') or []
 
 
+def work_page(w):
+    """單一作品頁檔名：用照片檔名（w_bridal.webp → work-bridal.html），照片不換網址就不會變"""
+    stem = re.sub(r'\.webp$', '', str(w['image']))
+    return 'work-' + re.sub(r'^w_', '', stem).replace('_', '-').lower() + '.html'
+
+
 def work_img(w, sizes):
     return img(w, sizes, w['label'] + '｜' + w['title'])
 
@@ -84,16 +90,80 @@ filters = ['<li><button type="button" data-filter="all" aria-pressed="true"><spa
     for c in data['categories']]
 cards = [
     f'<li class="ch_work" data-cat="{esc(w["category"])}" data-ig="{esc(w.get("instagram"))}">'
-    f'<button type="button" data-cursor="View"><figure>{work_img(w, "(max-width: 768px) 50vw, 33vw")}</figure>{work_txt(w)}</button>'
+    f'<a href="{work_page(w)}" data-cursor="View"><figure>{work_img(w, "(max-width: 768px) 50vw, 33vw")}</figure>{work_txt(w)}</a>'
     f'<div class="chw_story" hidden>{esc(w.get("story"))}</div></li>'
     for w in works]
 put('html/works.html', {'works:filter': ''.join(filters), 'works:count': str(len(works)), 'works:grid': block(cards, 16)})
 
 feat = [
-    f'<article class="ch_work"><a href="works.html?cat={quote(str(w["category"]))}#portfolio" data-cursor="View">'
+    f'<article class="ch_work"><a href="{work_page(w)}" data-cursor="View">'
     f'<figure>{work_img(w, "(max-width: 768px) 70vw, 340px")}</figure>{work_txt(w)}</a></article>'
     for w in works if w.get('featured')]
 index_parts = {'works:featured': block(feat, 16)}
+
+# ---------- 單一作品頁（html/work-*.html，每個作品一頁，讓 Google 能個別收錄） ----------
+with open('.github/templates/work.html', encoding='utf-8') as f:
+    WORK_TPL = f.read()
+
+
+def story_html(s):
+    paras = [p.strip() for p in re.split(r'\n\s*\n', str(s or '')) if p.strip()]
+    return ''.join('<p>' + '<br>'.join(esc(l.strip()) for l in p.split('\n')) + '</p>' for p in paras)
+
+
+def short_desc(w):
+    text = re.sub(r'@\S+', '', ' '.join(lines(w.get('story'))))
+    text = re.sub(r'\s+', ' ', text).strip()
+    head = f'{w["label"]}作品｜{w["title"]}。'
+    return head + (text[:80] + '…' if len(text) > 80 else text)
+
+
+def rel_card(w):
+    return (f'<article class="ch_work" data-animate-in="up"><a href="{work_page(w)}" data-cursor="View">'
+            f'<figure>{work_img(w, "(max-width: 768px) 50vw, 380px")}</figure>{work_txt(w)}</a></article>')
+
+
+pages = {}
+for i, w in enumerate(works):
+    name = work_page(w)
+    if name in pages:
+        raise SystemExit(f'兩個作品用了同一張照片檔名：{w["image"]}')
+    prev_w, next_w = works[i - 1], works[(i + 1) % len(works)]
+    same = [x for x in works[i + 1:] + works[:i] if x['category'] == w['category']]
+    other = [x for x in works[i + 1:] + works[:i] if x['category'] != w['category']]
+    url = f'{SITE}/html/{name}'
+    ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': '首頁', 'item': f'{SITE}/html/index.html'},
+        {'@type': 'ListItem', 'position': 2, 'name': '作品', 'item': f'{SITE}/html/works.html'},
+        {'@type': 'ListItem', 'position': 3, 'name': w['title'], 'item': url}]}
+    land = int(w.get('width') or 0) >= int(w.get('height') or 1) * 1.15
+    vals = {
+        'title_full': esc(f'{w["title"]}｜{w["label"]}｜CHIU.FLORIST 台中花藝'),
+        'title': esc(w['title']), 'label': esc(w['label']), 'cat': quote(str(w['category'])),
+        'desc': esc(short_desc(w)), 'url': url, 'og_image': esc(share_img(w)),
+        'ld': json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
+        'banner': '--bn_img:url(../image/chiu/w_fair.webp);--bn_pos:center 55%;--bn_img_m:url(../image/chiu/960/w_bridal.webp);--bn_pos_m:center 35%',   # 和作品頁同一張 Banner
+        'land': ' is-land' if land else '',
+        'img': work_img(w, '(max-width: 1024px) 100vw, 600px' if not land else '(max-width: 1024px) 100vw, 1000px').replace('loading="lazy"', 'fetchpriority="high"'),
+        'story': story_html(w.get('story')),
+        'ig': esc(f'https://www.instagram.com/p/{w["instagram"]}/' if w.get('instagram') else IG),
+        'prev_href': work_page(prev_w), 'prev_title': esc(prev_w['title']),
+        'next_href': work_page(next_w), 'next_title': esc(next_w['title']),
+        'related': block([rel_card(x) for x in (same + other)[:3]], 16),
+    }
+    pages[name] = re.sub(r'\{\{(\w+)\}\}', lambda m: str(vals[m.group(1)]), WORK_TPL)
+
+for name, html in pages.items():
+    path = f'html/{name}'
+    old = open(path, encoding='utf-8', newline='').read() if os.path.exists(path) else None
+    if html != old:
+        with open(path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(html)
+        print('已更新', path)
+for old in os.listdir('html'):   # 作品刪掉 → 頁面一起移除
+    if old.startswith('work-') and old.endswith('.html') and old not in pages:
+        os.remove(f'html/{old}')
+        print('已刪除', f'html/{old}')
 
 # ---------- 運費與配送（首頁、聯絡頁、聖誕頁） ----------
 ship = load('shipping')
@@ -282,8 +352,8 @@ def lastmod(path):
     return day or TODAY
 
 
-urls = ''.join(f'  <url><loc>{SITE}/html/{p}.html</loc><lastmod>{lastmod(f"html/{p}.html")}</lastmod></url>\n'
-               for p in ('index', 'about', 'works', 'lessons', 'contact', 'christmas'))
+urls = ''.join(f'  <url><loc>{SITE}/html/{p}</loc><lastmod>{lastmod(f"html/{p}")}</lastmod></url>\n'
+               for p in [f'{n}.html' for n in ('index', 'about', 'works', 'lessons', 'contact', 'christmas')] + list(pages))
 sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
 with open('sitemap.xml', encoding='utf-8') as f:
