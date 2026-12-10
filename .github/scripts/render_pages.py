@@ -164,9 +164,8 @@ filters = ['<li><button type="button" data-filter="all" aria-pressed="true"><spa
     f'<li><button type="button" data-filter="{esc(c["id"])}" aria-pressed="false"><span>{esc(c["name"])}</span><sup></sup></button></li>'
     for c in data['categories']]
 cards = [
-    f'<li class="ch_work" data-cat="{esc(w["category"])}" data-ig="{esc(w.get("instagram"))}">'
-    f'<a href="{work_page(w)}" data-cursor="View"><figure>{work_img(w, "(max-width: 768px) 50vw, 33vw")}</figure>{work_txt(w)}</a>'
-    f'<div class="chw_story" hidden>{esc(w.get("story"))}</div></li>'
+    f'<li class="ch_work" data-cat="{esc(w["category"])}">'
+    f'<a href="{work_page(w)}" data-cursor="View"><figure>{work_img(w, "(max-width: 768px) 50vw, 33vw")}</figure>{work_txt(w)}</a></li>'
     for w in works]
 put('html/works.html', {'works:filter': ''.join(filters), 'works:count': str(len(works)), 'works:grid': block(cards, 16)})
 

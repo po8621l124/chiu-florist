@@ -81,7 +81,7 @@ body:has(.ch_header:not(.is-hidden).is-scrolled) .chw_filter{top: 74px;}
 .chw_pager .chw_pg_arw svg{width: 18px;height: 18px;}
 .chw_grid > li.is-enter{animation: chw_in .7s var(--ease) both;animation-delay: calc(var(--n, 0) * 60ms);}
 @keyframes chw_in{from{opacity: 0;transform: translateY(30px);}to{opacity: 1;transform: none;}}
-.chw_grid > li > a{display: block;width: 100%;text-align: left;background: none;cursor: zoom-in;}
+.chw_grid > li > a{display: block;width: 100%;text-align: left;background: none;cursor: pointer;}
 .chw_grid figure{position: relative;}
 .chw_grid figure::after{content: '+';position: absolute;right: 16px;bottom: 16px;width: 44px;height: 44px;border-radius: 50%;display: grid;place-items: center;background: rgba(245,240,232,.92);color: var(--colorText);font-family: var(--Corfont);font-size: 26px;line-height: 1;opacity: 0;transform: scale(.6);transition: opacity .4s, transform .5s var(--ease);}
 .chw_grid > li > a:is(:hover, :focus-visible) figure::after{opacity: 1;transform: none;}
@@ -89,39 +89,6 @@ body:has(.ch_header:not(.is-hidden).is-scrolled) .chw_filter{top: 74px;}
 .hs_box .chw_grid > li > a:hover h3{color: var(--color-Main);}
 .chw_empty{display: none;text-align: center;padding: 80px 0;}
 
-/* 燈箱 */
-/* 燈箱：依照片方向切換版型（直圖左右並排、橫圖上下），手機全螢幕 */
-.chw_lb{border: 0;padding: 0;margin: auto;width: fit-content;max-width: min(1280px, 94vw);max-height: 92vh;max-height: 92dvh;background: var(--color-bg);overflow: hidden;}
-body:has(.chw_lb[open]){overflow: hidden;}
-.chw_lb::backdrop{background: rgba(var(--rgb_dark),.85);-webkit-backdrop-filter: blur(4px);backdrop-filter: blur(4px);}
-.chw_lb[open]{animation: chw_lb_in .5s var(--ease);}
-@keyframes chw_lb_in{from{opacity: 0;transform: translateY(30px) scale(.98);}to{opacity: 1;transform: none;}}
-.chw_lb_in{display: grid;grid-template-columns: minmax(0, auto) minmax(340px, 440px);max-height: inherit;}
-.chw_lb figure{background: var(--color-dark);display: flex;align-items: center;justify-content: center;min-width: 0;min-height: 0;}
-.hs_box .chw_lb figure img{display: block;width: auto;height: auto;max-width: 100%;max-height: 92vh;max-height: 92dvh;object-fit: contain;}
-.chw_lb_txt{padding: clamp(28px, 3.5vw, 52px);overflow-y: auto;display: flex;flex-direction: column;min-height: 0;}
-.hs_box .chw_lb_txt i{font-size: var(--f14);letter-spacing: .25em;color: var(--color-Sub);}
-.hs_box .chw_lb_txt h3{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f26);letter-spacing: .1em;line-height: 1.6;margin: 10px 0 22px;padding-right: 40px;}
-.hs_box .chw_lb_txt p{white-space: pre-line;line-height: 2;}
-.chw_lb_txt .ch_btn{align-self: flex-start;}
-.chw_lb_txt .chw_lb_gap{flex: 1;min-height: 30px;}
-.chw_lb_nav{display: flex;align-items: center;gap: 14px;margin-top: 30px;padding-top: 22px;border-top: 1px solid var(--color-line) !important;}
-.hs_box .chw_lb_nav span{font-family: var(--Corfont);font-size: var(--f18);color: var(--colorText-sub);margin-right: auto;}
-/* 橫圖：圖片在上，下方左欄標題、右欄說明 */
-.chw_lb[data-orient="land"] .chw_lb_in{grid-template-columns: minmax(0, 1fr);grid-template-rows: auto auto;overflow-y: auto;}
-.hs_box .chw_lb[data-orient="land"] figure img{width: 100%;max-height: 54vh;max-height: 54dvh;}
-.chw_lb[data-orient="land"] .chw_lb_txt{display: grid;grid-template-rows: auto auto 1fr;overflow: visible;grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);column-gap: clamp(30px, 4vw, 60px);align-content: start;}
-.chw_lb[data-orient="land"] .chw_lb_txt > i{grid-column: 1;grid-row: 1;}
-.chw_lb[data-orient="land"] .chw_lb_txt > h3{grid-column: 1;grid-row: 2;}
-.chw_lb[data-orient="land"] .chw_lb_txt > .ch_btn{grid-column: 1;grid-row: 3;align-self: start;justify-self: start;}
-.chw_lb[data-orient="land"] .chw_lb_txt > p{grid-column: 2;grid-row: 1 / span 3;}
-.chw_lb[data-orient="land"] .chw_lb_gap{display: none;}
-.chw_lb[data-orient="land"] .chw_lb_nav{grid-column: 1 / -1;}
-/* 關閉鈕放在框內右上角 */
-.chw_lb_close{position: absolute;top: 14px;right: 14px;z-index: 2;width: 44px;height: 44px;border-radius: 50%;background: rgba(var(--rgb_dark),.55);border: 1px solid rgba(244,239,230,.55) !important;color: #fff;-webkit-backdrop-filter: blur(6px);backdrop-filter: blur(6px);cursor: pointer;display: grid;place-items: center;transition: background-color .3s, transform .5s var(--ease);}
-.chw_lb_close:hover{background: var(--color-Sub);transform: rotate(90deg);}
-.chw_lb_close svg{width: 18px;height: 18px;}
-.chw_lb_more{display: none;}
 
 /* --- Media Queries --- */
 @media (max-width: 1440px) {
@@ -134,38 +101,6 @@ body:has(.chw_lb[open]){overflow: hidden;}
     body:has(.ch_header:not(.is-hidden).is-scrolled) .chw_filter{top: 64px;}
 }
 @media (max-width: 768px) {
-    /* 燈箱（手機）：全黑看圖模式。照片為主角、左右滑動切換，文案收在「作品故事」 */
-    .chw_lb{width: 100vw;max-width: 100vw;height: 100dvh;max-height: 100dvh;margin: 0;background: var(--color-dark2);overflow: hidden;}
-    .chw_lb::backdrop{background: var(--color-dark2);}
-    .chw_lb_in, .chw_lb[data-orient="land"] .chw_lb_in{display: grid;height: 100%;max-height: none;overflow: hidden;grid-template-columns: 1fr auto;grid-template-rows: auto minmax(0, 1fr) auto auto auto auto;grid-template-areas: "nav nav" "fig fig" "cat cat" "title title" "more ig" "story story";padding-bottom: calc(18px + env(safe-area-inset-bottom));}
-    .chw_lb_txt, .chw_lb[data-orient="land"] .chw_lb_txt{display: contents;}
-    .chw_lb_nav{grid-area: nav;margin: 0;padding: 16px 70px 12px 20px;border: 0 !important;justify-content: flex-start;gap: 10px;}
-    .hs_box .chw_lb_nav span{order: 2;margin: 0 6px;color: rgba(244,239,230,.75);font-size: var(--f16);letter-spacing: .1em;}
-    .chw_lb_nav .ch_arw.prev{order: 1;}
-    .chw_lb_nav .ch_arw.next{order: 3;}
-    .chw_lb_nav .ch_arw{width: 36px;height: 36px;color: var(--colorText-whi);border-color: rgba(244,239,230,.3) !important;}
-    .chw_lb_nav .ch_arw:disabled{color: var(--colorText-whi);}
-    .chw_lb figure{grid-area: fig;background: transparent;padding: 0;touch-action: pan-y;}
-    .hs_box .chw_lb figure img, .hs_box .chw_lb[data-orient="land"] figure img{width: 100%;height: 100%;max-height: none;object-fit: contain;transition: opacity .3s;}
-    .hs_box .chw_lb_txt > i{grid-area: cat;padding: 18px 20px 0;}
-    .hs_box .chw_lb_txt h3, .hs_box .chw_lb[data-orient="land"] .chw_lb_txt > h3{grid-area: title;margin: 4px 0 0;padding: 0 20px;font-size: var(--f20);color: var(--colorText-whi);}
-    .chw_lb_more{grid-area: more;display: inline-flex;align-items: center;gap: 8px;justify-self: start;margin: 14px 0 0 20px;padding: 8px 0;background: none;cursor: pointer;}
-    .hs_box .chw_lb_more span{font-size: var(--f15);letter-spacing: .15em;color: rgba(244,239,230,.85);}
-    .chw_lb_more i{width: 8px;height: 8px;border-right: 1px solid var(--color-Sub);border-bottom: 1px solid var(--color-Sub);transform: rotate(45deg) translateY(-2px);transition: transform .4s var(--ease);}
-    .chw_lb_more[aria-expanded="true"] i{transform: rotate(-135deg) translateY(-2px);}
-    .chw_lb_txt .ch_btn, .chw_lb[data-orient="land"] .chw_lb_txt > .ch_btn{grid-area: ig;align-self: center;margin: 14px 20px 0 0;padding: 8px 16px;}
-    .hs_box .chw_lb_txt .ch_btn span{font-size: var(--f14);letter-spacing: .1em;}
-    .hs_box .chw_lb_txt p, .hs_box .chw_lb[data-orient="land"] .chw_lb_txt > p{grid-area: story;display: none;margin: 12px 20px 0;padding: 14px 0 0;border-top: 1px solid rgba(244,239,230,.14);max-height: 36dvh;overflow-y: auto;font-size: var(--f15);line-height: 1.9;color: rgba(244,239,230,.78);}
-    .hs_box .chw_lb.is-story[data-orient] .chw_lb_txt > p{display: block;}
-    .chw_lb_gap, .chw_lb[data-orient="land"] .chw_lb_gap{display: none;}
-    /* 蓋過桌機橫圖版型的格線位置 */
-    .hs_box .chw_lb[data-orient] .chw_lb_txt > i{grid-area: cat;}
-    .hs_box .chw_lb[data-orient] .chw_lb_txt > h3{grid-area: title;}
-    .hs_box .chw_lb[data-orient] .chw_lb_txt > .ch_btn{grid-area: ig;}
-    .hs_box .chw_lb[data-orient] .chw_lb_txt > p{grid-area: story;scrollbar-width: thin;scrollbar-color: rgba(180,141,85,.5) transparent;}
-    .hs_box .chw_lb[data-orient] .chw_lb_nav{grid-area: nav;}
-    .hs_box .chw_lb[data-orient] .chw_lb_more{grid-area: more;}
-    .chw_lb_close{top: 14px;right: 16px;width: 40px;height: 40px;background: transparent;border-color: rgba(244,239,230,.3) !important;}
     /* 分類：3×2 等寬方格，一次看到全部；數量置中顯示 */
     .chw_filter{position: static;flex-direction: column;align-items: stretch;gap: 14px;padding: 0;margin-bottom: 36px;border: 0 !important;}
     .chw_filter ul{display: grid;grid-template-columns: repeat(3, 1fr);gap: 8px;}
@@ -228,190 +163,40 @@ body:has(.chw_lb[open]){overflow: hidden;}
 
             <!-- 作品卡由 .github/scripts/render_pages.py 依 data/works.json 自動產生，不要手動改標記之間的內容 -->
             <ul class="chw_grid"><!--works:grid-->
-                <li class="ch_work" data-cat="gift" data-ig="DgoT_S5kYO9"><a href="work-xmas-wall.html" data-cursor="View"><figure><img src="../image/chiu/w_xmas_wall.webp" srcset="../image/chiu/480/w_xmas_wall.webp 480w, ../image/chiu/960/w_xmas_wall.webp 960w, ../image/chiu/w_xmas_wall.webp 1286w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜壁掛諾貝松聖誕樹" width="1286" height="1714" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>壁掛諾貝松聖誕樹</h3></div></a><div class="chw_story" hidden>最近很多客人問：「 想要有真樹的香氣與質感，但家裡怕佔空間、又怕貓主子或小朋友推倒怎麼辦？ 」
-
-答案就是它——
-【 December Limited｜壁掛諾貝松聖誕樹 】✨
-
-嚴選枝葉飽滿的進口諾貝松，純手工製出立體層次。一靠近就能聞到天然的森林松香，不僅不佔地面一絲空間，掛在玄關、客廳主牆或餐桌旁，瞬間就能讓家裡的質感升級。
-
-一面牆就能撐起整個冬天的儀式感 🎄
-
-為什麼這棵🎄值得收藏？
-
-1. 進口新鮮諾貝松：針葉厚實不掉葉，隨時間自然風乾後會轉為復古的霧綠色，整整一個冬天都美得像幅畫。
-
-2. 獨家訂製配飾：捨棄俗氣的亮面塑膠感，選用酒紅絲絨緞帶、古典珍珠鍊、紅酒軟木塞與霧面質感玻璃球飾，低調卻處處是細節。
-
-3. 零難度佈置：收到即可直接懸掛，聖誕節過後也無需煩惱大型樹體的回收問題。
-
-今年，用一份有溫度的森林氣息
-犒賞辛苦一年的自己吧✨✨</div></li>
-                <li class="ch_work" data-cat="space" data-ig="Dgg5u3VEXw7"><a href="work-jhwrap.html" data-cursor="View"><figure><img src="../image/chiu/w_jhwrap.webp" srcset="../image/chiu/480/w_jhwrap.webp 480w, ../image/chiu/960/w_jhwrap.webp 960w, ../image/chiu/w_jhwrap.webp 1364w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜JH Wrap 台中公益店｜聖誕空間佈置" width="1364" height="768" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>JH Wrap 台中公益店｜聖誕空間佈置</h3></div></a><div class="chw_story" hidden>這次受邀為 「 JH Wrap 台中公益店 」 打造聖誕空間佈置
-從選材開始就能感受到他們對細節與品味的堅持 ——
-
-在多數商業空間選擇人造樹的情況下，他們毫不猶豫地選用了新鮮的諾貝松 💪🏻
-
-諾貝松 飽滿深邃的藍綠色針葉、自然舒展的樹型
-以及空氣中淡淡的森林木質香氣，是任何複製品都無法取代的溫度。
-
-木質調的接待空間裡，我們順著枝葉的自然姿態串起暖燈
-點綴紅金掛飾與可愛擺件，讓這份真實的森林氣息，恰如其分地呼應品牌對工藝與質感的講究。
-
-感謝 @jhwrap2020 Wrap 的信任，讓每一次走進空間的停留
-都成為一場五感俱全的年末享受 🎄🚗</div></li>
-                <li class="ch_work" data-cat="space" data-ig="DgeeD5cEVU4"><a href="work-wagor.html" data-cursor="View"><figure><img src="../image/chiu/w_wagor.webp" srcset="../image/chiu/480/w_wagor.webp 480w, ../image/chiu/960/w_wagor.webp 960w, ../image/chiu/w_wagor.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜WAGOR｜聖誕迎賓花藝" width="2000" height="1047" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>WAGOR｜聖誕迎賓花藝</h3></div></a><div class="chw_story" hidden>十二月的空氣裡，
-總少不了松柏與節慶的溫度。
-
-這次為 WAGOR 打造的聖誕花藝，以深綠針葉與多層次枝材為基底，刻意保留枝葉向兩側延伸的呼吸感，讓自然綠意與垂墜的紅絲帶在牆面上輕盈流動。
-
-沒有過度繁複的堆疊，
-而是結合紅、金、植絨球飾與冬日質感 🎁
-
-在簡約明亮的空間視覺中帶出剛好的節慶層次，把年末的祝福藏進每一處光影，讓迎賓第一眼就能感受到溫暖與儀式感。
-
-感謝信任與委託，願走進這裡的每個人
-都能在忙碌的季節裡遇見一點溫柔與好心情
-
-Wishing everyone a warm and joyful holiday season. ✨</div></li>
-                <li class="ch_work" data-cat="space" data-ig="DgPmCPBkQnx"><a href="work-minorquines.html" data-cursor="View"><figure><img src="../image/chiu/w_minorquines.webp" srcset="../image/chiu/480/w_minorquines.webp 480w, ../image/chiu/960/w_minorquines.webp 960w, ../image/chiu/w_minorquines.webp 1640w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜MINORQUINES HOUSE｜南法小花園" width="1640" height="697" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>MINORQUINES HOUSE｜南法小花園</h3></div></a><div class="chw_story" hidden>推開門，
-就像走進陽光灑落的朋友家客廳 ☀️
-
-從一雙承載地中海工藝的法國設計鞋履開始，
-@minorquines_tw 在台灣走過七年，終於有了一個安放喜歡、讓日常落腳的家。
-
-開門的第一個週末，
-也邀請了把故事織進花布、像外在皮膚般自在的 @peihumade（PÊIHU）一起來作客。
-
-為了迎接 MINORQUINES HOUSE 的開門週末，
-我們在台中西屯的一隅，搭起了一座微風輕拂的南法小花園 ——
-
-藤編籃與木櫃抽屜裡冒出層層綠意
-
-蓬鬆蘆葦、紫花與盛放的文心蘭沿著暖大地色牆面蔓延；微光穿透白色亞麻紗簾，照亮老木圓桌上的西班牙手工涼鞋，也映出 @peihumade 絲巾與衣裙上藏滿細節的植物與人物印花。
-
-在這裡，逛街像在花園裡散步一樣鬆弛～
-
-妳可以戴上草帽、披上花布，在花草環繞間試穿一雙又一雙的鞋，聽培儂說說印花裡的故事，細細品味那法國花園裏的悠閒日常。</div></li>
-                <li class="ch_work" data-cat="event" data-ig="Df6lQPRkQJM"><a href="work-swag.html" data-cursor="View"><figure><img src="../image/chiu/w_swag.webp" srcset="../image/chiu/480/w_swag.webp 480w, ../image/chiu/w_swag.webp 864w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="活動・課程｜親子花藝｜給聖誕老人的願望信箱" width="864" height="1376" loading="lazy"></figure><div class="ch_work_txt"><i>活動・課程</i><h3>親子花藝｜給聖誕老人的願望信箱</h3></div></a><div class="chw_story" hidden>今年的靈感，
-一樣延續著那份歐洲冬日的復古與溫度。
-
-我們把 「 聖誕夜在壁爐與樹下許願 」
-的童話儀式感轉化成創作 ——
-
-以清香的諾貝松與雪松為底，
-搭配復古小木馬、松果、星星與酒紅絲絨緞帶
-
-還要夾上一張親手寫給 聖誕老人 的心願小卡 💌
-
-這次，我們要讓孩子親手綁製一束充滿森林氣息的『 聖誕倒掛花束（Swag） 』
-
-把祝福、童趣與期待掛在家裡最溫暖的角落吧 ✨✨
-
-（ 作品尺寸 ：約 50 x 26cm ）
-
-（ 不含支架，支架僅為展示效果，作品為 門 &amp; 牆上 之聖誕掛飾 ）</div></li>
-                <li class="ch_work" data-cat="wedding" data-ig="Dfq1xMqlAJX"><a href="work-bridal.html" data-cursor="View"><figure><img src="../image/chiu/w_bridal.webp" srcset="../image/chiu/480/w_bridal.webp 480w, ../image/chiu/960/w_bridal.webp 960w, ../image/chiu/w_bridal.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="婚禮｜證婚捧花｜柔粉與奶油杏" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>婚禮</i><h3>證婚捧花｜柔粉與奶油杏</h3></div></a><div class="chw_story" hidden>不同深淺的柔粉與奶油杏色交織，讓鬱金香的純粹與白色石蒜跳躍的線條自然舒展。
-
-刻意保留了花材原本的呼吸感與空氣感，就像送花人那份不張揚、卻始終在身後的祝福。
-
-陪著她，走過人生最美的一天。</div></li>
-                <li class="ch_work" data-cat="space" data-ig="DfUfTHDFC1N"><a href="work-window.html" data-cursor="View"><figure><img src="../image/chiu/w_window.webp" srcset="../image/chiu/480/w_window.webp 480w, ../image/chiu/960/w_window.webp 960w, ../image/chiu/w_window.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜晶漾金飾・鑽石｜櫥窗花藝" width="2000" height="1125" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>晶漾金飾・鑽石｜櫥窗花藝</h3></div></a><div class="chw_story" hidden>推開古典石柱與幾何光影交織的大門，迎接您的是一場關於光芒與姿態的感官饗宴。
-
-以高雅的純白蝴蝶蘭為主幹，錯落著靈動的枝條與細緻的黃色植栽，宛如春日裡破曉的晨光，輕輕灑落在溫潤的金飾與璀璨鑽石旁。
-
-Floral Design &amp; Spatial Styling｜CHIU Florist
-Boutique Showcase &amp; Jewelry｜晶漾金飾・鑽石 市政店</div></li>
-                <li class="ch_work" data-cat="gift" data-ig="DfRGz0LlLjG"><a href="work-opera.html" data-cursor="View"><figure><img src="../image/chiu/w_opera.webp" srcset="../image/chiu/480/w_opera.webp 480w, ../image/chiu/960/w_opera.webp 960w, ../image/chiu/w_opera.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜《 緋紅歌劇 · Crimson Opera 》" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>《 緋紅歌劇 · Crimson Opera 》</h3></div></a><div class="chw_story" hidden>當夜幕低垂，古典劇院的紅絨帷幕緩緩拉開，一場專屬於聖誕季的華麗盛宴正隆重上演。
-
-以極致濃郁的酒紅與深緋為主調，交織著沉穩優雅的聖誕松綠。典雅的皮革花盒底座襯托出溫潤質感，點綴其間的珠串飾件、玻璃球與復古掛飾，在光影搖曳下閃耀著如古典珠寶般的光澤。
-
-聖誕桌花花禮｜NT$ 4,280｜約 58 × 45 cm</div></li>
-                <li class="ch_work" data-cat="weekly" data-ig="DeTZR17ESoU"><a href="work-lobby3.html" data-cursor="View"><figure><img src="../image/chiu/w_lobby3.webp" srcset="../image/chiu/480/w_lobby3.webp 480w, ../image/chiu/960/w_lobby3.webp 960w, ../image/chiu/w_lobby3.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="商業週花｜光流域｜一場與空間的奇妙對話" width="2000" height="1125" loading="lazy"></figure><div class="ch_work_txt"><i>商業週花</i><h3>光流域｜一場與空間的奇妙對話</h3></div></a><div class="chw_story" hidden>有時候，創作過程中的巧合，會讓你不得不相信場域是有靈魂的。
-
-那天創作時，才與門市伙伴聊起最近帶有中東風格的花藝案子，清單裡的音樂竟隨機播起了中東風情的旋律——花與空間，就這樣有了一段奇妙的對話。</div></li>
-                <li class="ch_work" data-cat="wedding" data-ig="Cty8nYNv0fE"><a href="work-couple.html" data-cursor="View"><figure><img src="../image/chiu/w_couple.webp" srcset="../image/chiu/480/w_couple.webp 480w, ../image/chiu/960/w_couple.webp 960w, ../image/chiu/w_couple.webp 1369w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="婚禮｜新人捧花｜時髦又漂亮" width="1369" height="1369" loading="lazy"></figure><div class="ch_work_txt"><i>婚禮</i><h3>新人捧花｜時髦又漂亮</h3></div></a><div class="chw_story" hidden>好時髦，也好漂亮。
-
-提前了好大一陣子來討論捧花的妳們，起初擔心不知道哪種類型的捧花合適，認真地為了這重要的花兒前來與我們討論，細聊之後，才有了這束剛剛好的捧花。</div></li>
-                <li class="ch_work" data-cat="event" data-ig="DfW929qFFMu"><a href="work-fair.html" data-cursor="View"><figure><img src="../image/chiu/w_fair.webp" srcset="../image/chiu/480/w_fair.webp 480w, ../image/chiu/960/w_fair.webp 960w, ../image/chiu/w_fair.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="活動佈置｜灰熊綠展｜光影交織的森林角落" width="2000" height="1125" loading="lazy"></figure><div class="ch_work_txt"><i>活動佈置</i><h3>灰熊綠展｜光影交織的森林角落</h3></div></a><div class="chw_story" hidden>當陽光穿過樹梢，在布簾上投下溫柔的剪影；當金黃與橙黃的花草盛放，為溫潤的木質空間點綴出熱情的生命力。
-
-以自然為背景、光影為筆墨，為灰熊綠展打造出專屬於季節的溫暖氛圍。在這裡，不只是逛市集，更是一場融入自然景緻的感官體驗。</div></li>
-                <li class="ch_work" data-cat="space" data-ig="DejIL5WkfFy"><a href="work-corner.html" data-cursor="View"><figure><img src="../image/chiu/w_corner.webp" srcset="../image/chiu/480/w_corner.webp 480w, ../image/chiu/960/w_corner.webp 960w, ../image/chiu/w_corner.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜關於一個角落的重生" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>關於一個角落的重生</h3></div></a><div class="chw_story" hidden>軟裝佈置與花藝一樣，最迷人的地方不是把空間填滿，而是幫這個地方找到屬於它的呼吸節奏感。
-
-本次空間唯一的小小訴求：「想要一種有溫度的秋天復古感，但全權交給我們。」原本的角落雖然明亮，卻少了一點讓人想停留的理由；於是換上溫暖而低調的燈色，讓角落重新有了溫度。</div></li>
-                <li class="ch_work" data-cat="gift" data-ig="DfO-B5BFP2v"><a href="work-xmas-tree.html" data-cursor="View"><figure><img src="../image/chiu/w_xmas_tree.webp" srcset="../image/chiu/480/w_xmas_tree.webp 480w, ../image/chiu/960/w_xmas_tree.webp 960w, ../image/chiu/w_xmas_tree.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜《 珍珠星序 · Astro Pearl 》" width="2000" height="1126" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>《 珍珠星序 · Astro Pearl 》</h3></div></a><div class="chw_story" hidden>當冬夜微光點亮，我們在深綠松柏間，綴上一抹高訂的珠光。
-
-圓潤珍珠如歲月典藏的星芒，輕落於枝葉間，隨光影流轉散發著無可取代的優雅與奢麗。
-
-聖誕樹花禮｜NT$ 3,680｜約 48 × 30 cm</div></li>
-                <li class="ch_work" data-cat="gift" data-ig="DfO-B5BFP2v"><a href="work-xmas-wreath.html" data-cursor="View"><figure><img src="../image/chiu/w_xmas_wreath.webp" srcset="../image/chiu/480/w_xmas_wreath.webp 480w, ../image/chiu/960/w_xmas_wreath.webp 960w, ../image/chiu/w_xmas_wreath.webp 1640w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜《 琉光松影 · Velvet Luce 》" width="1640" height="697" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>《 琉光松影 · Velvet Luce 》</h3></div></a><div class="chw_story" hidden>以自然藤圈為底，綴上玻璃掛飾、珠串飾件與針織、造型掛飾，在深綠松枝間留下一圈溫潤的冬日光影。
-
-聖誕花圈花禮｜NT$ 3,880｜約 60 × 60 cm</div></li>
-                <li class="ch_work" data-cat="wedding" data-ig="DfGStIlqjOY"><a href="work-yellow.html" data-cursor="View"><figure><img src="../image/chiu/w_yellow.webp" srcset="../image/chiu/480/w_yellow.webp 480w, ../image/chiu/960/w_yellow.webp 960w, ../image/chiu/w_yellow.webp 1200w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="婚禮｜婚紗拍攝捧花｜鵝黃與珍珠" width="1200" height="1600" loading="lazy"></figure><div class="ch_work_txt"><i>婚禮</i><h3>婚紗拍攝捧花｜鵝黃與珍珠</h3></div></a><div class="chw_story" hidden>當細膩的粉紗輕輕包覆著妳的溫柔，把一段段祝福放進了溫暖且充滿希望的色調裡。
-
-輕巧的姿態與細緻的珍珠線條交織，為柔美的粉色婚紗揉入一抹明亮而溫暖的光彩。不必張揚，卻精緻得剛剛好。</div></li>
-                <li class="ch_work" data-cat="space" data-ig="DfHLjdXFE6O"><a href="work-jewel.html" data-cursor="View"><figure><img src="../image/chiu/w_jewel.webp" srcset="../image/chiu/480/w_jewel.webp 480w, ../image/chiu/960/w_jewel.webp 960w, ../image/chiu/w_jewel.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜晶漾金飾 市政店｜花藝與選品" width="2000" height="1047" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>晶漾金飾 市政店｜花藝與選品</h3></div></a><div class="chw_story" hidden>為「晶漾金飾 市政店」操刀空間花藝佈置與擺飾選品。
-
-特別運用礁石與玫瑰石，搭配花藝進行佈置，讓粗獷的岩石紋理與浪漫柔美的花朵交織，碰撞出剛柔並濟的輕奢質感。主視覺「懸浮櫥窗」選用真實的梨枝，拉開空間層次，打造脫俗的高訂形象。</div></li>
-                <li class="ch_work" data-cat="gift" data-ig="DRmIHJ4kdDo"><a href="work-silver.html" data-cursor="View"><figure><img src="../image/chiu/w_silver.webp" srcset="../image/chiu/480/w_silver.webp 480w, ../image/chiu/960/w_silver.webp 960w, ../image/chiu/w_silver.webp 1440w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜銀色系開幕花禮｜閃亮祝賀" width="1440" height="1913" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>銀色系開幕花禮｜閃亮祝賀</h3></div></a><div class="chw_story" hidden>銀色系花禮，閃亮祝賀。
-
-祝未來營運順順走——Keep it sharp.</div></li>
-                <li class="ch_work" data-cat="event" data-ig="DVK9JQTkTh7"><a href="work-vintage.html" data-cursor="View"><figure><img src="../image/chiu/w_vintage.webp" srcset="../image/chiu/480/w_vintage.webp 480w, ../image/chiu/960/w_vintage.webp 960w, ../image/chiu/w_vintage.webp 1440w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="活動佈置｜Modern Vintage｜心潮 x 新潮" width="1440" height="753" loading="lazy"></figure><div class="ch_work_txt"><i>活動佈置</i><h3>Modern Vintage｜心潮 x 新潮</h3></div></a><div class="chw_story" hidden>在深色帷幕與光影的交界處，來一場關於色彩與食物的盛宴。
-
-復古的紅、優雅的藍紫，襯著沉靜的綠色牆面，空氣中流淌著一種不張揚的時髦。當台式靈魂遇上摩登美學，圓拱門廊下的繁花，在冷冽石紋上投下溫柔的光影。</div></li>
-                <li class="ch_work" data-cat="gift" data-ig="DfwRmxrEX8M"><a href="work-autumn.html" data-cursor="View"><figure><img src="../image/chiu/w_autumn.webp" srcset="../image/chiu/480/w_autumn.webp 480w, ../image/chiu/960/w_autumn.webp 960w, ../image/chiu/w_autumn.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜秋天的顏色｜焦糖與柔粉" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>秋天的顏色｜焦糖與柔粉</h3></div></a><div class="chw_story" hidden>十一月的暖陽收進盆裡，秋天本來就不適合太規矩的形狀。
-
-水仙百合的焦糖黃吻上金魚的柔粉，是深秋才有的濃郁果實與紅葉，讓枝條隨性往外探、各自舒展。</div></li>
-                <li class="ch_work" data-cat="gift" data-ig="DdYrqPhFDNa"><a href="work-dahlia.html" data-cursor="View"><figure><img src="../image/chiu/w_dahlia.webp" srcset="../image/chiu/480/w_dahlia.webp 480w, ../image/chiu/960/w_dahlia.webp 960w, ../image/chiu/w_dahlia.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜午後斜光｜粉色大理花" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>午後斜光｜粉色大理花</h3></div></a><div class="chw_story" hidden>午後斜光穿過莫蘭迪綠牆面，桌上隨手擱著粉色大理花與仙氣的噴泉草。
-
-老件銅台與微光，本該就是日子裡的樣子。當日常的講究，慢慢延續成生命中某個重要日子的盛開——那種溫度，其實一直都在。</div></li>
-                <li class="ch_work" data-cat="weekly" data-ig="DfmFZJcEdOC"><a href="work-lobby.html" data-cursor="View"><figure><img src="../image/chiu/w_lobby.webp" srcset="../image/chiu/480/w_lobby.webp 480w, ../image/chiu/960/w_lobby.webp 960w, ../image/chiu/w_lobby.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="商業週花｜光流域｜神祕而沉靜的紫" width="2000" height="1140" loading="lazy"></figure><div class="ch_work_txt"><i>商業週花</i><h3>光流域｜神祕而沉靜的紫</h3></div></a><div class="chw_story" hidden>一抹神祕而沉靜的紫，悄然綻放。它不張揚，卻自帶一股撫平焦躁的力量。
-
-它是繁花簇擁間的典雅點綴，也是瓶中色彩流轉時，對身心最深情的對話。</div></li>
-                <li class="ch_work" data-cat="gift" data-ig="DchsacrFIgu"><a href="work-roses.html" data-cursor="View"><figure><img src="../image/chiu/w_roses.webp" srcset="../image/chiu/480/w_roses.webp 480w, ../image/chiu/960/w_roses.webp 960w, ../image/chiu/w_roses.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜私人訂製｜白玫瑰花禮" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>私人訂製｜白玫瑰花禮</h3></div></a><div class="chw_story" hidden>Wishing you a truly beautiful day filled with moments that make you smile.</div></li>
-                <li class="ch_work" data-cat="event" data-ig="DfoGvLfFPN1"><a href="work-persia.html" data-cursor="View"><figure><img src="../image/chiu/w_persia.webp" srcset="../image/chiu/480/w_persia.webp 480w, ../image/chiu/960/w_persia.webp 960w, ../image/chiu/w_persia.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="花藝課程｜希拉茲的秋光｜波斯色調" width="2000" height="1125" loading="lazy"></figure><div class="ch_work_txt"><i>花藝課程</i><h3>希拉茲的秋光｜波斯色調</h3></div></a><div class="chw_story" hidden>與 Arsham 皇家波斯地毯聯名的花藝課。
-
-將波斯粉紅寺流動的光影美學，和地毯沉穩內斂的織品底蘊，揉合成秋天最迷人的浪漫。用微醺的紅褐、煙燻粉紫與秋日花材來對話。</div></li>
-                <li class="ch_work" data-cat="gift" data-ig="DOI-HPWETdY"><a href="work-sunny.html" data-cursor="View"><figure><img src="../image/chiu/w_sunny.webp" srcset="../image/chiu/480/w_sunny.webp 480w, ../image/chiu/960/w_sunny.webp 960w, ../image/chiu/w_sunny.webp 1440w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜花禮的饋贈｜明亮橙黃" width="1440" height="1920" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>花禮的饋贈｜明亮橙黃</h3></div></a><div class="chw_story" hidden>花禮的饋贈，是心意的綻放。
-
-明亮的橙黃色，就像日常裡的那道陽光，簡單卻能帶來好心情。不論是值得慶祝的時刻，還是想把笑容送給特別的人。</div></li>
-                <li class="ch_work" data-cat="space" data-ig="De-2sowEcue"><a href="work-altar.html" data-cursor="View"><figure><img src="../image/chiu/w_altar.webp" srcset="../image/chiu/480/w_altar.webp 480w, ../image/chiu/960/w_altar.webp 960w, ../image/chiu/w_altar.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜神聖領域｜對稱線條花藝" width="2000" height="1125" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>神聖領域｜對稱線條花藝</h3></div></a><div class="chw_story" hidden>為神聖領域創作的專屬花藝，講求的是「時髦的佛緣」。
-
-重視花兒對稱線條的流暢度，在莊重之中保有花材自然的姿態。</div></li>
-                <li class="ch_work" data-cat="gift" data-ig="Dda-5t3kYC9"><a href="work-blue.html" data-cursor="View"><figure><img src="../image/chiu/w_blue.webp" srcset="../image/chiu/480/w_blue.webp 480w, ../image/chiu/960/w_blue.webp 960w, ../image/chiu/w_blue.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜藍紫色調｜慵懶日子" width="2000" height="1124" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>藍紫色調｜慵懶日子</h3></div></a><div class="chw_story" hidden>藍紫色調，美得讓人移不開目光。
-
-揉合了萬代蘭、繡球與神祕的洋薊，隨性優雅、帶點個性的生命力。擺在桌上一隅，空氣彷彿都安靜了下來，很有幾分慵懶日子的氛圍。</div></li>
-                <li class="ch_work" data-cat="gift" data-ig="DfZBGs_kV-z"><a href="work-box.html" data-cursor="View"><figure><img src="../image/chiu/w_box.webp" srcset="../image/chiu/480/w_box.webp 480w, ../image/chiu/960/w_box.webp 960w, ../image/chiu/w_box.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜《 綻於夜中的凜光 》" width="2000" height="1047" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>《 綻於夜中的凜光 》</h3></div></a><div class="chw_story" hidden>深沉的黑，是無聲紮根的韌性與力量。
-
-以深色花材與透明框體，收藏一份在夜裡依然閃耀的光芒。</div></li>
-                <li class="ch_work" data-cat="weekly" data-ig="De9ULXBFOVP"><a href="work-lobby2.html" data-cursor="View"><figure><img src="../image/chiu/w_lobby2.webp" srcset="../image/chiu/480/w_lobby2.webp 480w, ../image/chiu/960/w_lobby2.webp 960w, ../image/chiu/w_lobby2.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="商業週花｜光流域｜與空間的溫柔對話" width="2000" height="1047" loading="lazy"></figure><div class="ch_work_txt"><i>商業週花</i><h3>光流域｜與空間的溫柔對話</h3></div></a><div class="chw_story" hidden>每次的到來，都是一次與空間更深的溫柔對話。
-
-微調了空間的色階，讓整體色調與瓶中彩油的光采優雅地相互呼應；把新落定的花藝擺上，也順著光影，把季節更迭的氣息揉進了這裡。</div></li>
-                <li class="ch_work" data-cat="gift" data-ig="DTHLnHtkQAs"><a href="work-newyear.html" data-cursor="View"><figure><img src="../image/chiu/w_newyear.webp" srcset="../image/chiu/480/w_newyear.webp 480w, ../image/chiu/960/w_newyear.webp 960w, ../image/chiu/w_newyear.webp 1440w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜2026 新年系列｜歲序之光" width="1440" height="754" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>2026 新年系列｜歲序之光</h3></div></a><div class="chw_story" hidden>續寫歲序，看見萬物新生的朝氣。</div></li>
+                <li class="ch_work" data-cat="gift"><a href="work-xmas-wall.html" data-cursor="View"><figure><img src="../image/chiu/w_xmas_wall.webp" srcset="../image/chiu/480/w_xmas_wall.webp 480w, ../image/chiu/960/w_xmas_wall.webp 960w, ../image/chiu/w_xmas_wall.webp 1286w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜壁掛諾貝松聖誕樹" width="1286" height="1714" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>壁掛諾貝松聖誕樹</h3></div></a></li>
+                <li class="ch_work" data-cat="space"><a href="work-jhwrap.html" data-cursor="View"><figure><img src="../image/chiu/w_jhwrap.webp" srcset="../image/chiu/480/w_jhwrap.webp 480w, ../image/chiu/960/w_jhwrap.webp 960w, ../image/chiu/w_jhwrap.webp 1364w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜JH Wrap 台中公益店｜聖誕空間佈置" width="1364" height="768" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>JH Wrap 台中公益店｜聖誕空間佈置</h3></div></a></li>
+                <li class="ch_work" data-cat="space"><a href="work-wagor.html" data-cursor="View"><figure><img src="../image/chiu/w_wagor.webp" srcset="../image/chiu/480/w_wagor.webp 480w, ../image/chiu/960/w_wagor.webp 960w, ../image/chiu/w_wagor.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜WAGOR｜聖誕迎賓花藝" width="2000" height="1047" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>WAGOR｜聖誕迎賓花藝</h3></div></a></li>
+                <li class="ch_work" data-cat="space"><a href="work-minorquines.html" data-cursor="View"><figure><img src="../image/chiu/w_minorquines.webp" srcset="../image/chiu/480/w_minorquines.webp 480w, ../image/chiu/960/w_minorquines.webp 960w, ../image/chiu/w_minorquines.webp 1640w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜MINORQUINES HOUSE｜南法小花園" width="1640" height="697" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>MINORQUINES HOUSE｜南法小花園</h3></div></a></li>
+                <li class="ch_work" data-cat="event"><a href="work-swag.html" data-cursor="View"><figure><img src="../image/chiu/w_swag.webp" srcset="../image/chiu/480/w_swag.webp 480w, ../image/chiu/w_swag.webp 864w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="活動・課程｜親子花藝｜給聖誕老人的願望信箱" width="864" height="1376" loading="lazy"></figure><div class="ch_work_txt"><i>活動・課程</i><h3>親子花藝｜給聖誕老人的願望信箱</h3></div></a></li>
+                <li class="ch_work" data-cat="wedding"><a href="work-bridal.html" data-cursor="View"><figure><img src="../image/chiu/w_bridal.webp" srcset="../image/chiu/480/w_bridal.webp 480w, ../image/chiu/960/w_bridal.webp 960w, ../image/chiu/w_bridal.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="婚禮｜證婚捧花｜柔粉與奶油杏" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>婚禮</i><h3>證婚捧花｜柔粉與奶油杏</h3></div></a></li>
+                <li class="ch_work" data-cat="space"><a href="work-window.html" data-cursor="View"><figure><img src="../image/chiu/w_window.webp" srcset="../image/chiu/480/w_window.webp 480w, ../image/chiu/960/w_window.webp 960w, ../image/chiu/w_window.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜晶漾金飾・鑽石｜櫥窗花藝" width="2000" height="1125" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>晶漾金飾・鑽石｜櫥窗花藝</h3></div></a></li>
+                <li class="ch_work" data-cat="gift"><a href="work-opera.html" data-cursor="View"><figure><img src="../image/chiu/w_opera.webp" srcset="../image/chiu/480/w_opera.webp 480w, ../image/chiu/960/w_opera.webp 960w, ../image/chiu/w_opera.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜《 緋紅歌劇 · Crimson Opera 》" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>《 緋紅歌劇 · Crimson Opera 》</h3></div></a></li>
+                <li class="ch_work" data-cat="weekly"><a href="work-lobby3.html" data-cursor="View"><figure><img src="../image/chiu/w_lobby3.webp" srcset="../image/chiu/480/w_lobby3.webp 480w, ../image/chiu/960/w_lobby3.webp 960w, ../image/chiu/w_lobby3.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="商業週花｜光流域｜一場與空間的奇妙對話" width="2000" height="1125" loading="lazy"></figure><div class="ch_work_txt"><i>商業週花</i><h3>光流域｜一場與空間的奇妙對話</h3></div></a></li>
+                <li class="ch_work" data-cat="wedding"><a href="work-couple.html" data-cursor="View"><figure><img src="../image/chiu/w_couple.webp" srcset="../image/chiu/480/w_couple.webp 480w, ../image/chiu/960/w_couple.webp 960w, ../image/chiu/w_couple.webp 1369w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="婚禮｜新人捧花｜時髦又漂亮" width="1369" height="1369" loading="lazy"></figure><div class="ch_work_txt"><i>婚禮</i><h3>新人捧花｜時髦又漂亮</h3></div></a></li>
+                <li class="ch_work" data-cat="event"><a href="work-fair.html" data-cursor="View"><figure><img src="../image/chiu/w_fair.webp" srcset="../image/chiu/480/w_fair.webp 480w, ../image/chiu/960/w_fair.webp 960w, ../image/chiu/w_fair.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="活動佈置｜灰熊綠展｜光影交織的森林角落" width="2000" height="1125" loading="lazy"></figure><div class="ch_work_txt"><i>活動佈置</i><h3>灰熊綠展｜光影交織的森林角落</h3></div></a></li>
+                <li class="ch_work" data-cat="space"><a href="work-corner.html" data-cursor="View"><figure><img src="../image/chiu/w_corner.webp" srcset="../image/chiu/480/w_corner.webp 480w, ../image/chiu/960/w_corner.webp 960w, ../image/chiu/w_corner.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜關於一個角落的重生" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>關於一個角落的重生</h3></div></a></li>
+                <li class="ch_work" data-cat="gift"><a href="work-xmas-tree.html" data-cursor="View"><figure><img src="../image/chiu/w_xmas_tree.webp" srcset="../image/chiu/480/w_xmas_tree.webp 480w, ../image/chiu/960/w_xmas_tree.webp 960w, ../image/chiu/w_xmas_tree.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜《 珍珠星序 · Astro Pearl 》" width="2000" height="1126" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>《 珍珠星序 · Astro Pearl 》</h3></div></a></li>
+                <li class="ch_work" data-cat="gift"><a href="work-xmas-wreath.html" data-cursor="View"><figure><img src="../image/chiu/w_xmas_wreath.webp" srcset="../image/chiu/480/w_xmas_wreath.webp 480w, ../image/chiu/960/w_xmas_wreath.webp 960w, ../image/chiu/w_xmas_wreath.webp 1640w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜《 琉光松影 · Velvet Luce 》" width="1640" height="697" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>《 琉光松影 · Velvet Luce 》</h3></div></a></li>
+                <li class="ch_work" data-cat="wedding"><a href="work-yellow.html" data-cursor="View"><figure><img src="../image/chiu/w_yellow.webp" srcset="../image/chiu/480/w_yellow.webp 480w, ../image/chiu/960/w_yellow.webp 960w, ../image/chiu/w_yellow.webp 1200w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="婚禮｜婚紗拍攝捧花｜鵝黃與珍珠" width="1200" height="1600" loading="lazy"></figure><div class="ch_work_txt"><i>婚禮</i><h3>婚紗拍攝捧花｜鵝黃與珍珠</h3></div></a></li>
+                <li class="ch_work" data-cat="space"><a href="work-jewel.html" data-cursor="View"><figure><img src="../image/chiu/w_jewel.webp" srcset="../image/chiu/480/w_jewel.webp 480w, ../image/chiu/960/w_jewel.webp 960w, ../image/chiu/w_jewel.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜晶漾金飾 市政店｜花藝與選品" width="2000" height="1047" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>晶漾金飾 市政店｜花藝與選品</h3></div></a></li>
+                <li class="ch_work" data-cat="gift"><a href="work-silver.html" data-cursor="View"><figure><img src="../image/chiu/w_silver.webp" srcset="../image/chiu/480/w_silver.webp 480w, ../image/chiu/960/w_silver.webp 960w, ../image/chiu/w_silver.webp 1440w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜銀色系開幕花禮｜閃亮祝賀" width="1440" height="1913" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>銀色系開幕花禮｜閃亮祝賀</h3></div></a></li>
+                <li class="ch_work" data-cat="event"><a href="work-vintage.html" data-cursor="View"><figure><img src="../image/chiu/w_vintage.webp" srcset="../image/chiu/480/w_vintage.webp 480w, ../image/chiu/960/w_vintage.webp 960w, ../image/chiu/w_vintage.webp 1440w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="活動佈置｜Modern Vintage｜心潮 x 新潮" width="1440" height="753" loading="lazy"></figure><div class="ch_work_txt"><i>活動佈置</i><h3>Modern Vintage｜心潮 x 新潮</h3></div></a></li>
+                <li class="ch_work" data-cat="gift"><a href="work-autumn.html" data-cursor="View"><figure><img src="../image/chiu/w_autumn.webp" srcset="../image/chiu/480/w_autumn.webp 480w, ../image/chiu/960/w_autumn.webp 960w, ../image/chiu/w_autumn.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜秋天的顏色｜焦糖與柔粉" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>秋天的顏色｜焦糖與柔粉</h3></div></a></li>
+                <li class="ch_work" data-cat="gift"><a href="work-dahlia.html" data-cursor="View"><figure><img src="../image/chiu/w_dahlia.webp" srcset="../image/chiu/480/w_dahlia.webp 480w, ../image/chiu/960/w_dahlia.webp 960w, ../image/chiu/w_dahlia.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜午後斜光｜粉色大理花" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>午後斜光｜粉色大理花</h3></div></a></li>
+                <li class="ch_work" data-cat="weekly"><a href="work-lobby.html" data-cursor="View"><figure><img src="../image/chiu/w_lobby.webp" srcset="../image/chiu/480/w_lobby.webp 480w, ../image/chiu/960/w_lobby.webp 960w, ../image/chiu/w_lobby.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="商業週花｜光流域｜神祕而沉靜的紫" width="2000" height="1140" loading="lazy"></figure><div class="ch_work_txt"><i>商業週花</i><h3>光流域｜神祕而沉靜的紫</h3></div></a></li>
+                <li class="ch_work" data-cat="gift"><a href="work-roses.html" data-cursor="View"><figure><img src="../image/chiu/w_roses.webp" srcset="../image/chiu/480/w_roses.webp 480w, ../image/chiu/960/w_roses.webp 960w, ../image/chiu/w_roses.webp 1500w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜私人訂製｜白玫瑰花禮" width="1500" height="2000" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>私人訂製｜白玫瑰花禮</h3></div></a></li>
+                <li class="ch_work" data-cat="event"><a href="work-persia.html" data-cursor="View"><figure><img src="../image/chiu/w_persia.webp" srcset="../image/chiu/480/w_persia.webp 480w, ../image/chiu/960/w_persia.webp 960w, ../image/chiu/w_persia.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="花藝課程｜希拉茲的秋光｜波斯色調" width="2000" height="1125" loading="lazy"></figure><div class="ch_work_txt"><i>花藝課程</i><h3>希拉茲的秋光｜波斯色調</h3></div></a></li>
+                <li class="ch_work" data-cat="gift"><a href="work-sunny.html" data-cursor="View"><figure><img src="../image/chiu/w_sunny.webp" srcset="../image/chiu/480/w_sunny.webp 480w, ../image/chiu/960/w_sunny.webp 960w, ../image/chiu/w_sunny.webp 1440w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜花禮的饋贈｜明亮橙黃" width="1440" height="1920" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>花禮的饋贈｜明亮橙黃</h3></div></a></li>
+                <li class="ch_work" data-cat="space"><a href="work-altar.html" data-cursor="View"><figure><img src="../image/chiu/w_altar.webp" srcset="../image/chiu/480/w_altar.webp 480w, ../image/chiu/960/w_altar.webp 960w, ../image/chiu/w_altar.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="空間佈置｜神聖領域｜對稱線條花藝" width="2000" height="1125" loading="lazy"></figure><div class="ch_work_txt"><i>空間佈置</i><h3>神聖領域｜對稱線條花藝</h3></div></a></li>
+                <li class="ch_work" data-cat="gift"><a href="work-blue.html" data-cursor="View"><figure><img src="../image/chiu/w_blue.webp" srcset="../image/chiu/480/w_blue.webp 480w, ../image/chiu/960/w_blue.webp 960w, ../image/chiu/w_blue.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜藍紫色調｜慵懶日子" width="2000" height="1124" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>藍紫色調｜慵懶日子</h3></div></a></li>
+                <li class="ch_work" data-cat="gift"><a href="work-box.html" data-cursor="View"><figure><img src="../image/chiu/w_box.webp" srcset="../image/chiu/480/w_box.webp 480w, ../image/chiu/960/w_box.webp 960w, ../image/chiu/w_box.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜《 綻於夜中的凜光 》" width="2000" height="1047" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>《 綻於夜中的凜光 》</h3></div></a></li>
+                <li class="ch_work" data-cat="weekly"><a href="work-lobby2.html" data-cursor="View"><figure><img src="../image/chiu/w_lobby2.webp" srcset="../image/chiu/480/w_lobby2.webp 480w, ../image/chiu/960/w_lobby2.webp 960w, ../image/chiu/w_lobby2.webp 2000w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="商業週花｜光流域｜與空間的溫柔對話" width="2000" height="1047" loading="lazy"></figure><div class="ch_work_txt"><i>商業週花</i><h3>光流域｜與空間的溫柔對話</h3></div></a></li>
+                <li class="ch_work" data-cat="gift"><a href="work-newyear.html" data-cursor="View"><figure><img src="../image/chiu/w_newyear.webp" srcset="../image/chiu/480/w_newyear.webp 480w, ../image/chiu/960/w_newyear.webp 960w, ../image/chiu/w_newyear.webp 1440w" sizes="(max-width: 768px) 50vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="訂製花禮｜2026 新年系列｜歲序之光" width="1440" height="754" loading="lazy"></figure><div class="ch_work_txt"><i>訂製花禮</i><h3>2026 新年系列｜歲序之光</h3></div></a></li>
             <!--/works:grid--></ul>
             <nav class="chw_pager" aria-label="作品分頁" hidden></nav>
             <p class="chw_empty">這個分類目前沒有作品。</p>
         </div>
 
-        <dialog class="chw_lb" aria-labelledby="chw_lb_title">
-            <button class="chw_lb_close" type="button" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-            <div class="chw_lb_in">
-                <figure><img src="" alt=""></figure>
-                <div class="chw_lb_txt">
-                    <i></i>
-                    <h3 id="chw_lb_title"></h3>
-                    <button class="chw_lb_more" type="button" aria-expanded="false" aria-controls="chw_lb_story"><span>作品故事</span><i></i></button>
-                    <p id="chw_lb_story"></p>
-                    <div class="chw_lb_gap"></div>
-                    <a class="ch_btn" href="#" target="_blank" rel="noopener"><span>在 Instagram 查看</span><i></i></a>
-                    <div class="chw_lb_nav">
-                        <span></span>
-                        <button class="ch_arw prev" type="button" aria-label="上一件作品"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-                        <button class="ch_arw next" type="button" aria-label="下一件作品"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-                    </div>
-                </div>
-            </div>
-        </dialog>
     </section>
 
     <section class="ch_cta">
@@ -437,7 +222,7 @@ Boutique Showcase &amp; Jewelry｜晶漾金飾・鑽石 市政店</div></li>
 <script src="../js/scrollfade.js"></script>
 <script src="../js/chiu_common.js"></script>
 <script>
-    /* 作品頁邏輯：篩選、分頁、燈箱、手機篩選面板（資料載入後執行） */
+    /* 作品頁邏輯：篩選、分頁、手機篩選面板；點作品直接進單一作品頁 */
     function chwInit() {
         var grid = document.querySelector('.chw_grid');
         var items = [].slice.call(grid.children);
@@ -556,55 +341,6 @@ Boutique Showcase &amp; Jewelry｜晶漾金飾・鑽石 市政店</div></li>
         btns.forEach(function (b) { b.addEventListener("click", syncFab); });
         sheetBtns.forEach(function (c) { c.addEventListener("click", syncFab); });
         syncFab(); fabVisible();
-
-        /* 燈箱 */
-        var lb = document.querySelector('.chw_lb');
-        var lbImg = lb.querySelector('figure img');
-        var lbCat = lb.querySelector('.chw_lb_txt > i');
-        var lbTitle = lb.querySelector('.chw_lb_txt h3');
-        var lbText = lb.querySelector('.chw_lb_txt p');
-        var lbIg = lb.querySelector('.chw_lb_txt .ch_btn');
-        var lbIdx = lb.querySelector('.chw_lb_nav span');
-        var list = [], cur = 0;
-
-        function fill() {
-            var li = list[cur];
-            lbImg.src = li.querySelector('img').getAttribute('src');
-            lbImg.alt = li.querySelector('img').getAttribute('alt') || '';
-            var im = li.querySelector("img");
-            lb.setAttribute("data-orient", (+im.getAttribute("width") >= +im.getAttribute("height") * 1.15) ? "land" : "port");
-            lbCat.textContent = li.querySelector('.ch_work_txt i').textContent;
-            lbTitle.textContent = li.querySelector('h3').textContent;
-            if (window.chSegment) window.chSegment(lbTitle);
-            lbText.textContent = li.querySelector('.chw_story').textContent.trim();
-            var ig = li.getAttribute('data-ig');
-            lbIg.href = ig ? 'https://www.instagram.com/p/' + ig + '/' : 'https://www.instagram.com/chiu.florist/';
-            lbIdx.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
-        }
-        items.forEach(function (li) {
-            li.querySelector('a').addEventListener('click', function (e) {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;   /* 按住 Ctrl 等：照常開作品頁 */
-                e.preventDefault();
-                list = visible(); cur = list.indexOf(li); fill();
-                lb.classList.remove("is-story"); more.setAttribute("aria-expanded", "false");
-                lb.showModal();
-            });
-        });
-        function move(d) { cur = (cur + d + list.length) % list.length; fill(); }
-        lb.querySelector('.prev').addEventListener('click', function () { move(-1); });
-        lb.querySelector('.next').addEventListener('click', function () { move(1); });
-        /* 手機：作品故事展開、左右滑動切換 */
-        var more = lb.querySelector(".chw_lb_more");
-        more.addEventListener("click", function () { var on = !lb.classList.contains("is-story"); lb.classList.toggle("is-story", on); more.setAttribute("aria-expanded", on); });
-        var fig = lb.querySelector("figure"), tx = 0, ty = 0;
-        fig.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
-        fig.addEventListener("touchend", function (e) { var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1); }, { passive: true });
-        lb.querySelector('.chw_lb_close').addEventListener('click', function () { lb.close(); });
-        lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
-        lb.addEventListener('keydown', function (e) {
-            if (e.key === 'ArrowLeft') move(-1);
-            if (e.key === 'ArrowRight') move(1);
-        });
     }
 
     chwInit();   /* 作品卡已由 render_pages.py 寫進 HTML */
