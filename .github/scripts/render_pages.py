@@ -346,6 +346,9 @@ products = fx['products']
 count = '一兩三四五六七八九十'[len(products) - 1] if 0 < len(products) <= 10 else str(len(products))
 year, disc = esc(fx['year']), esc(fx['discount'])
 eb_short = md(eb) + ' 前'
+# 依今天（台灣時間）決定檔期狀態：Google 讀到的描述、商品狀態要跟著換；GitHub 每天自動跑一次
+NOW = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
+eb_over, season_over = NOW > eb, NOW > season_end
 
 
 def slug(p):
@@ -400,22 +403,34 @@ items = [
     f'            </article>'
     for i, p in enumerate(products, 1)]
 
-ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'CHIU.FLORIST {fx["year"]} 聖誕花禮預購',
+ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'CHIU.FLORIST {fx["year"]} 聖誕花禮' + ('' if season_over else '預購'),
       'itemListElement': [{'@type': 'ListItem', 'position': i, 'item': {
           '@type': 'Product', 'name': alt(p), 'image': share_img(p),
           'brand': {'@type': 'Brand', 'name': 'CHIU.FLORIST'},
           'offers': {'@type': 'Offer', 'price': str(int(p['price'])), 'priceCurrency': 'TWD',
-                     'availability': 'https://schema.org/PreOrder', 'url': f'{SITE}/html/christmas.html#{slug(p)}'}}}
+                     'availability': 'https://schema.org/' + ('SoldOut' if season_over else 'PreOrder'),
+                     'url': f'{SITE}/html/christmas.html#{slug(p)}'}}}
           for i, p in enumerate(products, 1)]}
-desc = (f'CHIU.FLORIST {fx["year"]} 聖誕花禮預購：' + '、'.join(f'{p["category"]}《{p["name"]}》' for p in products)
-        + f'。{eb_short}預訂{fx["discount"]}，台中宅配・自取。')
-og_desc = '、'.join(p['category'] for p in products) + f'{count}款預購中。{eb_short}預訂{fx["discount"]}。'
+names = '、'.join(f'{p["category"]}《{p["name"]}》' for p in products)
+cats = '、'.join(p['category'] for p in products)
+if season_over:
+    kind = '聖誕花禮'
+    desc = f'CHIU.FLORIST {fx["year"]} 聖誕花禮系列：{names}。本季預購已結束，新的節慶作品會在 Instagram 搶先公布。'
+    og_desc = f'{cats}{count}款。本季預購已結束，新的節慶作品請追蹤我們的 Instagram。'
+elif eb_over:
+    kind = '聖誕花禮預購'
+    desc = f'CHIU.FLORIST {fx["year"]} 聖誕花禮預購：{names}。取件：{fest["fest:pickup_steps"]}，台中宅配・自取，預購狀況請私訊詢問。'
+    og_desc = f'{cats}{count}款預購中，預購狀況請私訊詢問。'
+else:
+    kind = '聖誕花禮預購'
+    desc = f'CHIU.FLORIST {fx["year"]} 聖誕花禮預購：{names}。{eb_short}預訂{fx["discount"]}，台中宅配・自取。'
+    og_desc = f'{cats}{count}款預購中。{eb_short}預訂{fx["discount"]}。'
 head = [
     '<!-- 以下由 render_pages.py 依 data/festival.json 產生；檔期日期請在後台「聖誕預購」修改 -->',
-    f'<title>{year} 聖誕花禮預購｜台中聖誕花圈・聖誕桌花・聖誕樹花禮｜CHIU.FLORIST</title>',
+    f'<title>{year} {kind}｜台中聖誕花圈・聖誕桌花・聖誕樹花禮｜CHIU.FLORIST</title>',
     switch,
     f'<meta name="description" content="{esc(desc)}">',
-    f'<meta property="og:title" content="{year} 聖誕花禮預購｜CHIU.FLORIST 台中花藝工作室">',
+    f'<meta property="og:title" content="{year} {kind}｜CHIU.FLORIST 台中花藝工作室">',
     f'<meta property="og:description" content="{esc(og_desc)}">',
     f'<meta property="og:image" content="{share_img(products[0])}">',
     '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False) + '\n</script>',
@@ -429,13 +444,18 @@ put('html/christmas.html', {
     'ship:notes_p': ship_parts['ship:notes_p'],
 }, attrs={r'(data-deadline=")[^"]*(")': f'{eb}T23:59:59+08:00'})
 
+def home_specs(p):
+    """首頁卡片規格：售價只在檔期內顯示（檔期結束就不是預購價了）"""
+    return specs(p, 24).replace('<dt>售價</dt><dd class="price">', '<dt class="season-on">售價</dt><dd class="price season-on">')
+
+
 home_cards = [
     f'<li data-animate-in="up" data-tilt>\n'
     f'                    <figure>{img(p, "(max-width: 1024px) 85vw, 33vw", alt(p, "聖誕花禮"))}</figure>\n'
     f'                    <div class="chi_e02_txt">\n'
     f'                        <b>{esc(p["category"])}</b>\n'
     f'                        <h3>《 {esc(p["name"])} 》<em>{esc(p["name_en"])}</em></h3>\n'
-    f'                        {specs(p, 24)}\n'
+    f'                        {home_specs(p)}\n'
     f'                    </div>\n'
     f'                </li>'
     for p in products]
