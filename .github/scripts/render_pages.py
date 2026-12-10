@@ -227,6 +227,7 @@ def rel_card(w):
             f'<figure>{work_img(w, "(max-width: 768px) 50vw, 380px")}</figure>{work_txt(w)}</a></article>')
 
 
+CAT = {c['id']: c for c in data['categories']}
 pages = {}
 for i, w in enumerate(works):
     name = work_page(w)
@@ -251,6 +252,7 @@ for i, w in enumerate(works):
     vals = {
         'title_full': esc(f'{w["title"]}｜{w["label"]}｜CHIU.FLORIST 台中花藝'),
         'title': esc(w['title']), 'label': esc(w['label']), 'cat': quote(str(w['category'])),
+        'cat_id': esc(w['category']), 'cat_name': esc(CAT[w['category']]['name']),
         'desc': esc(short_desc(w)), 'url': url, 'og_image': esc(share_img(w)),
         'ld': json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
         'land': ' is-land' if land else '',
@@ -263,6 +265,38 @@ for i, w in enumerate(works):
         'related': block([rel_card(x) for x in (same + other)[:3]], 16),
     }
     pages[name] = deeper(layout(re.sub(r'\{\{(\w+)\}\}', lambda m: str(vals[m.group(1)]), WORK_TPL), name))
+
+# ---------- 作品分類頁（html/works/<分類>.html：讓「台中婚禮捧花」這類搜尋有專屬頁面） ----------
+with open('.github/templates/category.html', encoding='utf-8') as f:
+    CAT_TPL = f.read()
+counts = {c['id']: sum(1 for w in works if w['category'] == c['id']) for c in data['categories']}
+for c in data['categories']:
+    name = f'works/{c["id"]}.html'
+    if name in pages:
+        raise SystemExit(f'分類 {c["id"]} 和某件作品的頁面撞名：{name}')
+    mine = [w for w in works if w['category'] == c['id']]
+    url = f'{SITE}/html/{name}'
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': '首頁', 'item': f'{SITE}/html/index.html'},
+            {'@type': 'ListItem', 'position': 2, 'name': '作品', 'item': f'{SITE}/html/works.html'},
+            {'@type': 'ListItem', 'position': 3, 'name': c['name'], 'item': url}]},
+        {'@type': 'CollectionPage', 'name': c.get('title') or c['name'], 'url': url, 'description': c.get('intro', ''),
+         'hasPart': [{'@type': 'CreativeWork', 'name': w['title'], 'url': f'{SITE}/html/{work_page(w)}'} for w in mine]}]}
+    tabs = ''.join(
+        f'<a href="works/{x["id"]}.html"' + (' aria-current="page"' if x['id'] == c['id'] else '')
+        + f'><span>{esc(x["name"])}</span><sup>{counts[x["id"]]}</sup></a>' for x in data['categories'])
+    vals = {
+        'title_full': esc(f'{c.get("title") or c["name"]}作品｜CHIU.FLORIST 台中花藝'),
+        'desc': esc(c.get('intro') or f'CHIU.FLORIST {c["name"]}作品。'), 'url': url,
+        'og_image': esc(share_img(mine[0])) if mine else esc(f'{SITE}/image/icon/icon-192.png'),
+        'ld': json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
+        'name': esc(c['name']), 'en': esc(c.get('en') or ''), 'intro': esc(c.get('intro') or ''),
+        'tabs': '<a href="works.html#portfolio"><span>全部</span>' + f'<sup>{len(works)}</sup></a>' + tabs,
+        'cards': block([cards[works.index(w)] for w in mine], 16),
+    }
+    pages[name] = deeper(layout(re.sub(r'\{\{(\w+)\}\}', lambda m: str(vals[m.group(1)]), CAT_TPL), name))
+put('html/works.html', {'works:cats': ''.join(f'<a href="works/{c["id"]}.html">{esc(c["name"])}</a>' for c in data['categories'])})
 
 os.makedirs('html/works', exist_ok=True)
 for name, html in pages.items():

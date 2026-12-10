@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+	<!-- 本頁由 .github/scripts/render_pages.py 依 data/works.json 的分類自動產生，請改 .github/templates/category.html，不要直接改這個檔案 -->
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{{title_full}}</title>
+	<!-- Google Analytics (GA4) -->
+	<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-TN85Y7GN7T');
+	window.addEventListener('load', function () { setTimeout(function () { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TN85Y7GN7T'; document.head.appendChild(s); }, 2000); });</script>
+	<link rel="icon" href="../image/icon/icon-48.png" sizes="48x48" type="image/png">
+	<link rel="icon" href="../image/icon/icon-96.png" sizes="96x96" type="image/png">
+	<link rel="icon" href="../image/icon/icon-192.png" sizes="192x192" type="image/png">
+	<link rel="apple-touch-icon" href="../image/icon/icon-180.png">
+	<meta name="description" content="{{desc}}">
+	<link rel="canonical" href="{{url}}">
+	<script type="application/ld+json">{{ld}}</script>
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="CHIU.FLORIST">
+	<meta property="og:locale" content="zh_TW">
+	<meta property="og:title" content="{{title_full}}">
+	<meta property="og:description" content="{{desc}}">
+	<meta property="og:url" content="{{url}}">
+	<meta property="og:image" content="{{og_image}}">
+	<meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&family=Noto+Serif+TC:wght@400;500&family=Pinyon+Script&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&family=Noto+Serif+TC:wght@400;500&family=Pinyon+Script&display=swap"></noscript>
+    <link rel="stylesheet" href="../css/chiu_common.css">
+<style>
+/* ===== 作品分類頁 chcat_ ===== */
+.ch_header:not(.is-scrolled) :is(.ch_logo span, .ch_nav a, .ch_hd_ig, .ch_hd_btn, .ch_burger){color: var(--colorText);}
+.ch_header:not(.is-scrolled) .ch_nav a[aria-current="page"] b{color: var(--color-Sub-txt);}
+
+.chcat_a{padding: calc(var(--hd_h) + clamp(30px, 4vw, 70px)) var(--pdx) calc(var(--pdy) * 1.2);}
+.chcat_in{max-width: 1400px;margin: auto;}
+.chcat_head{max-width: 760px;margin: 0 auto;text-align: center;}
+.hs_box .chcat_head .ch_crumb{justify-content: center;margin-bottom: clamp(26px, 3vw, 44px);}
+.hs_box .chcat_head .ch_crumb :is(a, span, li){color: var(--colorText-sub);}
+.hs_box .chcat_head .ch_crumb a:hover{color: var(--color-Sub-txt);}
+.chcat_head .ch_crumb li + li::before{color: rgba(0,0,0,.25);}
+.hs_box .chcat_en{font-family: var(--Corfont);font-style: italic;font-size: var(--f20);letter-spacing: .04em;color: var(--color-Sub-txt);}
+.hs_box .chcat_head h1{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f32);line-height: 1.55;letter-spacing: .2em;color: var(--colorText);margin-top: 10px;}
+.chcat_head h1::after{content: '';display: block;width: 40px;height: 1px;background: var(--color-Sub);margin: clamp(22px, 2.6vw, 34px) auto;}
+.hs_box .chcat_head > p{font-size: var(--f16);line-height: 2.1;letter-spacing: .1em;color: var(--colorText);}
+
+/* 分類切換 */
+.chcat_tabs{display: flex;justify-content: center;flex-wrap: wrap;gap: 8px;margin: clamp(36px, 4vw, 56px) 0 clamp(40px, 4.5vw, 64px);padding: 16px 0;border-top: 1px solid var(--color-line) !important;border-bottom: 1px solid var(--color-line) !important;}
+.chcat_tabs a{display: inline-block;padding: 8px 18px;border-radius: 40px;border: 1px solid transparent !important;transition: border-color .3s, background-color .3s;}
+.hs_box .chcat_tabs a span{font-family: var(--Seriffont);font-size: var(--f15);letter-spacing: .15em;color: var(--colorText);}
+.hs_box .chcat_tabs a sup{font-family: "Jost", sans-serif;font-size: 12px;vertical-align: 4px;color: var(--color-Sub-txt);margin-left: 5px;}
+.chcat_tabs a:hover{border-color: var(--color-Sub) !important;}
+.chcat_tabs a[aria-current="page"]{background: var(--color-dark);}
+.hs_box .chcat_tabs a[aria-current="page"] span{color: var(--colorText-whi);}
+.hs_box .chcat_tabs a[aria-current="page"] sup{color: var(--color-Sub);}
+
+/* 作品：等高橫排（和作品集頁相同） */
+.chw_grid{--rh: 300px;display: flex;flex-wrap: wrap;gap: 50px 24px;}
+.chw_grid::after{content: '';flex-grow: 100000;}
+.chw_grid > li{display: block;flex: calc(var(--r, 1) * 1000) 1 calc(var(--r, 1) * var(--rh));min-width: 0;}
+.chw_grid figure{position: relative;}
+.chw_grid figure img{width: 100%;height: auto;}
+.chw_grid figure::after{content: '+';position: absolute;right: 16px;bottom: 16px;width: 44px;height: 44px;border-radius: 50%;display: grid;place-items: center;background: rgba(245,240,232,.92);color: var(--colorText);font-family: var(--Corfont);font-size: 26px;line-height: 1;opacity: 0;transform: scale(.6);transition: opacity .4s, transform .5s var(--ease);}
+.chw_grid > li > a:is(:hover, :focus-visible) figure::after{opacity: 1;transform: none;}
+.chcat_btns{display: flex;justify-content: center;flex-wrap: wrap;gap: 14px;margin-top: clamp(56px, 6vw, 90px);}
+
+@media (max-width: 1440px){ .chw_grid{--rh: 240px;gap: 40px 18px;} }
+@media (max-width: 768px){
+    .chw_grid{--rh: 190px;gap: 30px 12px;}
+    .hs_box .chcat_head h1{font-size: var(--f26);}
+    .chcat_tabs{justify-content: flex-start;flex-wrap: nowrap;overflow-x: auto;margin-left: calc(var(--pdx) * -1);margin-right: calc(var(--pdx) * -1);padding-left: var(--pdx);padding-right: var(--pdx);scrollbar-width: none;}
+    .chcat_tabs a{flex: none;}
+    .chcat_btns{flex-direction: column;align-items: stretch;}
+    .chcat_btns .ch_btn{justify-content: center;}
+}
+@media (max-width: 576px){ .chw_grid > li{flex: 1 1 100%;} }
+</style>
+</head>
+<body>
+
+<!--layout:header--><!--/layout:header-->
+
+<div class="hs_box">
+<main id="main">
+
+    <section class="chcat_a">
+        <div class="chcat_in">
+            <div class="chcat_head">
+                <ol class="ch_crumb"><li><a href="index.html">首頁</a></li><li><a href="works.html#portfolio">作品</a></li><li><span>{{name}}</span></li></ol>
+                <div class="chcat_en">Works · {{en}}</div>
+                <h1>{{name}}</h1>
+                <p>{{intro}}</p>
+            </div>
+            <nav class="chcat_tabs" aria-label="作品分類">{{tabs}}</nav>
+            <ul class="chw_grid">{{cards}}</ul>
+            <div class="chcat_btns">
+                <a class="ch_btn fill" href="contact.html"><span>預約諮詢</span><i></i></a>
+                <a class="ch_btn" href="works.html#portfolio"><span>看全部作品</span><i></i></a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!--layout:footer--><!--/layout:footer-->
+</div>
+
+<script src="../js/scrollfade.js"></script>
+<script src="../js/chiu_common.js"></script>
+</body>
+</html>

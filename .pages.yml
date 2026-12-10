@@ -25,6 +25,9 @@ content:
         fields:
           - { name: id, type: string }
           - { name: name, type: string }
+          - { name: en, type: string }
+          - { name: title, type: string }
+          - { name: intro, type: text }
       - name: works
         label: 作品列表（順序＝網站上的順序）
         type: object

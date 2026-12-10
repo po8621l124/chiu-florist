@@ -92,6 +92,10 @@ body:has(.ch_header:not(.is-hidden).is-scrolled) .chw_filter{top: 74px;}
 .chw_grid > li > a:is(:hover, :focus-visible) figure img{transform: scale(1.06);}
 .hs_box .chw_grid > li > a:hover h3{color: var(--color-Main);}
 .chw_empty{display: none;text-align: center;padding: 80px 0;}
+.chw_cats{display: flex;justify-content: center;align-items: baseline;flex-wrap: wrap;gap: 6px 22px;margin-top: 50px;}
+.hs_box .chw_cats b{font-family: var(--Corfont);font-style: italic;font-weight: 400;font-size: var(--f18);color: var(--color-Sub-txt);width: 100%;text-align: center;margin-bottom: 4px;}
+.hs_box .chw_cats a{font-family: var(--Seriffont);font-size: var(--f15);letter-spacing: .15em;color: var(--colorText);border-bottom: 1px solid var(--color-line) !important;padding-bottom: 3px;transition: color .3s, border-color .3s;}
+.hs_box .chw_cats a:hover{color: var(--color-Sub-txt);border-color: currentColor !important;}
 
 
 /* --- Media Queries --- */
@@ -200,6 +204,7 @@ body:has(.ch_header:not(.is-hidden).is-scrolled) .chw_filter{top: 74px;}
             <!--/works:grid--></ul>
             <nav class="chw_pager" aria-label="作品分頁" hidden></nav>
             <p class="chw_empty">這個分類目前沒有作品。</p>
+            <nav class="chw_cats" aria-label="分類作品集"><b>分類作品集</b><!--works:cats--><a href="works/gift.html">訂製花禮</a><a href="works/wedding.html">婚禮</a><a href="works/space.html">空間佈置</a><a href="works/weekly.html">商業週花</a><a href="works/event.html">活動・課程</a><!--/works:cats--></nav>
         </div>
 
     </section>
