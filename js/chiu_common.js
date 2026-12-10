@@ -254,3 +254,12 @@
     });
 
 })();
+
+/* 頁尾：台中現在時間（小細節，沒有 JS 就不顯示） */
+(function () {
+    var el = document.querySelector('.ch_footer_time');
+    if (!el || !window.Intl) return;
+    var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit' });
+    function tick() { el.textContent = fmt.format(new Date()); }
+    tick(); el.hidden = false; setInterval(tick, 30000);
+})();
