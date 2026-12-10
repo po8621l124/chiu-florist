@@ -290,11 +290,12 @@ for c in data['categories']:
     # 橫幅照片：電腦用該分類第一張橫式作品、手機用第一張直式（沒有就用第一件）
     land = [w for w in mine if int(w.get('width') or 0) > int(w.get('height') or 0)]
     tall = [w for w in mine if int(w.get('height') or 0) >= int(w.get('width') or 0)]
+    # 注意：橫幅網址寫在 CSS 變數裡，瀏覽器會以 css/chiu_common.css 的位置來解讀，所以是 ../image（不是 ../../image）
     def bn_url(w, small):
         stem = re.sub(r'\.webp$', '', str(w['image']))
         if small and os.path.exists(f'image/chiu/960/{stem}.webp'):
-            return f'../../image/chiu/960/{stem}.webp'
-        return f'../../image/chiu/{w["image"]}'
+            return f'../image/chiu/960/{stem}.webp'
+        return f'../image/chiu/{w["image"]}'
     vals = {
         'title_full': esc(f'{c.get("title") or c["name"]}作品｜CHIU.FLORIST 台中花藝'),
         'desc': esc(c.get('intro') or f'CHIU.FLORIST {c["name"]}作品。'), 'url': url,
