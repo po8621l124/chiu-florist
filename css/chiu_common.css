@@ -434,7 +434,7 @@ body.menu-open .ch_burger span:nth-child(3){top: 23px;width: 24px;transform: rot
 .hs_box .ch_cta_in > p{color: rgba(244,239,230,.8);}
 
 /* ---------- 頁尾 ---------- */
-.ch_footer{background: var(--color-dark);padding: clamp(50px, 5vw, 80px) var(--pdx) 0;position: relative;overflow: hidden;}
+.ch_footer{background: var(--color-dark);padding: clamp(50px, 5vw, 80px) var(--pdx) 28px;position: relative;overflow: hidden;}
 .ch_footer_in{max-width: 1400px;margin: auto;}
 .ch_footer_main{display: grid;grid-template-columns: minmax(150px, 2.2fr) 4fr 5fr;grid-template-areas: "pic brand nav";gap: clamp(30px, 3.5vw, 64px);align-items: start;padding-bottom: clamp(32px, 3.5vw, 52px);}
 /* 拱形作品照：花店常見的窗框意象 */
@@ -442,6 +442,9 @@ body.menu-open .ch_burger span:nth-child(3){top: 23px;width: 24px;transform: rot
 .ch_footer_pic img{width: 100%;height: 100%;object-fit: cover;transition: transform 1.4s var(--ease);}
 .ch_footer_pic:hover img{transform: scale(1.06);}
 .ch_footer_brand{grid-area: brand;}
+.hs_box .ch_footer_logo{display: inline-block;margin-bottom: 22px;}
+.hs_box .ch_footer_logo i{display: block;font-family: var(--Pinyfont);font-size: clamp(44px, 4vw, 60px);line-height: .9;color: var(--color-Sub);letter-spacing: 0;}
+.hs_box .ch_footer_logo span{display: block;font-family: var(--Corfont);font-size: var(--f14);letter-spacing: .6em;color: var(--colorText-whi);margin-top: 4px;}
 .hs_box .ch_footer_tag{font-family: var(--Corfont);font-style: italic;font-size: clamp(1.8rem, 2.4vw, 2.5rem);line-height: 1.08;color: var(--colorText-whi);letter-spacing: -.005em;margin-bottom: 18px;}
 .hs_box .ch_footer_tag em{font-family: var(--Corfont);font-weight: 400;letter-spacing: 0;font-size: 1em;font-style: italic;color: var(--color-Sub);}
 .hs_box .ch_footer_brand > p:not(.ch_footer_tag, .ch_footer_sns){font-size: var(--f15);line-height: 1.8;color: rgba(244,239,230,.72);max-width: 28em;}
@@ -467,11 +470,6 @@ body.menu-open .ch_burger span:nth-child(3){top: 23px;width: 24px;transform: rot
 .ch_footer_c{display: flex;justify-content: space-between;gap: 20px;flex-wrap: wrap;padding-top: 16px;border-top: 1px solid rgba(244,239,230,.12) !important;}
 .hs_box .ch_footer_c :is(p, a, span){font-size: var(--f14);color: rgba(244,239,230,.45);letter-spacing: .12em;}
 .ch_footer_time::before{content: '—';margin: 0 .8em;}
-/* 出血大字 Logo：下緣被裁掉，像落款 */
-.hs_box .ch_footer_logo{display: flex;align-items: flex-end;justify-content: center;gap: .06em;margin-top: clamp(4px, 1vw, 14px);margin-bottom: -.1em;line-height: .78;font-size: clamp(96px, 15vw, 220px);}
-.hs_box .ch_footer_logo i{font-family: var(--Pinyfont);font-size: 1em;line-height: .78;color: var(--color-Sub);letter-spacing: 0;transition: color .6s;}
-.hs_box .ch_footer_logo span{font-family: var(--Corfont);font-size: max(11px, .045em);letter-spacing: .6em;color: rgba(244,239,230,.6);margin-bottom: calc(clamp(96px, 15vw, 220px) * .17);}
-.hs_box .ch_footer_logo:hover i{color: #C9A46B;}
 
 /* ---------- 互動：捲動進度條 ---------- */
 .ch_progress{position: fixed;top: 0;left: 0;z-index: 120;width: 100%;height: 2px;background: var(--color-Sub);transform: scaleX(var(--sp, 0));transform-origin: left;pointer-events: none;}
@@ -531,8 +529,6 @@ body.cursor-on .ch_cursor.is-label + .ch_cursor_dot{opacity: 0;}
     .ch_footer_c{flex-direction: column;}
     .ch_footer_main{grid-template-columns: 1fr;grid-template-areas: "brand" "nav";}
     .ch_footer_pic{display: none;}
-    .hs_box .ch_footer_logo{flex-direction: column;align-items: center;gap: 0;}
-    .hs_box .ch_footer_logo span{order: -1;margin: 0 0 8px;}
 }
 @media (max-width: 480px) {
     .ch_btn{padding: 12px 24px;}
