@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # sitemap 的 lastmod 要讀 git 歷史
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -26,7 +28,7 @@ jobs:
       - run: python .github/scripts/render_pages.py
       - name: Commit
         run: |
-          git add -A data image html
+          git add -A data image html sitemap.xml
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

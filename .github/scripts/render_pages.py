@@ -266,3 +266,29 @@ put('html/index.html', {
     'fest:home_hide': '' if fx.get('show_home', True) else '<style>.chi_e{display: none;}</style>',
     'ship:inline': esc(inline),
 })
+
+# ---------- sitemap.xml（lastmod＝頁面最後修改日；這次被改到的頁面填今天） ----------
+import subprocess
+from datetime import datetime, timedelta, timezone
+
+TODAY = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
+
+
+def lastmod(path):
+    changed = subprocess.run(['git', 'status', '--porcelain', '--', path], capture_output=True, text=True).stdout.strip()
+    if changed:
+        return TODAY
+    day = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', path], capture_output=True, text=True).stdout.strip()
+    return day or TODAY
+
+
+urls = ''.join(f'  <url><loc>{SITE}/html/{p}.html</loc><lastmod>{lastmod(f"html/{p}.html")}</lastmod></url>\n'
+               for p in ('index', 'about', 'works', 'lessons', 'contact', 'christmas'))
+sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
+with open('sitemap.xml', encoding='utf-8') as f:
+    old = f.read()
+if sitemap != old:
+    with open('sitemap.xml', 'w', encoding='utf-8', newline='\n') as f:
+        f.write(sitemap)
+    print('已更新 sitemap.xml')
