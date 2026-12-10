@@ -1,0 +1,223 @@
+/* html/index.html 專用樣式（共用樣式在 chiu_common.css） */
+/* ===== 首頁 chi_ ===== */
+
+/* a 主視覺 */
+.chi_a{position: relative;z-index: 1;min-height: 100vh;min-height: 100svh;display: flex;align-items: center;padding: calc(var(--hd_h) + 40px) var(--pdx) 120px;overflow: hidden;background: var(--color-shade);}
+.chi_a_slides{position: absolute;inset: 0;z-index: -2;}
+.chi_a_slide{position: absolute;inset: 0;background: var(--img) var(--pos, center) / cover no-repeat;opacity: 0;transform: scale(1.05);transition: opacity 1.8s ease, transform 8s ease-out;}
+.chi_a_slide.is-active{opacity: 1;transform: scale(1);}
+.hs_box .chi_a_slide.is-lazy{background-image: none;}   /* 第 2、3 張：頁面載入完才下載 */
+.chi_a::after{content: '';position: absolute;inset: 0;z-index: -1;background: linear-gradient(90deg, rgba(var(--rgb_shade),.82) 0%, rgba(var(--rgb_shade),.45) 50%, rgba(var(--rgb_shade),.15) 100%), linear-gradient(0deg, rgba(var(--rgb_shade),.6) 0%, rgba(var(--rgb_shade),0) 40%);}
+.chi_a01{position: relative;max-width: 1400px;width: 100%;margin: auto;}
+.chi_a_petals{position: absolute;inset: 0;width: 100%;height: 100%;pointer-events: none;opacity: 0;transition: opacity 2.5s ease;}   /* 花瓣（js/petals.js），疊在遮罩上、文字下 */
+.chi_a_petals.is-on{opacity: 1;}
+.hs_box .chi_a_script{display: block;font-family: var(--Pinyfont);font-size: var(--f45);line-height: 1;color: var(--color-Sub);letter-spacing: 0;}
+/* h1：關鍵字在前（原始碼順序），畫面上顯示在草寫品牌名下方 */
+.chi_a_h1{display: flex;flex-direction: column-reverse;align-items: flex-start;gap: 12px;font-weight: 400;}
+.hs_box .chi_a_kw{display: block;font-family: var(--Seriffont);font-size: var(--f15);font-weight: 400;letter-spacing: .3em;line-height: 1.7;color: rgba(244,239,230,.9);}
+.hs_box .chi_a01 .chi_a_en{font-family: var(--Corfont);font-weight: 400;font-size: var(--f100);line-height: 1.02;letter-spacing: .005em;color: var(--colorText-whi);margin-top: 14px;}
+.hs_box .chi_a01 .chi_a_en em{font-family: var(--Corfont);font-style: italic;font-size: inherit;line-height: inherit;color: var(--color-Sub);}
+.hs_box .chi_a01 > p{font-family: var(--Seriffont);font-size: var(--f20);letter-spacing: .2em;color: rgba(244,239,230,.9);margin-top: 26px;}
+.chi_a01 > p .ch_s{display: inline-block;text-decoration: none;}
+.chi_a_tags{display: flex;flex-wrap: wrap;margin: 26px 0 44px;}
+.hs_box .chi_a_tags li{font-size: var(--f15);letter-spacing: .3em;color: rgba(244,239,230,.7);}
+.chi_a_tags li + li::before{content: '｜';color: var(--color-Sub);margin: 0 .4em 0 .1em;letter-spacing: 0;}
+.chi_a_ctrl{position: absolute;left: var(--pdx);right: var(--pdx);bottom: 46px;max-width: 1400px;margin: auto;display: flex;align-items: center;gap: 16px;}
+.chi_a_dot{display: flex;align-items: center;gap: 10px;background: none;cursor: pointer;padding: 6px 0;}
+.hs_box .chi_a_dot span{font-family: var(--Corfont);font-size: var(--f16);letter-spacing: .1em;color: rgba(244,239,230,.5);transition: color .4s;}
+.chi_a_dot i{position: relative;display: block;width: 40px;height: 1px;background: rgba(244,239,230,.3);overflow: hidden;transition: width .6s var(--ease);}
+.chi_a_dot i::after{content: '';position: absolute;inset: 0;background: var(--color-Sub);transform: scaleX(0);transform-origin: left;}
+.chi_a_dot.is-active i{width: 80px;}
+.chi_a_dot.is-active i::after{animation: chi_prog var(--dur, 6s) linear forwards;}
+.hs_box .chi_a_dot.is-active span{color: var(--colorText-whi);}
+.chi_a.is-paused .chi_a_dot.is-active i::after{animation-play-state: paused;}
+@keyframes chi_prog{to{transform: scaleX(1);}}
+.chi_a_scroll{position: absolute;right: var(--pdx);bottom: 110px;display: flex;flex-direction: column;align-items: center;gap: 12px;}
+.hs_box .chi_a_scroll span{font-family: var(--Corfont);font-style: italic;font-size: var(--f15);letter-spacing: .2em;color: rgba(244,239,230,.75);writing-mode: vertical-rl;}
+.chi_a_scroll i{display: block;width: 1px;height: 70px;background: rgba(244,239,230,.25);position: relative;overflow: hidden;}
+.chi_a_scroll i::after{content: '';position: absolute;left: 0;top: -40%;width: 100%;height: 40%;background: var(--color-Sub);animation: chi_drop 2.2s ease-in-out infinite;}
+@keyframes chi_drop{to{top: 100%;}}
+
+/* b 品牌介紹 */
+.chi_b{padding: calc(var(--pdy) * 1.3) var(--pdx);overflow: hidden;}
+.chi_b01{display: flex;justify-content: space-between;align-items: center;gap: 40px;max-width: 1400px;width: 100%;margin: auto;}
+.chi_b01_l{flex: 0 1 560px;min-width: 320px;}
+.chi_b01_l .ch_title{margin-bottom: 36px;}
+.chi_b01_l p + p{margin-top: 18px;}
+.chi_b01_l .ch_btn{margin-top: 44px;}
+.chi_b01_r{flex: 0 1 720px;position: relative;padding: 0 0 120px 0;}
+.chi_b01_img1{width: 74%;max-width: 520px;margin-left: auto;overflow: hidden;}
+.chi_b01_img1 img{width: 100%;height: auto;}
+.hs_box .chi_b01_img2{position: absolute;left: 0;bottom: 0;width: 40%;max-width: 290px;overflow: hidden;border: 10px solid var(--color-bg) !important;}
+.chi_b01_img2 img{width: 100%;height: auto;}
+.chi_b01_badge{position: absolute;right: -40px;bottom: 60px;width: 150px;height: 150px;display: grid;place-items: center;}
+.chi_b01_badge svg{position: absolute;inset: 0;width: 100%;height: 100%;animation: rcircle 22s linear infinite;}
+.chi_b01_badge text{font-family: "Cormorant Garamond", serif;font-size: 12.5px;letter-spacing: 3.2px;fill: var(--colorText);}
+.hs_box .chi_b01_badge b{font-family: var(--Pinyfont);font-size: 40px;line-height: 1;color: var(--color-Sub);font-weight: 400;letter-spacing: 0;}
+
+/* d 服務項目 */
+.chi_d{padding: var(--pdy) var(--pdx) calc(var(--pdy) * 1.2);}
+.chi_d01{max-width: 1200px;width: 100%;margin: auto;}
+.chi_d01_head{display: flex;justify-content: space-between;align-items: flex-end;gap: 30px;flex-wrap: wrap;margin-bottom: 56px;}
+.hs_box .chi_d01_head > p{max-width: 460px;color: var(--colorText-sub);}
+/* 服務項目：輕盈圖文卡（照片在上、文字在下），照片 3:4 不裁切 */
+.chi_d02{display: grid;grid-template-columns: repeat(3, 1fr);gap: clamp(40px, 4vw, 64px) clamp(20px, 2.5vw, 40px);max-width: 1200px;margin: 0 auto;--delay_time:.1s;}
+.chi_d02 a{display: block;}
+.chi_d02 figure{aspect-ratio: 3 / 4;overflow: hidden;background: var(--color-bg2);}
+.chi_d02 figure img{width: 100%;height: 100%;object-fit: cover;transition: transform 1.4s var(--sf_ease, ease);}
+.chi_d02_txt{padding-top: 22px;}
+.hs_box .chi_d02_txt b{display: flex;align-items: center;gap: 10px;font-family: var(--Corfont);font-style: italic;font-weight: 400;font-size: var(--f16);letter-spacing: .06em;color: var(--color-Sub-txt);}
+.chi_d02_txt b i{flex: none;width: 22px;height: 1px;background: currentColor;}
+.hs_box .chi_d02_txt b em{font: inherit;color: inherit;letter-spacing: inherit;}
+.hs_box .chi_d02_txt h3{margin: 8px 0 10px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f22);letter-spacing: .15em;line-height: 1.5;transition: color .4s;}
+.hs_box .chi_d02_txt p{font-size: var(--f15);line-height: 1.85;color: var(--colorText-sub);}
+.chi_d02_txt > span{position: relative;display: inline-flex;align-items: center;gap: 8px;margin-top: 16px;padding-bottom: 4px;font-family: var(--Seriffont);font-size: var(--f14);letter-spacing: .2em;color: var(--colorText);}
+.chi_d02_txt > span::after{content: '';position: absolute;left: 0;bottom: 0;width: 100%;height: 1px;background: var(--color-line);}
+.chi_d02_txt > span::before{content: '';position: absolute;left: 0;bottom: 0;z-index: 1;width: 0;height: 1px;background: var(--color-Sub);transition: width .5s var(--ease);}
+.chi_d02_txt > span svg{width: 14px;height: 14px;color: var(--color-Sub);transition: transform .5s var(--ease);}
+.chi_d02 a:is(:hover, :focus-visible) figure img{transform: scale(1.04);}
+.hs_box .chi_d02 a:is(:hover, :focus-visible) h3{color: var(--color-Main);}
+.chi_d02 a:is(:hover, :focus-visible) .chi_d02_txt > span::before{width: 100%;}
+.chi_d02 a:is(:hover, :focus-visible) .chi_d02_txt > span svg{transform: translateX(5px);}
+
+/* e 聖誕花禮 */
+.chi_e{position: relative;z-index: 1;padding: calc(var(--pdy) * 1.2) var(--pdx);background: var(--color-Main);overflow: hidden;}
+.chi_e::before{content: '';position: absolute;inset: 0;z-index: -1;background: radial-gradient(circle at 85% 10%, rgba(180,141,85,.28) 0%, rgba(180,141,85,0) 45%), radial-gradient(circle at 0% 100%, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 50%);}
+.chi_e01{max-width: 1400px;width: 100%;margin: auto;}
+.chi_e01_head{display: flex;justify-content: space-between;align-items: flex-end;gap: 40px;flex-wrap: wrap;margin-bottom: 60px;}
+.hs_box .chi_e01_head > p{max-width: 520px;color: rgba(244,239,230,.82);}
+.chi_e01_head > p .ch_s{display: inline-block;text-decoration: none;}
+.chi_e02{display: grid;grid-template-columns: repeat(3, 1fr);gap: 30px;--delay_time:.2s;}
+/* 進場的錯開由 scrollfade.js 自動處理；不要用 !important 的 transition-delay，否則滑鼠傾斜會延遲 */
+.chi_e02 > li{background: rgba(20,10,10,.28);border: 1px solid rgba(180,141,85,.3) !important;display: flex;flex-direction: column;transition: border-color .4s, transform .8s ease, opacity .8s ease;}
+.chi_e02 > li:hover{border-color: var(--color-Sub) !important;}
+.chi_e02 figure{aspect-ratio: 16 / 9;overflow: hidden;background: rgba(0,0,0,.22);}
+/* 三張比例不同：完整顯示不裁切 */
+.chi_e02 figure img{width: 100%;height: 100%;object-fit: cover;transition: transform 1.2s var(--ease);}
+.chi_e02 > li:hover figure img{transform: scale(1.025);}
+.chi_e02_txt{padding: 30px 30px 34px;display: flex;flex-direction: column;gap: 4px;flex: 1;}
+.hs_box .chi_e02_txt b{font-size: var(--f14);letter-spacing: .25em;color: var(--color-Sub);}
+.hs_box .chi_e02_txt h3{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f22);letter-spacing: .12em;line-height: 1.5;color: var(--colorText-whi);}
+.hs_box .chi_e02_txt h3 em{display: block;font-family: var(--Corfont);font-style: italic;font-size: var(--f20);color: rgba(244,239,230,.6);letter-spacing: .04em;}
+.chi_e02_txt dl{margin-top: 18px;padding-top: 18px;border-top: 1px solid rgba(244,239,230,.14) !important;display: grid;grid-template-columns: auto 1fr;gap: 6px 16px;}
+.chi_e02_txt :is(dt, dd){font-family: var(--Sansfont);font-size: var(--f15);line-height: 1.7;letter-spacing: .08em;color: rgba(244,239,230,.75);}
+.chi_e02_txt dt{color: var(--color-Sub);}
+.chi_e02_txt dt::before{content: '⊸ ';}
+.chi_e02_txt dd.price{font-family: var(--Corfont);font-size: var(--f26);color: var(--colorText-whi);line-height: 1.2;}
+.chi_e03{display: flex;justify-content: space-between;align-items: center;gap: 30px;flex-wrap: wrap;margin-top: 50px;padding-top: 40px;border-top: 1px solid rgba(244,239,230,.14) !important;}
+.chi_e03 dl{display: grid;grid-template-columns: auto 1fr;gap: 8px 24px;}
+.chi_e03 :is(dt, dd){font-family: var(--Sansfont);font-size: var(--f15);letter-spacing: .1em;line-height: 1.8;color: rgba(244,239,230,.8);}
+.chi_e03 dt{color: var(--color-Sub);}
+.chi_e_badge{display: inline-flex;flex-wrap: wrap;align-items: center;gap: 4px 12px;margin-top: 22px;padding: 10px 20px;border: 1px dashed rgba(180,141,85,.7) !important;}
+.hs_box .chi_e_badge span{font-size: var(--f15);color: var(--colorText-whi);letter-spacing: .12em;}
+.hs_box .chi_e_badge b{font-family: var(--Seriffont);font-size: var(--f20);color: var(--color-Sub);}
+
+/* f 作品精選 */
+.chi_f{padding: calc(var(--pdy) * 1.2) var(--pdx);overflow: hidden;}
+.chi_f01{max-width: 1400px;margin: 0 auto 50px;display: flex;justify-content: space-between;align-items: flex-end;gap: 30px;flex-wrap: wrap;}
+.chi_f .ch_slider{max-width: 1400px;margin: auto;}
+.chi_f .ch_slider_track{max-width: none;margin-right: calc((100% - 100vw) / 2);}
+
+/* g 課程 */
+.chi_g{padding: var(--pdy) var(--pdx) calc(var(--pdy) * 1.3);background: var(--color-bg2);}
+.chi_g01{display: flex;justify-content: space-between;align-items: center;gap: 40px;max-width: 1400px;width: 100%;margin: auto;flex-direction: row-reverse;}
+.chi_g01_l{flex: 0 1 540px;min-width: 320px;}
+.chi_g01_l .ch_title{margin-bottom: 30px;}
+.chi_g01_event{margin: 34px 0 40px;padding: 28px 30px;background: var(--color-bg);border-left: 2px solid var(--color-Sub) !important;}
+.hs_box .chi_g01_event b{display: block;font-size: var(--f14);letter-spacing: .25em;color: var(--color-Sub-txt);}
+.hs_box .chi_g01_event h3{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f22);letter-spacing: .12em;margin: 4px 0 10px;}
+.chi_g01_event dl{display: grid;grid-template-columns: auto 1fr;gap: 4px 16px;}
+.chi_g01_event :is(dt, dd){font-family: var(--Sansfont);font-size: var(--f15);line-height: 1.8;letter-spacing: .08em;color: var(--colorText);}
+.chi_g01_event dt{color: var(--colorText-sub);}
+.chi_g01_r{flex: 0 1 760px;position: relative;padding-bottom: 80px;}
+.chi_g01_img1{width: 84%;margin-left: auto;overflow: hidden;}
+.chi_g01_img1 img{width: 100%;height: auto;}
+.hs_box .chi_g01_img2{position: absolute;left: 0;bottom: 0;width: 30%;max-width: 240px;overflow: hidden;border: 10px solid var(--color-bg2) !important;}
+.chi_g01_img2 img{width: 100%;height: auto;}
+.chi_g01_r{padding-bottom: 140px;}
+
+/* a 主視覺互動：背景跟滑鼠微移、標題逐字浮現 */
+.chi_a_slides{inset: -24px;translate: var(--hx, 0) var(--hy, 0);transition: translate .9s cubic-bezier(.2,.7,.3,1);}
+.hs_box .chi_a_slides{max-width: none;}
+.chi_a01 :is(.chi_a_en, p, li, .chi_a_script, .chi_a_kw){text-shadow: 0 2px 24px rgba(0,0,0,.35);}
+.hs_box .chi_a01 .chi_a_en :is(.w, .c){font: inherit;color: inherit;letter-spacing: inherit;line-height: inherit;}
+.hs_box .chi_a01 .chi_a_en .w{display: inline-block;overflow: hidden;vertical-align: top;padding: 0 .03em .12em;margin: 0 -.03em -.12em;}
+.chi_a01 .chi_a_en .c{display: inline-block;transform: translateY(110%);transition: transform 1.1s var(--ease);transition-delay: calc(.35s + var(--i) * 26ms);}
+.chi_a.is-ready .chi_a_en .c{transform: none;}
+
+/* e 聖誕：手機／平板滑動圓點 */
+.chi_e_dots{display: none;justify-content: center;gap: 10px;margin-top: 26px;}
+.chi_e_dots button{width: 8px;height: 8px;border-radius: 8px;background: rgba(244,239,230,.3);cursor: pointer;transition: width .4s var(--ease), background-color .4s;}
+.chi_e_dots button.is-active{width: 28px;background: var(--color-Sub);}
+
+/* --- Media Queries --- */
+@media (max-width: 1440px) {
+    .chi_b01_badge{right: 0;}
+}
+@media (max-width: 1024px) {
+    /* 主視覺：文字放下方、漸層加深 */
+    .chi_a{align-items: flex-end;padding-bottom: 130px;}
+    .chi_a::after{background: linear-gradient(0deg, rgba(var(--rgb_shade),.92) 0%, rgba(var(--rgb_shade),.68) 50%, rgba(var(--rgb_shade),.42) 100%);}
+    .chi_a_scroll{display: none;}
+    /* 服務卡：字縮一階 */
+    .hs_box .chi_d02_txt h3{font-size: var(--f20);letter-spacing: .1em;}
+    .hs_box .chi_d02_txt p{font-size: var(--f14);}
+    /* 聖誕：改橫向滑動，不再 2+1 落單 */
+    .hs_box .chi_e02{display: flex;max-width: none;gap: 20px;overflow-x: auto;scroll-snap-type: x mandatory;scrollbar-width: none;margin-right: calc(var(--pdx) * -1);padding-right: var(--pdx);}
+    .chi_e02::-webkit-scrollbar{display: none;}
+    .chi_e02 > li{flex: 0 0 min(46%, 420px);scroll-snap-align: start;}
+    .chi_e_dots{display: flex;}
+    .chi_b01_badge{display: none;}
+}
+@media (max-width: 992px) {
+    .chi_b01, .chi_g01{flex-direction: column;align-items: stretch;max-width: 720px;}
+    .chi_b01_l, .chi_b01_r, .chi_g01_l, .chi_g01_r{flex: none;}
+    .chi_b01_l, .chi_g01_l{min-width: unset;}
+    /* 兩張圖改並排，不再重疊錯位 */
+    .chi_b01_r, .chi_g01_r{display: grid;gap: 14px;align-items: end;padding: 0;margin-top: 44px;}
+    .chi_b01_r{grid-template-columns: 1.3fr 1fr;}
+    .chi_g01_r{grid-template-columns: 2.4fr 1fr;}
+    .chi_b01_img1, .chi_g01_img1{width: 100%;max-width: none;margin: 0;}
+    .hs_box .chi_b01_img2, .hs_box .chi_g01_img2{position: static;width: 100%;max-width: none;border: 0 !important;}
+    .chi_b01_img2{margin-bottom: 40px;}
+    .chi_b01_badge{display: none;}
+}
+@media (max-width: 768px) {
+    .chi_a_slide{background-image: var(--img_m, var(--img));background-position: var(--pos_m, center);}
+    .chi_a{padding-bottom: 120px;}
+    /* 手機背景較亮，金色字調亮以維持對比 */
+    .hs_box .chi_a_script, .hs_box .chi_a01 .chi_a_en em{color: #E2C38F;}
+    .chi_a_dot i{width: 24px;}
+    .chi_a_dot.is-active i{width: 50px;}
+    /* 服務卡：兩欄 */
+    .chi_d02{grid-template-columns: repeat(2, 1fr);gap: 36px 18px;}
+    .chi_d02 > li:nth-child(n){transition-delay: 0s !important;}
+    .chi_d02_txt{padding-top: 16px;}
+    .chi_e01_head{margin-bottom: 40px;}
+    .chi_e02 > li{flex-basis: min(80%, 380px);}
+    .chi_e03{flex-direction: column;align-items: stretch;margin-top: 36px;padding-top: 30px;}
+    .chi_e03 dl{grid-template-columns: 1fr;gap: 0;}
+    .chi_e03 dd + dt{margin-top: 12px;}
+}
+@media (max-width: 576px) {
+    .hs_box .chi_a_script{font-size: var(--f30);}
+    .hs_box .chi_a01 > p{font-size: var(--f16);letter-spacing: .12em;}
+    .chi_a_tags{margin: 18px 0 30px;}
+    .chi_g01_event{padding: 22px 20px;}
+}
+@media (max-width: 480px) {
+    /* 服務卡：小螢幕只留編號、英文、標題，點卡片進頁面 */
+    .chi_d02{gap: 28px 12px;}
+    .hs_box .chi_d02_txt b{font-size: var(--f14);gap: 6px;}
+    .chi_d02_txt b i{width: 14px;}
+    .hs_box .chi_d02_txt h3{font-size: var(--f16);letter-spacing: .06em;margin: 4px 0 0;}
+    .hs_box .chi_d02_txt p, .chi_d02_txt > span{display: none;}
+    .hs_box .chi_d02_txt b em, .chi_d02_txt b i{display: none;}
+    .chi_e02{--delay_time:0s;}
+    .chi_e02_txt{padding: 24px 22px 28px;}
+    .chi_e_badge{flex-direction: column;align-items: flex-start;}
+    .chi_b01_r{grid-template-columns: 1.2fr 1fr;gap: 10px;}
+    .chi_b01_img2{margin-bottom: 24px;}
+}
+@media (max-width: 380px) {
+}

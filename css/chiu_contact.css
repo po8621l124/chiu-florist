@@ -1,0 +1,122 @@
+/* html/contact.html 專用樣式（共用樣式在 chiu_common.css） */
+/* ===== 聯絡 chc_ ===== */
+
+/* b 聯絡資訊＋表單 */
+.chc_b{padding: calc(var(--pdy) * 1.2) var(--pdx) calc(var(--pdy) * 1.3);}
+.chc_b01{display: flex;justify-content: space-between;align-items: flex-start;gap: 60px;max-width: 1400px;width: 100%;margin: auto;}
+.chc_b01_l{flex: 0 1 460px;min-width: 300px;position: sticky;top: 120px;}
+.chc_b01_l .ch_title{margin-bottom: 30px;}
+.chc_info{margin: 40px 0;border-top: 1px solid var(--color-line) !important;}
+.chc_info > li{display: grid;grid-template-columns: 44px 1fr;gap: 16px;align-items: start;padding: 22px 0;border-bottom: 1px solid var(--color-line) !important;}
+.chc_info i{width: 44px;height: 44px;border-radius: 50%;display: grid;place-items: center;border: 1px solid var(--color-Sub) !important;}
+.chc_info i svg{width: 18px;height: 18px;color: var(--color-Sub);}
+.hs_box .chc_info b{display: block;font-family: var(--Corfont);font-style: italic;font-size: var(--f18);color: var(--color-Sub-txt);letter-spacing: .04em;line-height: 1.4;}
+.hs_box .chc_info p, .hs_box .chc_info p a{font-family: var(--Sansfont);font-size: var(--f16);letter-spacing: .08em;line-height: 1.8;color: var(--colorText);}
+.hs_box .chc_info p a{border-bottom: 1px solid var(--color-Sub) !important;transition: color .3s;}
+.hs_box .chc_info p a:hover{color: var(--color-Main);}
+
+.chc_b01_r{flex: 0 1 780px;background: #FBF8F3;padding: clamp(30px, 4vw, 60px);box-shadow: 0 30px 60px -30px rgba(50,47,45,.25);}
+.hs_box .chc_form_head h3{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f26);letter-spacing: .15em;}
+/* 「不會寄出」提示 */
+.chc_notice{display: flex;align-items: flex-start;gap: 10px;margin-top: 16px;padding: 12px 16px;background: rgba(180,141,85,.1);border-left: 2px solid var(--color-Sub) !important;}
+.chc_notice svg{flex: none;width: 18px;height: 18px;margin-top: 3px;color: var(--color-Sub);}
+.hs_box .chc_notice span, .hs_box .chc_notice b{font-size: var(--f14);line-height: 1.7;color: var(--colorText);}
+.hs_box .chc_notice b{font-weight: 500;color: var(--color-Main);}
+.hs_box .chc_done .chc_warn{font-weight: 500;color: var(--color-Main);}
+.hs_box .chc_form_head p{font-size: var(--f15);color: var(--colorText-sub);margin-top: 6px;}
+.chc_form{display: grid;grid-template-columns: 1fr 1fr;gap: 26px 24px;margin-top: 36px;}
+.chc_field{display: flex;flex-direction: column;gap: 8px;}
+.chc_field.full{grid-column: 1 / -1;}
+.hs_box .chc_field > label, .hs_box .chc_field > b{font-family: var(--Seriffont);font-size: var(--f15);letter-spacing: .15em;font-weight: 500;}
+.hs_box .chc_field em{color: var(--color-Main);font-size: inherit;margin-left: 2px;}
+.chc_field :is(input, select, textarea){width: 100%;font-family: var(--Sansfont);font-size: 16px;letter-spacing: .05em;color: var(--colorText);background: transparent;border-bottom: 1px solid rgba(50,47,45,.3) !important;padding: 10px 2px;border-radius: 0;transition: border-color .3s, background-color .3s;-webkit-appearance: none;appearance: none;}
+.chc_field select{background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B48D55' stroke-width='1.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 4px center / 16px no-repeat;padding-right: 28px;cursor: pointer;}
+.chc_field textarea{min-height: 140px;resize: vertical;line-height: 1.8;}
+.chc_field :is(input, select, textarea):focus{border-color: var(--color-Sub) !important;background-color: rgba(180,141,85,.06);}
+.chc_field :is(input, select, textarea)::placeholder{color: rgba(50,47,45,.4);}
+.chc_field [aria-invalid="true"]{border-color: #A3343B !important;}
+.hs_box .chc_err{font-size: var(--f14);color: #A3343B;min-height: 1em;line-height: 1.4;}
+.hs_box .chc_hint{font-size: var(--f14);color: var(--colorText-sub);text-align: right;line-height: 1.4;}
+/* fieldset 在 iOS Safari 不能當 grid 容器，排版放在內層 div */
+.chc_types{display: block;min-width: 0;border: 0;padding: 0;margin: 0;}
+.chc_types_list{display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 10px;}
+.chc_types .chc_err{margin-top: 10px;}
+.chc_types legend{padding: 0;margin-bottom: 12px;}
+.chc_types legend b{font-family: var(--Seriffont);}
+.chc_types label{position: relative;cursor: pointer;}
+.chc_types input{position: absolute;opacity: 0;width: 1px;height: 1px;}
+.hs_box .chc_types label span{display: block;text-align: center;white-space: nowrap;padding: 9px 6px;border: 1px solid rgba(50,47,45,.25);border-radius: 40px;font-size: var(--f15);letter-spacing: .12em;transition: background-color .3s, color .3s, border-color .3s;}
+.hs_box .chc_types label:hover span{border-color: var(--color-Sub);}
+.hs_box .chc_types input:checked + span{background: var(--color-dark);border-color: var(--color-dark);color: var(--colorText-whi);}
+.chc_types input:focus-visible + span{outline: 2px solid var(--color-Sub);outline-offset: 2px;}
+.chc_submit{grid-column: 1 / -1;display: flex;align-items: center;justify-content: space-between;gap: 20px;flex-wrap: wrap;margin-top: 10px;}
+.hs_box .chc_submit p{font-size: var(--f14);color: var(--colorText-sub);max-width: 360px;line-height: 1.7;}
+
+/* 送出後 */
+.chc_done{text-align: center;padding: 20px 0;}
+.chc_done.is-show{animation: chc_in .7s var(--ease) both;}
+@keyframes chc_in{from{opacity: 0;transform: translateY(20px);}to{opacity: 1;transform: none;}}
+.chc_done_icon{width: 80px;height: 80px;margin: 0 auto 24px;border-radius: 50%;display: grid;place-items: center;background: var(--color-Sub);}
+.chc_done_icon svg{width: 34px;height: 34px;color: #fff;stroke-dasharray: 30;stroke-dashoffset: 30;animation: chc_check .6s .3s ease forwards;}
+@keyframes chc_check{to{stroke-dashoffset: 0;}}
+.hs_box .chc_done h3{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f26);letter-spacing: .15em;}
+.hs_box .chc_done > p{color: var(--colorText-sub);margin: 10px auto 26px;max-width: 460px;}
+.chc_done pre{text-align: left;white-space: pre-wrap;font-family: var(--Sansfont);font-size: 15px;line-height: 1.8;letter-spacing: .05em;color: var(--colorText);background: var(--color-bg);padding: 24px;max-height: 260px;overflow: auto;margin-bottom: 30px;}
+/* 完成畫面：IG／FB 兩顆主按鈕等寬並排，次要動作改成文字連結 */
+.chc_done_main{display: grid;grid-template-columns: repeat(2, minmax(0, 1fr));gap: 12px;max-width: 460px;margin: 0 auto;}
+.chc_done_main .ch_btn{justify-content: center;padding-left: 16px;padding-right: 16px;}
+.chc_done_sub{display: flex;justify-content: center;gap: 32px;margin-top: 22px;}
+.chc_done_sub button{display: inline-flex;align-items: center;gap: 8px;padding: 4px 0;background: none;border: 0;border-bottom: 1px solid var(--color-line) !important;cursor: pointer;color: var(--colorText-sub);transition: color .3s, border-color .3s;}
+.chc_done_sub svg{width: 16px;height: 16px;}
+.hs_box .chc_done_sub span{font-size: var(--f14);letter-spacing: .15em;color: inherit;}
+.chc_done_sub button:is(:hover, :focus-visible){color: var(--color-Main);border-color: var(--color-Main) !important;}
+
+/* c 訂購須知 */
+.chc_c{padding: var(--pdy) var(--pdx) calc(var(--pdy) * 1.3);background: var(--color-bg2);}
+.chc_c01{max-width: 1000px;width: 100%;margin: auto;}
+.chc_c01 .ch_title{margin-bottom: 50px;}
+.QA_function > dl{border-bottom: 1px solid var(--color-line) !important;}
+.QA_function > dl:first-child{border-top: 1px solid var(--color-line) !important;}
+.QA_function dt button{width: 100%;display: flex;align-items: center;gap: 20px;padding: 26px 4px;background: none;cursor: pointer;text-align: left;}
+.hs_box .QA_function dt b{font-family: var(--Corfont);font-style: italic;font-size: var(--f26);color: var(--color-Sub-txt);line-height: 1;font-weight: 400;}
+.hs_box .QA_function dt span{flex: 1;font-family: var(--Seriffont);font-size: var(--f20);letter-spacing: .12em;font-weight: 500;transition: color .3s;}
+.QA_function dt i{position: relative;width: 36px;height: 36px;flex: none;border-radius: 50%;border: 1px solid var(--color-line) !important;transition: background-color .4s, border-color .4s, transform .5s var(--ease);}
+.QA_function dt i::before, .QA_function dt i::after{content: '';position: absolute;left: 50%;top: 50%;width: 12px;height: 1px;background: var(--colorText);transform: translate(-50%, -50%);transition: background-color .4s;}
+.QA_function dt i::after{transform: translate(-50%, -50%) rotate(90deg);}
+.QA_function dt button:hover span{color: var(--color-Main);}
+.QA_function dl.active dt i{background: var(--color-Sub);border-color: var(--color-Sub) !important;transform: rotate(135deg);}
+.QA_function dl.active dt i::before, .QA_function dl.active dt i::after{background: #fff;}
+.QA_function dd{display: none;padding: 0;overflow: hidden;}
+.QA_function .QA_in{padding: 0 60px 30px 64px;opacity: 0;transform: translateY(-6px);transition: opacity .35s ease, transform .45s var(--ease);}
+.QA_function dl.active .QA_in{opacity: 1;transform: none;transition-delay: .08s;}
+.hs_box .QA_function dd p{color: var(--colorText-sub);}
+.hs_box .QA_function dd li{color: var(--colorText-sub);padding-left: 20px;position: relative;}
+.QA_function dd li::before{content: '⊸';position: absolute;left: 0;color: var(--color-Sub);}
+
+/* --- Media Queries --- */
+@media (max-width: 1440px) {}
+@media (max-width: 1024px) {
+    /* 聯絡資訊：兩欄 2×2，省下高度 */
+    .chc_info{display: grid;grid-template-columns: repeat(2, 1fr);column-gap: 32px;}
+    .chc_b01{flex-direction: column;align-items: stretch;max-width: 780px;gap: 40px;}
+    .chc_b01_l, .chc_b01_r{flex: none;}
+    .chc_b01_l{position: static;min-width: unset;}
+}
+@media (max-width: 992px) {}
+@media (max-width: 768px) {
+    .QA_function .QA_in{padding: 0 10px 26px 10px;}
+}
+@media (max-width: 576px) {
+    .chc_form{grid-template-columns: 1fr;}
+    .chc_info{grid-template-columns: 1fr;}
+    .chc_info > li{grid-template-columns: 44px 1fr;gap: 16px;}
+    .chc_b01_r{padding: 28px 20px 30px;}
+}
+@media (max-width: 480px) {
+    .chc_done_main{grid-template-columns: 1fr;}
+    .chc_submit .ch_btn{width: 100%;justify-content: center;}
+    .QA_function dt button{gap: 12px;}
+}
+@media (max-width: 380px) {
+    .chc_types_list{grid-template-columns: repeat(2, minmax(0, 1fr));}
+}

@@ -1,0 +1,152 @@
+/* html/christmas.html 專用樣式（共用樣式在 chiu_common.css） */
+
+/* ===== 聖誕花禮預購 Landing Page chx_ ===== */
+.chx{--wine: #4E0E13;--wine2: #2E070B;--gold2: #E2C38F;}
+
+/* a 主視覺：左文右圖（照片保持原比例，不裁切） */
+.chx_a{position: relative;z-index: 1;padding: calc(var(--hd_h) + 60px) var(--pdx) 90px;background: radial-gradient(circle at 80% 30%, #6A1A20 0%, var(--wine) 40%, var(--wine2) 100%);overflow: hidden;}
+.chx_a::before{content: '';position: absolute;inset: 0;z-index: -1;background: radial-gradient(circle at 10% 90%, rgba(180,141,85,.18) 0%, rgba(180,141,85,0) 45%);}
+.chx_a01{display: grid;grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);align-items: center;gap: clamp(40px, 5vw, 90px);max-width: 1400px;width: 100%;margin: auto;}
+.hs_box .chx_script{display: block;font-family: var(--Pinyfont);font-size: var(--f45);line-height: 1.1;color: var(--gold2);}
+.hs_box .chx_a h1{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f45);line-height: 1.45;letter-spacing: .12em;color: var(--colorText-whi);margin-top: 14px;}
+.hs_box .chx_a h1 small{display: block;margin-top: 10px;font-family: var(--Seriffont);font-weight: 400;font-size: var(--f18);letter-spacing: .25em;color: rgba(244,239,230,.8);}
+.hs_box .chx_lead{margin-top: 26px;color: rgba(244,239,230,.85);line-height: 2;}
+.chx_badge{display: inline-flex;flex-wrap: wrap;align-items: baseline;gap: 4px 14px;margin-top: 30px;padding: 12px 22px;border: 1px dashed rgba(226,195,143,.75) !important;}
+.hs_box .chx_badge span{font-size: var(--f15);letter-spacing: .12em;color: var(--colorText-whi);}
+.hs_box .chx_badge b{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f22);letter-spacing: .1em;color: var(--gold2);}
+/* 本季結束提示 */
+.hs_box .chx_closed{margin-top: 30px;padding: 16px 22px;border-left: 2px solid var(--gold2) !important;background: rgba(0,0,0,.2);color: var(--colorText-whi);line-height: 1.9;}
+/* 倒數 */
+.chx_cd{display: flex;align-items: flex-end;gap: 18px;margin-top: 26px;}
+.hs_box .chx_cd > span{font-size: var(--f14);letter-spacing: .2em;color: rgba(244,239,230,.7);padding-bottom: 6px;}
+.chx_cd ol{display: flex;gap: 10px;}
+.chx_cd li{min-width: 62px;padding: 8px 6px 6px;text-align: center;background: rgba(0,0,0,.22);border: 1px solid rgba(226,195,143,.3) !important;}
+.hs_box .chx_cd b{display: block;font-family: var(--Corfont);font-weight: 500;font-size: var(--f35);line-height: 1;color: var(--colorText-whi);font-variant-numeric: tabular-nums;}
+.hs_box .chx_cd i{display: block;margin-top: 4px;font-size: 0.75rem;letter-spacing: .2em;color: rgba(244,239,230,.65);}
+.hs_box .chx_cd_end{display: none;font-size: var(--f15);color: var(--gold2);}
+.chx_cd.is-end ol, .chx_cd.is-end > span{display: none;}
+.chx_cd.is-end .chx_cd_end{display: block;}
+.chx_a .ch_btns{margin-top: 36px;}
+.hs_box .chx_a .ch_btn:not(.fill) span{color: var(--colorText-whi);}
+.chx_a .ch_btn:not(.fill){border-color: rgba(244,239,230,.5) !important;}
+.chx_a .ch_btn:not(.fill) i{background: var(--colorText-whi);}
+.chx_a .ch_btn:not(.fill) i::after{border-color: var(--colorText-whi);}
+.chx_a_img{position: relative;}
+.chx_a_img::before{content: '';position: absolute;inset: 0;border: 1px solid rgba(226,195,143,.55) !important;transform: translate(18px, 18px);pointer-events: none;}
+.chx_a_img figure{position: relative;overflow: hidden;box-shadow: 0 30px 60px rgba(0,0,0,.35);}
+.chx_a_img img{display: block;width: 100%;height: auto;}
+
+/* b 優惠／取件／配送 */
+.chx_b{padding: 0 var(--pdx);background: var(--color-bg);}
+.chx_b01{display: grid;grid-template-columns: repeat(3, 1fr);max-width: 1400px;width: 100%;margin: auto;border-bottom: 1px solid var(--color-line) !important;}
+.chx_b01 > li{padding: 40px 30px;border-left: 1px solid var(--color-line) !important;}
+.chx_b01 > li:first-child{border-left: 0 !important;padding-left: 0;}
+.hs_box .chx_b01 em{display: block;font-family: var(--Corfont);font-style: italic;font-size: var(--f18);color: var(--color-Sub-txt);letter-spacing: .04em;}
+.hs_box .chx_b01 h2{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f20);letter-spacing: .15em;margin: 6px 0 10px;}
+.hs_box .chx_b01 p{font-size: var(--f15);color: var(--colorText-sub);line-height: 1.9;}
+.hs_box .chx_b01 p b{font-weight: 500;color: var(--color-Main);}
+
+/* c 三款花禮 */
+.chx_c{padding: calc(var(--pdy) * 1.1) var(--pdx) var(--pdy);}
+.chx_c01{max-width: 1400px;width: 100%;margin: auto;}
+.chx_c01 > .ch_title{margin-bottom: 60px;}
+.chx_item{display: grid;grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);align-items: center;gap: clamp(40px, 5vw, 90px);scroll-margin-top: 110px;}
+.chx_item + .chx_item{margin-top: clamp(70px, 8vw, 130px);}
+.chx_item:nth-of-type(even){grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);}
+.chx_item:nth-of-type(even) .chx_item_img{order: 2;}
+.chx_item_img{position: relative;}
+.chx_item_img figure{overflow: hidden;}
+.chx_item_img img{display: block;width: 100%;height: auto;transition: transform 1.4s var(--ease);}
+.chx_item:hover .chx_item_img img{transform: scale(1.03);}
+.hs_box .chx_item_no{position: absolute;z-index: 2;top: -.55em;left: -.1em;font-family: var(--Corfont);font-style: italic;font-size: clamp(3.5rem, 7vw, 6.5rem);line-height: 1;color: var(--color-Sub);opacity: .35;pointer-events: none;}
+.chx_item:nth-of-type(even) .chx_item_no{left: auto;right: -.1em;}
+.hs_box .chx_item_txt > b{display: inline-block;font-size: var(--f14);letter-spacing: .3em;color: #fff;background: var(--color-Main);padding: 3px 14px;font-weight: 400;}
+.hs_box .chx_item_txt h3{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f35);letter-spacing: .12em;line-height: 1.45;margin-top: 16px;}
+.hs_box .chx_item_txt h3 em{display: block;font-family: var(--Corfont);font-style: italic;font-weight: 400;font-size: var(--f24);letter-spacing: .04em;color: var(--color-Sub-txt);margin-top: 2px;}
+.hs_box .chx_item_txt > p{margin-top: 20px;color: var(--colorText-sub);line-height: 2;}
+.chx_item_txt dl{display: grid;grid-template-columns: auto 1fr;gap: 10px 22px;margin: 28px 0 30px;padding: 22px 0;border-top: 1px solid var(--color-line) !important;border-bottom: 1px solid var(--color-line) !important;}
+.chx_item_txt :is(dt, dd){font-family: var(--Sansfont);font-size: var(--f15);letter-spacing: .1em;line-height: 1.8;}
+.chx_item_txt dt{color: var(--color-Sub-txt);}
+.hs_box .chx_item_txt dd.price{font-family: var(--Corfont);font-size: var(--f26);font-weight: 500;line-height: 1.2;color: var(--color-Main);}
+
+/* d 訂購流程 */
+.chx_d{padding: var(--pdy) var(--pdx);background: var(--color-bg2);}
+.chx_d01{max-width: 1400px;width: 100%;margin: auto;}
+.chx_d01 > .ch_title{margin-bottom: 56px;}
+.chx_d02{display: grid;grid-template-columns: repeat(4, 1fr);gap: 30px;counter-reset: st;}
+.chx_d02 li{position: relative;padding-top: 30px;border-top: 1px solid var(--color-Sub) !important;}
+.hs_box .chx_d02 li > span{display: block;font-family: var(--Corfont);font-style: italic;font-size: var(--f45);line-height: 1;color: var(--color-Sub);}
+.hs_box .chx_d02 h3{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f20);letter-spacing: .15em;margin: 16px 0 8px;}
+.hs_box .chx_d02 p{font-size: var(--f15);color: var(--colorText-sub);}
+
+/* e 訂購須知 */
+.chx_e{padding: var(--pdy) var(--pdx);}
+.chx_e01{display: grid;grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);gap: 60px;max-width: 1400px;width: 100%;margin: auto;}
+.chx_e02{display: grid;grid-template-columns: repeat(2, 1fr);gap: 36px 50px;}
+.hs_box .chx_e02 h3{display: flex;align-items: baseline;gap: 12px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f20);letter-spacing: .15em;padding-bottom: 12px;margin-bottom: 12px;border-bottom: 1px solid var(--color-line) !important;}
+.hs_box .chx_e02 h3 span{font-family: var(--Corfont);font-style: italic;font-weight: 400;font-size: var(--f20);color: var(--color-Sub-txt);letter-spacing: .04em;}
+.hs_box .chx_e02 p{font-size: var(--f15);color: var(--colorText-sub);}
+.hs_box .chx_e02 p + p{margin-top: 6px;}
+
+/* f 結尾 CTA */
+.chx_f{position: relative;z-index: 1;padding: calc(var(--pdy) * 1.1) var(--pdx);text-align: center;background: var(--color-dark2);border-bottom: 1px solid rgba(180,141,85,.35) !important;overflow: hidden;}
+.chx_f::before{content: '';position: absolute;inset: 0;z-index: -1;background: url(../image/chiu/w_xmas_opera.webp) center / cover no-repeat;opacity: .14;}
+.chx_f::after{content: '';position: absolute;inset: 0;z-index: -1;background: radial-gradient(ellipse at 50% 0%, rgba(180,141,85,.2) 0%, rgba(180,141,85,0) 60%);pointer-events: none;}
+.chx_f01{max-width: 760px;margin: auto;}
+.hs_box .chx_f h2{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f35);letter-spacing: .15em;line-height: 1.6;color: var(--colorText-whi);margin-top: 10px;}
+.hs_box .chx_f p{margin-top: 18px;color: rgba(244,239,230,.85);}
+.chx_f .ch_btns{justify-content: center;margin-top: 36px;}
+.hs_box .chx_f .ch_btn:not(.fill) span{color: var(--colorText-whi);}
+.chx_f .ch_btn:not(.fill){border-color: rgba(244,239,230,.5) !important;}
+.chx_f .ch_btn:not(.fill) i{background: var(--colorText-whi);}
+.chx_f .ch_btn:not(.fill) i::after{border-color: var(--colorText-whi);}
+
+/* 手機底部預購列（取代右下角聯絡按鈕） */
+.chx_bar{display: none;}
+
+/* --- Media Queries --- */
+@media (max-width: 1440px) {}
+@media (max-width: 1024px) {
+    .chx_a01{grid-template-columns: 1fr;max-width: 720px;}
+    .chx_a_img{order: -1;max-width: 640px;}
+    .chx_b01 > li{padding: 32px 20px;}
+    .chx_item, .chx_item:nth-of-type(even){grid-template-columns: 1fr;gap: 34px;max-width: 760px;margin-left: auto;margin-right: auto;}
+    .chx_item:nth-of-type(even) .chx_item_img{order: 0;}
+    .chx_item:nth-of-type(even) .chx_item_no{left: -.1em;right: auto;}
+    .chx_d02{grid-template-columns: repeat(2, 1fr);gap: 40px 30px;}
+    .chx_e01{grid-template-columns: 1fr;gap: 40px;}
+}
+@media (max-width: 992px) {}
+@media (max-width: 768px) {
+    .chx_a{padding-bottom: 70px;}
+    .chx_b01{grid-template-columns: 1fr;}
+    .chx_b01 > li{padding: 26px 0;border-left: 0 !important;border-top: 1px solid var(--color-line) !important;}
+    .chx_b01 > li:first-child{border-top: 0 !important;}
+    .chx_e02{grid-template-columns: 1fr;gap: 30px;}
+    /* 底部預購列 */
+    .chx_bar{position: fixed;left: 0;right: 0;bottom: 0;z-index: 85;display: flex;align-items: center;justify-content: space-between;gap: 14px;padding: 12px var(--pdx) calc(12px + env(safe-area-inset-bottom));background: var(--color-dark);box-shadow: 0 -8px 24px rgba(0,0,0,.18);transform: translateY(110%);transition: transform .5s var(--ease);}
+    .chx_bar.is-show{transform: none;}
+    .chx_bar p{font-family: var(--Sansfont);font-size: 0.8rem;letter-spacing: .08em;line-height: 1.5;color: rgba(244,239,230,.8);}
+    .chx_bar p b{display: block;font-family: var(--Seriffont);font-weight: 500;font-size: 0.95rem;color: var(--gold2);}
+    .chx_bar a{flex: none;display: inline-flex;align-items: center;gap: 8px;padding: 11px 20px;background: var(--color-Sub);color: #fff;font-family: var(--Seriffont);font-size: 0.9rem;letter-spacing: .15em;text-decoration: none;}
+    body.chx_page .ch_chat{display: none;}
+    /* 預購列出現時，回頂按鈕依實際列高往上移，並疊在列的上層 */
+    body.chx_page .ch_totop{z-index: 86;transition: opacity .4s, transform .4s, visibility 0s .4s, background-color .3s, bottom .5s var(--ease);}
+    body.chx_page .ch_totop.is-show{transition: opacity .4s, transform .4s, visibility 0s, background-color .3s, bottom .5s var(--ease);}
+    body.chx_bar_on .ch_totop{bottom: calc(var(--chx_bar_h, 70px) + 12px);}
+    body.chx_page .ch_footer{padding-bottom: 70px;}
+}
+@media (max-width: 576px) {
+    .chx_d02{grid-template-columns: 1fr;gap: 30px;}
+}
+@media (max-width: 480px) {
+    .chx_cd{flex-direction: column;align-items: flex-start;gap: 10px;}
+    .chx_cd > span{padding-bottom: 0;}
+    .chx_cd li{min-width: 0;flex: 1;}
+    .chx_cd ol{width: 100%;}
+    .chx_a_img::before{transform: translate(10px, 10px);}
+}
+@media (max-width: 380px) {
+    .chx_badge{padding: 10px 14px;}
+    .chx_bar a{padding: 10px 14px;letter-spacing: .1em;}
+}
