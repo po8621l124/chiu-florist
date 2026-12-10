@@ -173,11 +173,17 @@ def work_txt(w):
     return f'<div class="ch_work_txt"><i>{esc(w["label"])}</i><h3>{esc(w["title"])}</h3></div>'
 
 
+def ratio(w):
+    """照片寬高比（作品集等高橫排用）"""
+    W, H = int(w.get('width') or 0), int(w.get('height') or 0)
+    return round(W / H, 3) if W and H else 1
+
+
 filters = ['<li><button type="button" data-filter="all" aria-pressed="true"><span>全部</span><sup></sup></button></li>'] + [
     f'<li><button type="button" data-filter="{esc(c["id"])}" aria-pressed="false"><span>{esc(c["name"])}</span><sup></sup></button></li>'
     for c in data['categories']]
 cards = [
-    f'<li class="ch_work" data-cat="{esc(w["category"])}">'
+    f'<li class="ch_work" data-cat="{esc(w["category"])}" style="--r:{ratio(w)}">'
     f'<a href="{work_page(w)}" data-cursor="View"><figure>{work_img(w, "(max-width: 768px) 50vw, 33vw")}</figure>{work_txt(w)}</a></li>'
     for w in works]
 put('html/works.html', {'works:filter': ''.join(filters), 'works:count': str(len(works)), 'works:grid': block(cards, 16)})

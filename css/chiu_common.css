@@ -22,7 +22,7 @@ html{scrollbar-width: thin;scrollbar-color: rgba(180,141,85,.75) #F5F0E8;}
 body{margin: 0;background-color: #F5F0E8;}
 
 .hs_box * { border:0; outline:none; text-decoration:none; padding:0; margin:0; list-style:none; box-sizing:border-box; max-width:100%;}
-.hs_box{scroll-behavior: smooth;background-color: var(--color-bg);max-width: 2000px;margin: auto;contain: paint;}
+.hs_box{font-variant-numeric: lining-nums;scroll-behavior: smooth;background-color: var(--color-bg);max-width: 2000px;margin: auto;contain: paint;}
 .hs_box sub, .hs_box sup{vertical-align: unset;}
 .hs_box i, .hs_box em , .hs_box dfn , .hs_box var{font-style: normal;}/*斜線標籤轉正*/
 .hs_box table{border-spacing: 0px;border-collapse: collapse;}
@@ -103,7 +103,7 @@ body{margin: 0;background-color: #F5F0E8;}
     --rgb_shade:20,16,15;
     --color-line:rgba(50,47,45,.16);
 
-    --Sansfont:"PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", system-ui, sans-serif; /* 內文用系統黑體，省下網路字型流量 */
+    --Sansfont:"Jost", "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", system-ui, sans-serif; /* 英文與數字用 Jost（整齊好看），中文用系統黑體 */
     --Seriffont:"Noto Serif TC", serif;
     --Corfont:"Cormorant Garamond", serif;
     --Pinyfont:"Pinyon Script", serif;
