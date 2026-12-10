@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths: ['data/**', 'image/chiu/**', 'html/**', '.github/scripts/**', '.github/templates/**']
   workflow_dispatch:
+  schedule:
+    - cron: '5 16 * * *'   # 每天台灣時間 00:05：檔期日期一過，聖誕頁的描述與商品狀態自動更新
 
 permissions:
   contents: write
