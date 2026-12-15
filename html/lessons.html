@@ -64,7 +64,7 @@
                     <h2>一堂只屬於你的花藝課</h2>
                 </div>
                 <p class="chl_b01_lead" data-animate-in="up">CHIU.FLORIST 的花藝課程皆採<b class="chl_em">預約包班</b>，不對外公開招生。課程隨節慶推出當季主題作品，時段與費用歡迎私訊洽詢。</p>
-                <p data-animate-in="up">從認識花材、配色，到修剪與構圖，不必有任何基礎，只要帶著想好好陪自己一個下午的心情。在這樣的色系裡慢慢修剪、靜心，妳會發現，花藝是一種把生活過成詩的溫柔方式。</p>
+                <p data-animate-in="up">從認識花材、配色，到修剪與構圖，不必有任何基礎，只要帶著想好好陪自己一個下午的心情。在這樣的色系裡慢慢修剪、靜心，你會發現，花藝是一種把生活過成詩的溫柔方式。</p>
                 <ul class="chl_b02">
                     <li data-animate-in="up"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg></i><div><b>4–6 人</b><span>即可預約包班</span></div></li>
                     <li data-animate-in="up"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 14c-4 0-6-2.5-6-6 3.5 0 6 2 6 6z"/><path d="M12 11c0-3.5 2.5-6 6-6 0 3.5-2 6-6 6z"/></svg></i><div><b>節慶主題</b><span>隨節慶推出當季作品</span></div></li>
@@ -122,12 +122,19 @@
                 <div class="ch_en">How to Book</div>
                 <h2>預約流程</h2>
             </div>
+            <div class="chl_e_r">
             <ol class="chl_e02">
                 <li data-animate-in="up"><span class="chl_e02_num">01</span><div><h3>私訊詢問</h3><p>透過 Instagram 或 Facebook 私訊，告訴我們想上的課程主題、人數與希望日期。</p></div></li>
                 <li data-animate-in="up"><span class="chl_e02_num">02</span><div><h3>確認課程內容</h3><p>我們會回覆課程內容、包班人數與費用，確認後為你保留時段。</p></div></li>
                 <li data-animate-in="up"><span class="chl_e02_num">03</span><div><h3>安排時間地點</h3><p>雙方確認上課時段與地點（部分課程於合作餐館進行）。</p></div></li>
                 <li data-animate-in="up"><span class="chl_e02_num">04</span><div><h3>上課當天</h3><p>帶著好心情前來，完成的作品可以帶回家。</p></div></li>
             </ol>
+            <div class="ch_btns chl_e_btns">
+                <a class="ch_btn fill" href="https://www.instagram.com/chiu.florist/" target="_blank" rel="noopener"><span>Instagram 私訊</span><i></i></a>
+                <a class="ch_btn" href="https://www.facebook.com/p/Chiuflorist-100071734697100/" target="_blank" rel="noopener"><span>Facebook 私訊</span><i></i></a>
+            </div>
+            <p class="chl_e_help">不知道要怎麼寫？可以先用 <a href="contact.html?type=lesson">私訊小幫手</a> 把需求整理成一段文字，再貼到私訊。</p>
+            </div>
         </div>
     </section>
 
@@ -203,6 +210,37 @@
         });
     });
 
+</script>
+<script>
+    /* 預約流程 step-line（動畫組合包）：左側直線跟著捲動往下畫，經過的步驟圓點亮起；減少動態時直接全部顯示 */
+    (function () {
+        var list = document.querySelector('.chl_e02');
+        if (!list) return;
+        var nums = [].slice.call(list.querySelectorAll('.chl_e02_num')), items = [].slice.call(list.children), n = items.length;
+        function center(el) { var r = el.getBoundingClientRect(); return r.top + r.height / 2; }
+        function measure() {   /* 第一個數字中心到最後一個數字中心 */
+            var top = list.getBoundingClientRect().top, a = center(nums[0]) - top, b = center(nums[n - 1]) - top;
+            list.style.setProperty('--top', a + 'px');
+            list.style.setProperty('--len', Math.max(0, b - a) + 'px');
+        }
+        function set(p) {
+            list.style.setProperty('--p', p);
+            items.forEach(function (li, k) { li.classList.toggle('on', p >= k / (n - 1) - 0.001); });
+        }
+        list.classList.add('is-step');
+        measure();
+        addEventListener('resize', measure);
+        addEventListener('load', measure);   /* 字型載入後數字高度會變，再量一次 */
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return set(1);
+        var raf = 0;
+        function update() {
+            raf = 0;
+            var r = list.getBoundingClientRect(), line = innerHeight * 0.65;
+            set(Math.max(0, Math.min(1, (line - r.top) / Math.max(r.height, innerHeight * 0.35))));
+        }
+        addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+        update();
+    })();
 </script>
 </body>
 </html>
