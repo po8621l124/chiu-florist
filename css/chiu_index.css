@@ -241,3 +241,10 @@ html.is-xmas-over .chi_e{display: none;}   /* 聖誕節過後首頁收起聖誕�
     .chi_d_float.on{opacity: 1;scale: 1;}
     .chi_d_float img{width: 100%;height: 100%;object-fit: cover;}
 }
+
+/* 理念、課程的大小兩張照片：my-lerp（來自動畫組合包）
+   捲動進度換算成 --abyss（-20～20），大圖慢慢往下、小圖往上，做出前後層次。疊在一起的版面才用；手機直排、減少動態時不動 */
+@media (min-width: 993px) and (prefers-reduced-motion: no-preference) {
+    .chi_b01_img1, .chi_g01_img1{translate: 0 calc(var(--abyss, 0) * .25%);}
+    .hs_box .chi_b01_img2, .hs_box .chi_g01_img2{translate: 0 calc(var(--abyss, 0) * -.8%);}
+}

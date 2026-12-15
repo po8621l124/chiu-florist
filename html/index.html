@@ -328,6 +328,35 @@
         root.addEventListener('pointermove', move);
     })();
 
+    /* 理念、課程照片 my-lerp（動畫組合包）：元素從畫面底部進來到離開頂部，換算成 -20～20 寫入 --abyss，CSS 用它位移 */
+    (function () {
+        var mq = matchMedia('(min-width: 993px) and (prefers-reduced-motion: no-preference)');
+        var targets = [].slice.call(document.querySelectorAll('.chi_b01_r, .chi_g01_r'));
+        if (!targets.length || !('IntersectionObserver' in window)) return;
+        function range(x1, y1, x2, y2, a) { var t = Math.min(1, Math.max(0, (a - x1) / (y1 - x1))); return x2 * (1 - t) + y2 * t; }
+        var visible = [], ticking = false;
+        function render() {
+            ticking = false;
+            if (!mq.matches) return;
+            visible.forEach(function (el) {
+                var r = el.getBoundingClientRect();
+                el.style.setProperty('--abyss', range(-innerHeight, r.height, -20, 20, -r.top).toFixed(2));
+            });
+        }
+        function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(render); } }
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                var i = visible.indexOf(en.target);
+                if (en.isIntersecting && i < 0) visible.push(en.target);
+                if (!en.isIntersecting && i > -1) visible.splice(i, 1);
+            });
+            render();
+        });
+        targets.forEach(function (el) { io.observe(el); });
+        addEventListener('scroll', onScroll, { passive: true });
+        addEventListener('resize', onScroll);
+    })();
+
     /* 主視覺輪播 */
     (function () {
         var hero = document.querySelector('.chi_a');
