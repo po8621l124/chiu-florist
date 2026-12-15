@@ -205,36 +205,10 @@
         }
         var u0 = new URL(location.href);
         apply(u0.searchParams.get("cat") || "all", false, u0.searchParams.get("page"));
-
-        /* 手機：浮動篩選鈕＋底部面板 */
-        var fab = document.createElement("button");
-        fab.type = "button"; fab.className = "chw_fab"; fab.setAttribute("aria-haspopup", "dialog");
-        fab.innerHTML = "<span>篩選</span><b></b><i aria-hidden=\"true\"></i>";
-        var sheet = document.createElement("div");
-        sheet.className = "chw_sheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-label", "作品分類");
-        sheet.innerHTML = "<button class=\"chw_sheet_bg\" type=\"button\" aria-label=\"關閉\"></button><div class=\"chw_sheet_panel\"><p>Categories</p><ul></ul></div>";
-        var sheetBtns = links.map(function (a) {
-            var c = a.cloneNode(true);
-            var li = document.createElement("li"); li.appendChild(c); sheet.querySelector("ul").appendChild(li);
-            return c;
-        });
-        document.body.appendChild(fab); document.body.appendChild(sheet);
-        function openSheet() { sheet.classList.add("is-open"); var on = sheet.querySelector("[aria-current=page]"); setTimeout(function () { (on || sheetBtns[0]).focus(); }, 100); }
-        function closeSheet() { sheet.classList.remove("is-open"); }
-        fab.addEventListener("click", openSheet);
-        sheet.querySelector(".chw_sheet_bg").addEventListener("click", closeSheet);
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheet.classList.contains("is-open")) { closeSheet(); fab.focus(); } });
-        function syncFab() { fab.querySelector("b").textContent = "全部"; }
-        var filterBar = document.querySelector(".chw_filter");
-        function fabVisible() {
-            var fr = filterBar.getBoundingClientRect(), gr = grid.getBoundingClientRect();
-            fab.classList.toggle("is-show", fr.bottom < 0 && gr.bottom > window.innerHeight * 0.6);
-        }
-        window.addEventListener("scroll", fabVisible, { passive: true });
-        syncFab(); fabVisible();
     }
 
     chwInit();   /* 作品卡已由 render_pages.py 寫進 HTML */
 </script>
+<script src="../js/chiu_works_fab.js"></script>
 </body>
 </html>

@@ -33,7 +33,7 @@ body:has(.ch_header:not(.is-hidden).is-scrolled) .chw_filter{top: 74px;}
 .chw_sheet_panel::before{content: '';display: block;width: 40px;height: 4px;border-radius: 4px;margin: 0 auto 16px;background: var(--color-line);}
 .chw_sheet_panel p{margin: 0 0 14px;font-family: var(--Corfont);font-style: italic;font-size: 20px;color: var(--color-Sub-txt);}
 .chw_sheet_panel ul{display: grid;grid-template-columns: repeat(3, 1fr);gap: 8px;margin: 0;padding: 0;list-style: none;}
-.chw_sheet_panel a{display: block;text-align: center;width: 100%;padding: 12px 4px;border: 1px solid var(--color-line);background: transparent;font-family: var(--Seriffont);font-size: 14px;letter-spacing: .1em;color: var(--colorText);cursor: pointer;}
+.chw_sheet_panel a{display: block;text-decoration: none;text-align: center;width: 100%;padding: 12px 4px;border: 1px solid var(--color-line);background: transparent;font-family: var(--Seriffont);font-size: 14px;letter-spacing: .1em;color: var(--colorText);cursor: pointer;}
 .chw_sheet_panel a sup{font-family: "Jost", sans-serif;font-size: 11px;vertical-align: 3px;color: var(--color-Sub-txt);margin-left: 3px;}
 .chw_sheet_panel a[aria-current="page"]{background: var(--color-dark);border-color: var(--color-dark);color: var(--colorText-whi);}
 
