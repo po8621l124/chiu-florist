@@ -248,3 +248,13 @@ html.is-xmas-over .chi_e{display: none;}   /* 聖誕節過後首頁收起聖誕�
     .chi_b01_img1, .chi_g01_img1{translate: 0 calc(var(--abyss, 0) * .25%);}
     .hs_box .chi_b01_img2, .hs_box .chi_g01_img2{translate: 0 calc(var(--abyss, 0) * -.8%);}
 }
+
+/* 作品精選：sticky-horizontal（來自動畫組合包），JS 加上 .is-hz 才啟用（桌機有滑鼠、沒開減少動態） */
+.chi_f.is-hz{overflow: clip;padding-top: 0;padding-bottom: 0;}
+.chi_f.is-hz .chi_f_pin{position: sticky;top: 0;height: 100vh;display: flex;flex-direction: column;justify-content: center;padding-top: calc(var(--hd_h, 80px) * .6);}
+.chi_f.is-hz .chi_f01{margin-bottom: 28px;}
+.chi_f.is-hz .ch_slider_track{overflow-x: hidden;scroll-snap-type: none;cursor: default;margin-left: calc((100% - 100vw) / 2);padding-left: calc((100vw - 100%) / 2);}   /* 左右都延伸到畫面邊緣，第一張仍對齊標題 */
+.chi_f.is-hz .ch_slider_track > *{flex-basis: clamp(240px, calc((100vh - 380px) * .75), 420px);}   /* 依螢幕高度決定卡片大小，整排一定放得進一個畫面 */
+.chi_f.is-hz .ch_work figure{aspect-ratio: 3 / 4;}
+.chi_f.is-hz .ch_work figure img{height: 100%;object-fit: cover;}
+.chi_f.is-hz .ch_arw{display: none;}

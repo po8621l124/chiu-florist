@@ -214,6 +214,7 @@
     </section>
 
     <section class="chi_f">
+        <div class="chi_f_pin">
         <div class="chi_f01">
             <div class="ch_title" data-animate-in="left">
                 <div class="ch_en">Selected Works</div>
@@ -238,6 +239,7 @@
                 <button class="ch_arw prev" type="button" aria-label="上一個"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
                 <button class="ch_arw next" type="button" aria-label="下一個"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
+        </div>
         </div>
     </section>
 
@@ -355,6 +357,42 @@
         targets.forEach(function (el) { io.observe(el); });
         addEventListener('scroll', onScroll, { passive: true });
         addEventListener('resize', onScroll);
+    })();
+
+    /* 作品精選 sticky-horizontal（動畫組合包）：區塊黏在畫面上，往下捲時作品改成橫向移動；
+       只在桌機有滑鼠時啟用，手機與「減少動態」維持手動左右滑 */
+    (function () {
+        var sec = document.querySelector('.chi_f'), track = sec && sec.querySelector('.ch_slider_track');
+        if (!track) return;
+        var mq = matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+        var x = 0, tx = 0, raf = 0, on = false;
+        function dist() { return Math.max(track.scrollWidth - track.clientWidth, 0); }
+        function frame() {                                   /* 帶一點緩動 */
+            x += (tx - x) * 0.14;
+            if (Math.abs(tx - x) < 0.5) x = tx;
+            track.scrollLeft = x;                            /* 直接捲動原本的滑動列，金色進度條會跟著走 */
+            raf = x !== tx ? requestAnimationFrame(frame) : 0;
+        }
+        function update() {
+            if (!on) return;
+            var total = sec.offsetHeight - innerHeight;
+            var p = total > 0 ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / total)) : 0;
+            tx = p * dist();
+            if (!raf) raf = requestAnimationFrame(frame);
+        }
+        function setup() {
+            on = mq.matches;
+            sec.classList.toggle('is-hz', on);
+            sec.style.height = '';
+            if (!on) return;
+            sec.style.height = (dist() + innerHeight) + 'px'; /* 橫向要走多遠，區塊就多高 */
+            x = track.scrollLeft; update();
+        }
+        setup();
+        addEventListener('resize', setup);
+        addEventListener('load', setup);                     /* 圖片載完寬度才準 */
+        if (mq.addEventListener) mq.addEventListener('change', setup);
+        addEventListener('scroll', update, { passive: true });
     })();
 
     /* 主視覺輪播 */
