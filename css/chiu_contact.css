@@ -34,7 +34,7 @@
 .chc_field select{background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B48D55' stroke-width='1.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 4px center / 16px no-repeat;padding-right: 28px;cursor: pointer;}
 .chc_field textarea{min-height: 140px;resize: vertical;line-height: 1.8;}
 .chc_field :is(input, select, textarea):focus{border-color: var(--color-Sub) !important;background-color: rgba(180,141,85,.06);}
-.chc_field :is(input, select, textarea)::placeholder{color: rgba(50,47,45,.4);}
+.chc_field :is(input, select, textarea)::placeholder{color: rgba(50,47,45,.68);}   /* 對比約 4.5:1，仍比填入的字淡 */
 .chc_field [aria-invalid="true"]{border-color: #A3343B !important;}
 .hs_box .chc_err{font-size: var(--f14);color: #A3343B;min-height: 1em;line-height: 1.4;}
 .hs_box .chc_hint{font-size: var(--f14);color: var(--colorText-sub);text-align: right;line-height: 1.4;}

@@ -118,8 +118,8 @@
                             <p class="chc_err" id="e_name" aria-live="polite"></p>
                         </div>
                         <div class="chc_field">
-                            <label for="f_tel">聯絡電話 <em>*</em></label>
-                            <input id="f_tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+\-\s()]{8,}" aria-describedby="e_tel" placeholder="09xx-xxx-xxx">
+                            <label for="f_tel">聯絡電話</label>
+                            <input id="f_tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e_tel" placeholder="09xx-xxx-xxx">
                             <p class="chc_err" id="e_tel" aria-live="polite"></p>
                         </div>
                         <div class="chc_field">
@@ -193,7 +193,7 @@
                 <dl data-animate-in="up">
                     <dt><button type="button" aria-expanded="false"><b>03</b><span>自取方式</span><i></i></button></dt>
                     <dd><ul>
-                        <li>自取可告知希望日期，我們會盡可能為您安排。</li>
+                        <li>自取可告知希望日期，我們會盡可能為你安排。</li>
                         <li>自取地點請私訊詢問。</li>
                     </ul></dd>
                 </dl>
@@ -253,12 +253,17 @@
         /* 從其他頁帶入類型：contact.html?type=lesson */
         var key = new URL(location.href).searchParams.get('type');
         if (key) { var pre1 = form.querySelector('[data-key="' + key + '"]'); if (pre1) pre1.checked = true; }
+        /* 從「預約課程」「預約諮詢」等按鈕帶類型進來：略過橫幅和聯絡資訊，直接停在私訊小幫手 */
+        if (key) {
+            var toForm = function () { window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 100, behavior: 'auto' }); };
+            toForm(); window.addEventListener('load', toForm);
+        }
 
         msg.addEventListener('input', function () { counter.textContent = msg.value.length + ' / 500'; });
 
         var rules = {
             name: function (el) { return el.value.trim() ? '' : '請填寫姓名'; },
-            tel: function (el) { return !el.value.trim() ? '請填寫聯絡電話' : (el.validity.patternMismatch ? '電話格式不正確' : ''); },
+            tel: function (el) { var v = el.value.trim(); return v && !/^[0-9+()\s-]{8,}$/.test(v) ? '電話格式不正確' : ''; },   /* 選填：有填才檢查格式（數字、空格、+ - ( )，至少 8 碼） */
             msg: function (el) { var v = el.value.trim(); return !v ? '請簡單描述你的需求' : (v.length < 10 ? '再多說一點吧（至少 10 個字）' : ''); }
         };
         function check(el) {
@@ -291,9 +296,9 @@
             var lines = [
                 '【CHIU.FLORIST 諮詢】',
                 '需求類型：' + type.value,
-                '姓名：' + f.name.value.trim(),
-                '電話：' + f.tel.value.trim()
+                '姓名：' + f.name.value.trim()
             ];
+            if (f.tel.value.trim()) lines.push('電話：' + f.tel.value.trim());
             if (f.date.value) lines.push('預計日期：' + f.date.value);
             if (f.budget.value) lines.push('預算：' + f.budget.value);
             lines.push('需求說明：' + f.msg.value.trim());
