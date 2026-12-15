@@ -226,10 +226,10 @@ html.is-xmas-over .chi_e{display: none;}   /* 聖誕節過後首頁收起聖誕�
 
 /* 服務項目（桌機、有滑鼠）：改成一行一個的清單，滑到哪一行，右側就換成那個服務的作品照片 */
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
-    .chi_d02{display: block;position: relative;padding-right: 44%;min-height: 640px;border-bottom: 1px solid var(--color-line);}
+    .chi_d02{display: block;position: relative;padding-right: 44%;min-height: 0;border-bottom: 1px solid var(--color-line);}
     .chi_d02 > li{position: static !important;will-change: auto;perspective: none;}
-    .chi_d02 figure{position: absolute;top: 0;right: 0;bottom: 0;width: 38%;aspect-ratio: auto;opacity: 0;transform: scale(1.03);transition: opacity .6s ease, transform 1.2s var(--sf_ease, ease);pointer-events: none;}
-    .chi_d02 > li.is-active figure{opacity: 1;transform: none;}
+    .chi_d02 figure{position: absolute;top: 50%;right: 0;width: 38%;aspect-ratio: 3 / 4;opacity: 0;transform: translateY(-50%) scale(1.03);transition: opacity .6s ease, transform 1.2s var(--sf_ease, ease);pointer-events: none;}
+    .chi_d02 > li.is-active figure{opacity: 1;transform: translateY(-50%);}   /* 照片維持原本 3:4 比例，不拉長裁切 */
     .chi_d02 a:is(:hover, :focus-visible) figure img{transform: none;}
     .chi_d02_txt{display: grid;grid-template-columns: 190px 1fr auto;grid-template-areas: "num ttl more" "num txt more";column-gap: 24px;align-items: center;padding: 26px 0;border-top: 1px solid var(--color-line);transition: padding-left .5s var(--ease);}
     .hs_box .chi_d02_txt b{grid-area: num;align-self: start;margin-top: 8px;}
