@@ -323,7 +323,8 @@ body.menu-open .ch_burger span:nth-child(3){top: 23px;width: 24px;transform: rot
 .ch_totop svg.arw{width: 16px;height: 16px;}
 
 /* ---------- 聯絡浮動按鈕（點開 IG／FB；回頂按鈕出現時往上讓位） ---------- */
-.ch_chat{position: fixed;right: 24px;bottom: 24px;z-index: 80;display: flex;flex-direction: column;align-items: flex-end;gap: 14px;transition: transform .5s var(--ease);}
+.ch_chat{position: fixed;right: 24px;bottom: 24px;z-index: 80;display: flex;flex-direction: column;align-items: flex-end;gap: 14px;transition: transform .5s var(--ease);pointer-events: none;}   /* 外框是透明的大方塊：本身不接收點擊，只有按鈕和展開的選項可以點，避免擋到底下的頁面 */
+.ch_chat_btn{pointer-events: auto;}
 .ch_totop.is-show ~ .ch_chat{transform: translateY(-66px);}
 .ch_chat_list{display: flex;flex-direction: column;align-items: flex-end;gap: 12px;margin: 0;padding: 0;list-style: none;pointer-events: none;}
 .ch_chat_list li{opacity: 0;visibility: hidden;transform: translateY(14px) scale(.9);transform-origin: right center;transition: opacity .3s, transform .45s var(--ease), visibility 0s .45s;}
