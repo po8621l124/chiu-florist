@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>CHIU.FLORIST｜台中花藝・訂製花禮・婚禮佈置・空間軟裝・花藝課程</title>
 	<!-- 檔期開關：依 data/festival.json 的日期自動產生（後台「聖誕預購」修改） -->
-	<!--fest:switch--><script>(function(){var n=Date.now(),c=document.documentElement.classList;if(n>Date.parse('2026-11-22T23:59:59+08:00'))c.add('is-eb-end');if(n>Date.parse('2026-12-12T23:59:59+08:00'))c.add('is-season-end');})();</script><!--/fest:switch-->
+	<!--fest:switch--><script>(function(){var n=Date.now(),c=document.documentElement.classList;if(n>Date.parse('2026-11-22T23:59:59+08:00'))c.add('is-eb-end');if(n>Date.parse('2026-12-12T23:59:59+08:00'))c.add('is-season-end');if(n>Date.parse('2026-12-25T23:59:59+08:00'))c.add('is-xmas-over');})();</script><!--/fest:switch-->
 	<!-- Google Analytics (GA4) -->
 	<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-TN85Y7GN7T');
 	window.addEventListener('load', function () { setTimeout(function () { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TN85Y7GN7T'; document.head.appendChild(s); }, 2000); });</script>
@@ -119,7 +119,7 @@
                 <p data-animate-in="up">從一束花到一整個空間，依照場合、對象與季節量身規劃，讓花與空間自然對話。</p>
             </div>
             <ul class="chi_d02">
-                <li data-animate-in="up"><a href="works/gift.html">
+                <li class="is-active" data-animate-in="up"><a href="works/gift.html">
                     <figure><img src="../image/chiu/w_autumn.webp" srcset="../image/chiu/480/w_autumn.webp 480w, ../image/chiu/960/w_autumn.webp 960w, ../image/chiu/w_autumn.webp 1500w" sizes="(max-width: 768px) 50vw, 400px" alt="秋天的顏色｜焦糖與柔粉色系訂製花禮" width="1500" height="2000" loading="lazy"></figure>
                     <div class="chi_d02_txt"><b>01<i></i><em>Bespoke Floral Gifts</em></b><h3>訂製花禮</h3><p>生日、紀念日與節慶花禮，依送禮對象與心意量身設計。</p><span>了解更多<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
                 </a></li>
@@ -156,7 +156,7 @@
                         <div class="ch_en">Christmas Collection</div>
                         <h2><!--fest:year-->2026<!--/fest:year--> 聖誕花禮<span class="season-on">預購</span></h2>
                     </div>
-                    <div class="chi_e_badge" data-animate-in="up"><span class="eb-on"><!--fest:eb_label-->11/22（日）前預訂<!--/fest:eb_label--></span><b class="eb-on"><!--fest:discount-->單件 9.5 折・2 件 9 折<!--/fest:discount--></b><b class="eb-off season-on">早鳥優惠已截止</b><span class="eb-off season-on">預購狀況請私訊詢問</span><b class="season-off">本季預購已結束</b><span class="season-off">感謝大家的支持</span></div>
+                    <div class="chi_e_badge" data-animate-in="up"><span class="eb-on"><!--fest:eb_label-->11/22（日）前預訂<!--/fest:eb_label--></span><b class="eb-on"><!--fest:discount-->單件 9.5 折・2 件 9 折<!--/fest:discount--></b><b class="eb-off season-on">早鳥優惠已截止</b><span class="eb-off season-on">預購狀況請私訊詢問</span><b class="season-off">本季預購已結束</b><span class="season-off late-on">來不及預訂？歡迎私訊詢問補訂</span><span class="season-off late-off">感謝大家的支持</span></div>
                 </div>
                 <p data-animate-in="up"><!--fest:lead--><span class="ch_s">當冬夜微光點亮，我們在深綠松柏間，</span><span class="ch_s">綴上一抹高訂的珠光。</span><span class="ch_s">這不單是一份花禮，</span><span class="ch_s">更是獻給冬夜的光影情書，</span><span class="ch_s">為你靜靜典藏一整季的璀璨與閃耀。</span><!--/fest:lead--></p>
             </div>
@@ -205,7 +205,7 @@
                     <dt>配送方式</dt><dd><!--ship:inline-->宅配・自取（運費另計，台中地區滿 NT$ 3,500 免運）<!--/ship:inline--></dd>
                 </dl>
                 <div class="ch_btns">
-                    <a class="ch_btn fill" href="https://www.instagram.com/chiu.florist/" target="_blank" rel="noopener"><span class="season-on">私訊預訂</span><span class="season-off">私訊詢問</span><i></i></a>
+                    <a class="ch_btn fill" href="https://www.instagram.com/chiu.florist/" target="_blank" rel="noopener"><span class="season-on">私訊預訂</span><span class="season-off">私訊詢問補訂</span><i></i></a>
                     <a class="ch_btn" href="christmas.html"><span class="season-on">完整預購資訊</span><span class="season-off">看聖誕系列</span><i></i></a>
                 </div>
             </div>
@@ -291,8 +291,17 @@
 
 <script src="../js/scrollfade.js"></script>
 <script src="../js/chiu_common.js"></script>
-<script src="../js/petals.js" defer></script>
 <script>
+    /* 服務項目：滑過或用鍵盤移到哪一項，右側就顯示那一項的照片（桌機） */
+    (function () {
+        var items = document.querySelectorAll('.chi_d02 > li');
+        items.forEach(function (li) {
+            function on() { items.forEach(function (x) { x.classList.toggle('is-active', x === li); }); }
+            li.addEventListener('mouseenter', on);
+            li.addEventListener('focusin', on);
+        });
+    })();
+
     /* 主視覺輪播 */
     (function () {
         var hero = document.querySelector('.chi_a');

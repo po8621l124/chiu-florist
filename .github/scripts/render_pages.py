@@ -400,6 +400,9 @@ eb_short = md(eb) + ' 前'
 # 依今天（台灣時間）決定檔期狀態：Google 讀到的描述、商品狀態要跟著換；GitHub 每天自動跑一次
 NOW = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
 eb_over, season_over = NOW > eb, NOW > season_end
+# 最後一批取件結束後到聖誕節：仍可私訊補訂；聖誕節過後首頁收起聖誕區塊
+xmas = f"{str(fx['year'])[:4]}-12-25"
+xmas_over = NOW > xmas
 
 
 def slug(p):
@@ -423,7 +426,8 @@ def alt(p, kind=None):
 
 switch = ("<script>(function(){var n=Date.now(),c=document.documentElement.classList;"
           f"if(n>Date.parse('{eb}T23:59:59+08:00'))c.add('is-eb-end');"
-          f"if(n>Date.parse('{season_end}T23:59:59+08:00'))c.add('is-season-end');}})();</script>")
+          f"if(n>Date.parse('{season_end}T23:59:59+08:00'))c.add('is-season-end');"
+          f"if(n>Date.parse('{xmas}T23:59:59+08:00'))c.add('is-xmas-over');}})();</script>")
 
 fest = {
     'fest:switch': switch,
@@ -459,12 +463,16 @@ ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'CHIU.FLOR
           '@type': 'Product', 'name': alt(p), 'image': share_img(p),
           'brand': {'@type': 'Brand', 'name': 'CHIU.FLORIST'},
           'offers': {'@type': 'Offer', 'price': str(int(p['price'])), 'priceCurrency': 'TWD',
-                     'availability': 'https://schema.org/' + ('SoldOut' if season_over else 'PreOrder'),
+                     'availability': 'https://schema.org/' + ('SoldOut' if xmas_over else 'LimitedAvailability' if season_over else 'PreOrder'),
                      'url': f'{SITE}/html/christmas.html#{slug(p)}'}}}
           for i, p in enumerate(products, 1)]}
 names = '、'.join(f'{p["category"]}《{p["name"]}》' for p in products)
 cats = '、'.join(p['category'] for p in products)
-if season_over:
+if season_over and not xmas_over:
+    kind = '聖誕花禮'
+    desc = f'CHIU.FLORIST {fx["year"]} 聖誕花禮系列：{names}。預購已結束，來不及預訂的朋友，歡迎私訊詢問補訂。'
+    og_desc = f'{cats}{count}款。預購已結束，來不及預訂歡迎私訊詢問補訂。'
+elif season_over:
     kind = '聖誕花禮'
     desc = f'CHIU.FLORIST {fx["year"]} 聖誕花禮系列：{names}。本季預購已結束，新的節慶作品會在 Instagram 搶先公布。'
     og_desc = f'{cats}{count}款。本季預購已結束，新的節慶作品請追蹤我們的 Instagram。'
