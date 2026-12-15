@@ -224,20 +224,20 @@
 .hs_box .chi_g .ch_btn:not(.fill):not(:hover, :focus-visible) span{color: #765A33;}   /* 課程區底色較深，金字加深維持對比 */
 html.is-xmas-over .chi_e{display: none;}   /* 聖誕節過後首頁收起聖誕區塊，明年改日期後自動出現 */
 
-/* 服務項目（桌機、有滑鼠）：改成一行一個的清單，滑到哪一行，右側就換成那個服務的作品照片 */
+/* 服務項目：hover-preview（來自動畫組合包）
+   桌機有滑鼠：一行一個的清單，滑過時作品照片浮在游標旁並跟著移動；手機、平板維持一般圖文卡片 */
+.chi_d_float{display: none;}
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
-    .chi_d02{display: block;position: relative;padding-right: 44%;min-height: 0;border-bottom: 1px solid var(--color-line);}
-    .chi_d02 > li{position: static !important;will-change: auto;perspective: none;}
-    .chi_d02 figure{position: absolute;top: 50%;right: 0;width: 38%;aspect-ratio: 3 / 4;opacity: 0;transform: translateY(-50%) scale(1.03);transition: opacity .6s ease, transform 1.2s var(--sf_ease, ease);pointer-events: none;}
-    .chi_d02 > li.is-active figure{opacity: 1;transform: translateY(-50%);}   /* 照片維持原本 3:4 比例，不拉長裁切 */
-    .chi_d02 a:is(:hover, :focus-visible) figure img{transform: none;}
-    .chi_d02_txt{display: grid;grid-template-columns: 190px 1fr auto;grid-template-areas: "num ttl more" "num txt more";column-gap: 24px;align-items: center;padding: 26px 0;border-top: 1px solid var(--color-line);transition: padding-left .5s var(--ease);}
-    .hs_box .chi_d02_txt b{grid-area: num;align-self: start;margin-top: 8px;}
-    .hs_box .chi_d02_txt h3{grid-area: ttl;margin: 0 0 4px;}
+    .chi_d01{position: relative;}
+    .chi_d02{display: block;border-bottom: 1px solid var(--color-line);}
+    .chi_d02 figure{display: none;}
+    .chi_d02_txt{display: grid;grid-template-columns: 200px 1fr auto;grid-template-areas: "num ttl more" "num txt more";column-gap: 28px;align-items: center;padding: clamp(22px, 2.2vw, 30px) 8px;border-top: 1px solid var(--color-line);transition: padding-left .4s var(--ease);}
+    .hs_box .chi_d02_txt b{grid-area: num;align-self: start;margin-top: 10px;}
+    .hs_box .chi_d02_txt h3{grid-area: ttl;margin: 0 0 4px;font-size: var(--f26, 1.6rem);}
     .hs_box .chi_d02_txt p{grid-area: txt;}
     .chi_d02_txt > span{grid-area: more;margin: 0;}
-    .chi_d02 > li.is-active .chi_d02_txt{padding-left: 14px;}
-    .hs_box .chi_d02 > li.is-active h3{color: var(--color-Main);}
-    .chi_d02 > li.is-active .chi_d02_txt > span::before{width: 100%;}
-    .chi_d02 > li.is-active .chi_d02_txt > span svg{transform: translateX(5px);}
+    .chi_d02 a:is(:hover, :focus-visible) .chi_d02_txt{padding-left: 28px;}
+    .chi_d_float{display: block;position: absolute;left: 0;top: 0;z-index: 3;width: min(280px, 22vw);aspect-ratio: 3 / 4;margin: 0;overflow: hidden;pointer-events: none;opacity: 0;scale: .85;transition: opacity .3s ease, scale .4s var(--sf_ease, ease);box-shadow: 0 24px 50px rgba(var(--rgb_dark), .25);}
+    .chi_d_float.on{opacity: 1;scale: 1;}
+    .chi_d_float img{width: 100%;height: 100%;object-fit: cover;}
 }
