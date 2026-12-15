@@ -221,3 +221,4 @@
 }
 @media (max-width: 380px) {
 }
+.hs_box .chi_g .ch_btn:not(.fill):not(:hover, :focus-visible) span{color: #765A33;}   /* 課程區底色較深，金字加深維持對比 */

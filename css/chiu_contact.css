@@ -12,7 +12,8 @@
 .chc_info i svg{width: 18px;height: 18px;color: var(--color-Sub);}
 .hs_box .chc_info b{display: block;font-family: var(--Corfont);font-style: italic;font-size: var(--f18);color: var(--color-Sub-txt);letter-spacing: .04em;line-height: 1.4;}
 .hs_box .chc_info p, .hs_box .chc_info p a{font-family: var(--Sansfont);font-size: var(--f16);letter-spacing: .08em;line-height: 1.8;color: var(--colorText);}
-.hs_box .chc_info p a{border-bottom: 1px solid var(--color-Sub) !important;transition: color .3s;}
+.hs_box .chc_info p a{border-bottom: 1px solid var(--color-Sub) !important;transition: color .3s;position: relative;}
+.hs_box .chc_info p a::before{content: '';position: absolute;inset: -12px -6px;}   /* 放大點擊範圍到 44px 以上，外觀不變 */
 .hs_box .chc_info p a:hover{color: var(--color-Main);}
 
 .chc_b01_r{flex: 0 1 780px;background: #FBF8F3;padding: clamp(30px, 4vw, 60px);box-shadow: 0 30px 60px -30px rgba(50,47,45,.25);}
