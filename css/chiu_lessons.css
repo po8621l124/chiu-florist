@@ -31,7 +31,10 @@
 /* c 課程類型 */
 .chl_c{padding: var(--pdy) var(--pdx) calc(var(--pdy) * 1.2);}
 .chl_c01{max-width: 1400px;width: 100%;margin: auto;}
-.chl_c01 .ch_title{margin-bottom: 60px;}
+.chl_c01 .ch_title{margin-bottom: 0;}
+.hs_box .chl_c_note{display: flex;justify-content: center;align-items: baseline;flex-wrap: wrap;gap: 4px 14px;margin: 24px 0 60px;}
+.hs_box .chl_c_note b{font-size: var(--f14);letter-spacing: .25em;color: var(--color-Sub-txt);}
+.hs_box .chl_c_note span{font-family: var(--Seriffont);font-size: var(--f18, 1.1rem);letter-spacing: .12em;}
 .chl_c02{display: grid;grid-template-columns: repeat(3, 1fr);gap: 30px;--delay_time:.2s;}
 .chl_c02 > li{background: var(--color-bg2);display: flex;flex-direction: column;}
 .chl_c02 figure{aspect-ratio: 16 / 9;overflow: hidden;}
@@ -41,11 +44,9 @@
 .hs_box .chl_c02_txt .chl_c02_en{font-family: var(--Corfont);font-style: italic;font-size: var(--f18);color: var(--color-Sub-txt);text-decoration: none;letter-spacing: .04em;}
 .hs_box .chl_c02_txt h3{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f24);letter-spacing: .15em;margin: 4px 0 14px;}
 .hs_box .chl_c02_txt p{font-size: var(--f15);}
-.chl_c_hint{display: none;align-items: center;justify-content: center;gap: 10px;margin-top: 18px;}
-.hs_box .chl_c_hint span{font-size: var(--f14);letter-spacing: .2em;color: var(--colorText-sub);}
-.chl_c_hint i{width: 30px;height: 1px;background: var(--color-Sub);}
-.chl_c02_tag{display: flex;flex-wrap: wrap;gap: 8px;margin-top: auto;padding-top: 24px;}
-.hs_box .chl_c02_tag li{font-size: var(--f14);letter-spacing: .1em;padding: 2px 14px;border: 1px solid var(--color-line);border-radius: 30px;color: var(--colorText-sub);}
+.chl_c02_tag{display: flex;flex-wrap: wrap;gap: 4px 18px;margin-top: auto;padding-top: 20px;}
+.hs_box .chl_c02_tag li{display: flex;align-items: center;gap: 8px;font-size: var(--f14);letter-spacing: .15em;color: var(--color-Sub-txt);}
+.chl_c02_tag li::before{content: "";width: 14px;height: 1px;background: currentColor;}
 
 /* d 合作課程紀錄 */
 .chl_d{position: relative;z-index: 1;padding: calc(var(--pdy) * 1.2) var(--pdx);background: var(--color-dark);overflow: hidden;}
@@ -122,12 +123,9 @@
     .chl_d01_l figure{max-width: none;}
 }
 @media (max-width: 768px) {
-    /* 課程形式：橫向滑動卡片，頁面不再拉很長 */
-    .chl_c01 .ch_title{margin-bottom: 40px;}
-    .hs_box .chl_c02{display: flex;max-width: none;gap: 16px;overflow-x: auto;scroll-snap-type: x mandatory;scroll-padding-left: var(--pdx);scrollbar-width: none;margin: 0 calc(var(--pdx) * -1);padding: 0 var(--pdx) 6px;}
-    .chl_c02::-webkit-scrollbar{display: none;}
-    .chl_c02 > li{flex: 0 0 min(80%, 340px);scroll-snap-align: start;}
-    .chl_c_hint{display: flex;}
+    /* 課程形式：上下排，三堂課一眼看完 */
+    .hs_box .chl_c_note{margin-bottom: 40px;}
+    .chl_c02{grid-template-columns: 1fr;gap: 24px;max-width: 560px;margin: 0 auto;}
     .QA_function .QA_in{padding: 0 10px 26px 10px;}
 }
 @media (max-width: 576px) {
