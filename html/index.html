@@ -252,22 +252,30 @@
                 </div>
                 <p data-animate-in="up">課程採預約包班、不對外公開招生，隨節慶推出當季主題作品。在季節的色系裡慢慢修剪、靜心，妳會發現花藝不只是擺飾，而是一種把生活過成詩的溫柔方式。</p>
                 <div class="chi_g01_event" data-animate-in="up">
+                    <i class="chi_seal" aria-hidden="true">預約</i>
                     <b>BY APPOINTMENT</b>
                     <h3>4–6 人即可預約包班</h3>
-                    <dl>
-                        <dt>節慶主題</dt><dd>聖誕・新年・端午・母親節</dd>
-                        <dt>花藝饗宴</dt><dd>與鹽與胡椒餐館合作，含小點餐飲</dd>
-                        <dt>親子花藝</dt><dd>與孩子一起動手創作</dd>
-                    </dl>
                 </div>
                 <div class="ch_btns" data-animate-in="up">
                     <a class="ch_btn" href="lessons.html"><span>課程介紹</span><i></i></a>
                     <a class="ch_btn fill" href="contact.html?type=lesson"><span>預約課程</span><i></i></a>
                 </div>
             </article>
-            <div class="chi_g01_r">
-                <figure class="chi_g01_img1" data-animate-in="fadeIn"><img src="../image/chiu/w_persia.webp" srcset="../image/chiu/480/w_persia.webp 480w, ../image/chiu/960/w_persia.webp 960w, ../image/chiu/w_persia.webp 2000w" sizes="(max-width: 992px) 60vw, 30vw" alt="希拉茲的秋光｜波斯色調花藝課程作品" class="anima_blur" width="2000" height="1125" loading="lazy"></figure>
-                <figure class="chi_g01_img2" data-animate-in="fadeIn"><img class="anima_big" src="../image/chiu/w_slow.webp" srcset="../image/chiu/480/w_slow.webp 480w, ../image/chiu/960/w_slow.webp 960w, ../image/chiu/w_slow.webp 1440w" sizes="(max-width: 992px) 60vw, 30vw" alt="手輕觸綠色高腳花器中的紫色菊花與噴泉草花藝作品" width="1440" height="1920" loading="lazy"></figure>
+            <div class="chi_g01_r is-acc">
+                <ul class="chi_gacc">
+                    <li class="on"><a href="lessons.html">
+                        <img src="../image/chiu/w_newyear.webp" alt="2026 新年系列｜歲序之光節慶花藝" width="1440" height="754" loading="lazy">
+                        <div class="chi_gacc_cap"><b>01 — Seasonal</b><h3>節慶主題</h3><p>聖誕・新年・端午・母親節</p></div>
+                    </a></li>
+                    <li><a href="lessons.html">
+                        <img src="../image/chiu/w_feast.webp" alt="花藝饗宴｜紅藍配色、福字花器的新春花藝作品" width="1440" height="753" loading="lazy">
+                        <div class="chi_gacc_cap"><b>02 — Floral Feast</b><h3>花藝饗宴</h3><p>與鹽與胡椒餐館合作，含小點餐飲</p></div>
+                    </a></li>
+                    <li><a href="lessons.html">
+                        <img src="../image/chiu/w_family.webp" alt="親子花藝課｜新年糖果盤花藝作品" width="1080" height="607" loading="lazy">
+                        <div class="chi_gacc_cap"><b>03 — Family</b><h3>親子花藝</h3><p>與孩子一起動手創作</p></div>
+                    </a></li>
+                </ul>
             </div>
         </div>
     </section>
@@ -333,7 +341,7 @@
     /* 理念、課程照片 my-lerp（動畫組合包）：元素從畫面底部進來到離開頂部，換算成 -20～20 寫入 --abyss，CSS 用它位移 */
     (function () {
         var mq = matchMedia('(min-width: 993px) and (prefers-reduced-motion: no-preference)');
-        var targets = [].slice.call(document.querySelectorAll('.chi_b01_r, .chi_g01_r'));
+        var targets = [].slice.call(document.querySelectorAll('.chi_b01_r'));
         if (!targets.length || !('IntersectionObserver' in window)) return;
         function range(x1, y1, x2, y2, a) { var t = Math.min(1, Math.max(0, (a - x1) / (y1 - x1))); return x2 * (1 - t) + y2 * t; }
         var visible = [], ticking = false;
@@ -393,6 +401,29 @@
         addEventListener('load', setup);                     /* 圖片載完寬度才準 */
         if (mq.addEventListener) mq.addEventListener('change', setup);
         addEventListener('scroll', update, { passive: true });
+    })();
+
+    /* 花藝課程 accordion-gallery（動畫組合包）：滑過展開；觸控、鍵盤用點擊／聚焦展開，再點一次才進課程頁 */
+    (function () {
+        var items = [].slice.call(document.querySelectorAll('.chi_gacc > li'));
+        function on(li) { items.forEach(function (x) { x.classList.toggle('on', x === li); }); }
+        items.forEach(function (li) {
+            li.addEventListener('focusin', function () { on(li); });
+            li.addEventListener('click', function (e) { if (!li.classList.contains('on')) { e.preventDefault(); on(li); } });
+        });
+    })();
+
+    /* 「預約制」印章 ink-stamp（動畫組合包）：捲到說明框時蓋下來；減少動態時直接顯示 */
+    (function () {
+        var box = document.querySelector('.chi_g01_event');
+        if (!box || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        box.classList.add('chi_seal_wait');
+        new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                if (e.isIntersecting) box.classList.add('in');
+                else if (e.boundingClientRect.top > 0) box.classList.remove('in');   /* 捲回上方離開才重置，可以再看一次 */
+            });
+        }, { threshold: .6 }).observe(box);
     })();
 
     /* 主視覺輪播 */

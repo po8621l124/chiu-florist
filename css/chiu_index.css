@@ -242,11 +242,11 @@ html.is-xmas-over .chi_e{display: none;}   /* 聖誕節過後首頁收起聖誕�
     .chi_d_float img{width: 100%;height: 100%;object-fit: cover;}
 }
 
-/* 理念、課程的大小兩張照片：my-lerp（來自動畫組合包）
+/* 理念的大小兩張照片：my-lerp（來自動畫組合包）
    捲動進度換算成 --abyss（-20～20），大圖慢慢往下、小圖往上，做出前後層次。疊在一起的版面才用；手機直排、減少動態時不動 */
 @media (min-width: 993px) and (prefers-reduced-motion: no-preference) {
-    .chi_b01_img1, .chi_g01_img1{translate: 0 calc(var(--abyss, 0) * .25%);}
-    .hs_box .chi_b01_img2, .hs_box .chi_g01_img2{translate: 0 calc(var(--abyss, 0) * -.8%);}
+    .chi_b01_img1{translate: 0 calc(var(--abyss, 0) * .25%);}
+    .hs_box .chi_b01_img2{translate: 0 calc(var(--abyss, 0) * -.8%);}
 }
 
 /* 作品精選：sticky-horizontal（來自動畫組合包），JS 加上 .is-hz 才啟用（桌機有滑鼠、沒開減少動態） */
@@ -258,3 +258,43 @@ html.is-xmas-over .chi_e{display: none;}   /* 聖誕節過後首頁收起聖誕�
 .chi_f.is-hz .ch_work figure{aspect-ratio: 3 / 4;}
 .chi_f.is-hz .ch_work figure img{height: 100%;object-fit: cover;}
 .chi_f.is-hz .ch_arw{display: none;}
+
+/* 花藝課程：accordion-gallery（來自動畫組合包）三種課程的照片並排，滑過的那張展開、顯示名稱與說明 */
+.hs_box .chi_g01_r.is-acc{display: block;padding: 0;}
+.chi_gacc{display: flex;gap: 12px;height: clamp(380px, 34vw, 500px);}
+.chi_gacc > li{position: relative;flex: 1;min-width: 0;overflow: hidden;transition: flex-grow .7s var(--sf_ease, ease);}
+.chi_gacc > li.on, .chi_gacc:has(li:hover) > li:hover{flex-grow: 4.5;}
+.chi_gacc:has(li:hover) > li.on:not(:hover){flex-grow: 1;}
+.chi_gacc a{display: block;height: 100%;}
+.chi_gacc img{width: 100%;height: 100%;object-fit: cover;transition: scale .9s var(--sf_ease, ease);}
+.chi_gacc > li:not(.on) img{scale: 1.12;}
+.chi_gacc:has(li:hover) > li:hover img{scale: 1;}
+.chi_gacc_cap{position: absolute;inset: auto 0 0;padding: clamp(18px, 2vw, 28px);background: linear-gradient(transparent, rgba(var(--rgb_shade), .82));white-space: nowrap;}
+.hs_box .chi_gacc_cap b{display: block;font-family: var(--Corfont);font-style: italic;font-weight: 400;font-size: var(--f16);letter-spacing: .06em;color: var(--color-Sub);}
+.hs_box .chi_gacc_cap h3{margin-top: 4px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f22);letter-spacing: .15em;color: var(--colorText-whi);white-space: normal;}
+.hs_box .chi_gacc_cap p{margin-top: 4px;font-size: var(--f15);color: var(--colorText-whi);white-space: normal;}
+.chi_gacc_cap :is(h3, p){opacity: 0;translate: 0 12px;transition: opacity .4s, translate .5s var(--sf_ease, ease);}
+.chi_gacc > li.on .chi_gacc_cap :is(h3, p), .chi_gacc > li:hover .chi_gacc_cap :is(h3, p){opacity: 1;translate: 0 0;transition-delay: .25s;}
+.chi_gacc:has(li:hover) > li.on:not(:hover) .chi_gacc_cap :is(h3, p){opacity: 0;transition-delay: 0s;}
+@media (max-width: 767px) {
+    .chi_gacc{flex-direction: column;height: auto;gap: 8px;}
+    .chi_gacc > li{flex: none;height: 72px;transition: height .6s var(--sf_ease, ease);}
+    .chi_gacc > li.on{height: 260px;}
+    .chi_gacc > li:not(.on) .chi_gacc_cap{inset: 0;display: flex;align-items: center;gap: 14px;padding: 0 20px;background: rgba(var(--rgb_shade), .55);}
+    .chi_gacc > li:not(.on) .chi_gacc_cap h3{margin: 0;opacity: 1;translate: none;}
+    .chi_gacc > li:not(.on) .chi_gacc_cap p{display: none;}
+}
+
+/* 「預約制」印章：ink-stamp（來自動畫組合包），改用網站酒紅色 */
+.chi_g01_event{position: relative;}
+.hs_box .chi_seal{--ink: var(--color-Main);position: absolute;top: -22px;right: 24px;display: grid;place-items: center;width: 64px;aspect-ratio: 1;padding: 5px;border: 3px solid var(--ink) !important;border-radius: 8px;box-shadow: inset 0 0 0 2px var(--color-bg), inset 0 0 0 4px var(--ink);background: var(--color-bg);color: var(--ink);font-family: var(--Seriffont);font-size: var(--f16);font-weight: 700;font-style: normal;line-height: 1.05;letter-spacing: .08em;writing-mode: vertical-rl;rotate: -8deg;opacity: .92;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 120px;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 120px;}
+.chi_seal::after{content: "";position: absolute;inset: -6px;border: 2px solid var(--ink);border-radius: inherit;opacity: 0;}
+.chi_seal_wait:not(.in) .chi_seal{opacity: 0;}
+.chi_seal_wait.in .chi_seal{animation: chi_stamp .5s cubic-bezier(.3, 1.35, .5, 1) .15s both;}
+.chi_seal_wait.in .chi_seal::after{animation: chi_ring .7s ease-out .43s both;}
+.chi_seal_wait.in{animation: chi_bump .32s ease-out .41s;}
+@keyframes chi_stamp{0%{opacity: 0;scale: 2.6;rotate: -26deg;filter: blur(3px);}55%{opacity: 1;scale: .88;rotate: -6deg;filter: none;}75%{scale: 1.04;}100%{opacity: .92;scale: 1;rotate: -8deg;}}
+@keyframes chi_ring{0%{opacity: .5;scale: .85;}100%{opacity: 0;scale: 1.45;}}
+@keyframes chi_bump{35%{translate: 0 3px;}70%{translate: 0 -1px;}}
