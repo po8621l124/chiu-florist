@@ -131,3 +131,18 @@
     .cha_c02, .cha_e02{--delay_time:0s;}
     .cha_d01_list{grid-template-columns: 1fr;}
 }
+
+/* 服務流程：step-line（來自動畫組合包）
+   線跟著捲動從第一步畫到最後一步，線經過的步驟圓圈亮起金色；文字一直清楚可讀，不做淡出 */
+.cha_e02::after{content: '';position: absolute;left: 36px;top: 36px;height: 1px;width: calc(var(--len, 0px) * var(--p, 1));background: var(--color-Sub);z-index: 0;}
+.cha_e02.is-step::before{left: 36px;right: auto;width: var(--len, 100%);}
+.cha_e02 > li > i{z-index: 1;transition: background-color .4s, box-shadow .4s, scale .4s var(--sf_ease, ease);}
+.cha_e02 > li.on > i{background: var(--color-Sub);box-shadow: 0 0 0 6px rgba(180,141,85,.18);scale: 1.04;}
+.cha_e02 > li.on > i svg{color: #fff;}
+@media (max-width: 1024px) {
+    .cha_e02::after{display: none;}
+}
+@media (max-width: 768px) {
+    .cha_e02 > li::before{transition: background-color .4s;}
+    .cha_e02 > li:has(+ li.on)::before{background: var(--color-Sub);}   /* 直排：走到下一步，中間那段線變金色 */
+}

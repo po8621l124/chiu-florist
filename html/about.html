@@ -191,5 +191,33 @@
 
 <script src="../js/scrollfade.js"></script>
 <script src="../js/chiu_common.js"></script>
+<script>
+    /* 服務流程 step-line（動畫組合包）：線跟著捲動畫出來，經過的步驟加 .on；減少動態時直接全部顯示 */
+    (function () {
+        var list = document.querySelector('.cha_e02');
+        if (!list) return;
+        var items = [].slice.call(list.children), n = items.length;
+        function measure() {   /* 第一個圓圈中心到最後一個圓圈中心的距離（橫排時用） */
+            var a = items[0].querySelector('i').getBoundingClientRect(), b = items[n - 1].querySelector('i').getBoundingClientRect();
+            list.style.setProperty('--len', Math.max(0, b.left - a.left) + 'px');
+        }
+        function set(p) {
+            list.style.setProperty('--p', p);
+            items.forEach(function (li, k) { li.classList.toggle('on', p >= k / (n - 1) - 0.001); });
+        }
+        list.classList.add('is-step');
+        measure();
+        addEventListener('resize', measure);
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return set(1);
+        var raf = 0;
+        function update() {
+            raf = 0;
+            var r = list.getBoundingClientRect(), line = innerHeight * 0.65;
+            set(Math.max(0, Math.min(1, (line - r.top) / Math.max(r.height, innerHeight * 0.35))));
+        }
+        addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+        update();
+    })();
+</script>
 </body>
 </html>
