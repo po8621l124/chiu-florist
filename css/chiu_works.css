@@ -20,10 +20,10 @@ body:has(.ch_header:not(.is-hidden).is-scrolled) .chw_filter{top: 74px;}
 .hs_box .chw_count b{font-family: "Jost", sans-serif;font-weight: 400;font-size: var(--f20);color: var(--color-Sub-txt);font-style: normal;margin: 0 .2em;}
 
 /* 手機浮動篩選鈕＋底部分類面板（放在 hs_box 外，字體自行指定） */
-.chw_fab{position: fixed;left: 50%;bottom: calc(20px + env(safe-area-inset-bottom));z-index: 85;display: none;align-items: center;gap: 10px;padding: 12px 22px;border: 0;border-radius: 40px;background: var(--color-dark);color: var(--colorText-whi);font-family: var(--Seriffont);font-size: 14px;letter-spacing: .12em;box-shadow: 0 12px 30px -10px rgba(0,0,0,.55);cursor: pointer;transform: translate(-50%, calc(100% + 60px));transition: transform .5s var(--ease);}
+.chw_fab{position: fixed;left: calc(14px + env(safe-area-inset-left));bottom: calc(18px + env(safe-area-inset-bottom));z-index: 85;display: none;align-items: center;gap: 10px;padding: 12px 22px;border: 0;border-radius: 40px;background: var(--color-dark);color: var(--colorText-whi);font-family: var(--Seriffont);font-size: 14px;letter-spacing: .12em;box-shadow: 0 12px 30px -10px rgba(0,0,0,.55);cursor: pointer;transform: translateY(calc(100% + 60px));transition: transform .5s var(--ease);}   /* 放左下，和右下的聊天、回頂端按鈕分開，避免誤觸 */
 .chw_fab b{font-weight: 500;color: var(--color-Sub);}
 .chw_fab i{width: 7px;height: 7px;border-right: 1px solid currentColor;border-bottom: 1px solid currentColor;transform: rotate(-135deg) translate(-2px, -2px);}
-.chw_fab.is-show{transform: translate(-50%, 0);}
+.chw_fab.is-show{transform: none;}
 .chw_sheet{position: fixed;inset: 0;z-index: 150;visibility: hidden;transition: visibility 0s .5s;}
 .chw_sheet.is-open{visibility: visible;transition: visibility 0s;}
 .chw_sheet_bg{position: absolute;inset: 0;background: rgba(var(--rgb_dark),.55);opacity: 0;transition: opacity .4s;border: 0;padding: 0;width: 100%;cursor: pointer;}
@@ -83,13 +83,13 @@ body:has(.ch_header:not(.is-hidden).is-scrolled) .chw_filter{top: 74px;}
     .chw_fab{display: flex;}
 }
 @media (max-width: 576px) {
-    .chw_grid > li{flex: 1 1 100%;}   /* 手機：一張一排，照片原比例 */
-    /* 作品牆：兩欄瀑布流 */
-    .chw_grid{columns: 2;column-gap: 14px;}
-    .chw_grid > li{margin-bottom: 28px;}
+    /* 作品牆：兩欄瀑布流，照片維持原比例不裁切，一個畫面看得到更多作品 */
+    .chw_grid{display: block;columns: 2;column-gap: 14px;}
+    .chw_grid::after{display: none;}
+    .chw_grid > li{break-inside: avoid;margin-bottom: 28px;}
     .chw_grid .ch_work_txt{padding-top: 10px;gap: 0;}
     .hs_box .chw_grid .ch_work_txt i{font-size: 12px;letter-spacing: .12em;}
-    .hs_box .chw_grid .ch_work_txt h3{font-size: var(--f15);letter-spacing: .05em;line-height: 1.55;}
+    .hs_box .chw_grid .ch_work_txt h3{font-size: var(--f15);letter-spacing: .05em;line-height: 1.55;display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp: 2;line-clamp: 2;overflow: hidden;}   /* 標題最多兩行 */
     .chw_grid figure::after{display: none;}
 }
 @media (max-width: 480px) {
