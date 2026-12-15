@@ -16,6 +16,7 @@
 .hs_box .chx_badge b{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f22);letter-spacing: .1em;color: var(--gold2);}
 /* 本季結束提示 */
 .hs_box .chx_closed{margin-top: 30px;padding: 16px 22px;border-left: 2px solid var(--gold2) !important;background: rgba(0,0,0,.2);color: var(--colorText-whi);line-height: 1.9;}
+.hs_box .chx_closed span{font: inherit;color: inherit;letter-spacing: inherit;line-height: inherit;}
 /* 倒數 */
 .chx_cd{display: flex;align-items: flex-end;gap: 18px;margin-top: 26px;}
 .hs_box .chx_cd > span{font-size: var(--f14);letter-spacing: .2em;color: rgba(244,239,230,.7);padding-bottom: 6px;}
