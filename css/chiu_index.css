@@ -259,42 +259,20 @@ html.is-xmas-over .chi_e{display: none;}   /* 聖誕節過後首頁收起聖誕�
 .chi_f.is-hz .ch_work figure img{height: 100%;object-fit: cover;}
 .chi_f.is-hz .ch_arw{display: none;}
 
-/* 花藝課程：accordion-gallery（來自動畫組合包）三種課程的照片並排，滑過的那張展開、顯示名稱與說明 */
-.hs_box .chi_g01_r.is-acc{display: block;padding: 0;}
-.chi_gacc{display: flex;gap: 12px;height: clamp(380px, 34vw, 500px);}
-.chi_gacc > li{position: relative;flex: 1;min-width: 0;overflow: hidden;transition: flex-grow .7s var(--sf_ease, ease);}
-.chi_gacc > li.on, .chi_gacc:has(li:hover) > li:hover{flex-grow: 4.5;}
-.chi_gacc:has(li:hover) > li.on:not(:hover){flex-grow: 1;}
-.chi_gacc a{display: block;height: 100%;}
-.chi_gacc img{width: 100%;height: 100%;object-fit: cover;transition: scale .9s var(--sf_ease, ease);}
-.chi_gacc > li:not(.on) img{scale: 1.12;}
-.chi_gacc:has(li:hover) > li:hover img{scale: 1;}
-.chi_gacc_cap{position: absolute;inset: auto 0 0;padding: clamp(18px, 2vw, 28px);background: linear-gradient(transparent, rgba(var(--rgb_shade), .82));white-space: nowrap;}
-.hs_box .chi_gacc_cap b{display: block;font-family: var(--Corfont);font-style: italic;font-weight: 400;font-size: var(--f16);letter-spacing: .06em;color: var(--color-Sub);}
-.hs_box .chi_gacc_cap h3{margin-top: 4px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f22);letter-spacing: .15em;color: var(--colorText-whi);white-space: normal;}
-.hs_box .chi_gacc_cap p{margin-top: 4px;font-size: var(--f15);color: var(--colorText-whi);white-space: normal;}
-.chi_gacc_cap :is(h3, p){opacity: 0;translate: 0 12px;transition: opacity .4s, translate .5s var(--sf_ease, ease);}
-.chi_gacc > li.on .chi_gacc_cap :is(h3, p), .chi_gacc > li:hover .chi_gacc_cap :is(h3, p){opacity: 1;translate: 0 0;transition-delay: .25s;}
-.chi_gacc:has(li:hover) > li.on:not(:hover) .chi_gacc_cap :is(h3, p){opacity: 0;transition-delay: 0s;}
-@media (max-width: 767px) {
-    .chi_gacc{flex-direction: column;height: auto;gap: 8px;}
-    .chi_gacc > li{flex: none;height: 72px;transition: height .6s var(--sf_ease, ease);}
-    .chi_gacc > li.on{height: 260px;}
-    .chi_gacc > li:not(.on) .chi_gacc_cap{inset: 0;display: flex;align-items: center;gap: 14px;padding: 0 20px;background: rgba(var(--rgb_shade), .55);}
-    .chi_gacc > li:not(.on) .chi_gacc_cap h3{margin: 0;opacity: 1;translate: none;}
-    .chi_gacc > li:not(.on) .chi_gacc_cap p{display: none;}
+/* 花藝課程：三種課程一列一個，照片維持原本橫幅比例，名稱與說明一直顯示 */
+.hs_box .chi_g01_r.is-list{display: block;padding: 0;}
+.chi_gcl{display: grid;gap: clamp(14px, 1.6vw, 22px);}
+.chi_gcl a{display: grid;grid-template-columns: minmax(0, 46%) 1fr;align-items: center;gap: clamp(18px, 2.4vw, 34px);padding-bottom: clamp(14px, 1.6vw, 22px);border-bottom: 1px solid var(--color-line);}
+.chi_gcl > li:last-child a{border-bottom: 0;padding-bottom: 0;}
+.chi_gcl figure{aspect-ratio: 16 / 9;overflow: hidden;background: var(--color-bg);}
+.chi_gcl img{width: 100%;height: 100%;object-fit: cover;transition: scale 1.2s var(--sf_ease, ease);}
+.chi_gcl a:is(:hover, :focus-visible) img{scale: 1.05;}
+.hs_box .chi_gcl_txt b{display: block;font-family: var(--Corfont);font-style: italic;font-weight: 400;font-size: var(--f16);letter-spacing: .06em;color: var(--color-Sub-txt);}
+.hs_box .chi_gcl_txt h3{margin: 4px 0 6px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f22);letter-spacing: .15em;line-height: 1.5;transition: color .4s;}
+.hs_box .chi_gcl_txt p{font-size: var(--f15);line-height: 1.8;color: var(--colorText-sub);}
+.hs_box .chi_gcl a:is(:hover, :focus-visible) h3{color: var(--color-Main);}
+@media (max-width: 576px) {
+    .chi_gcl a{grid-template-columns: minmax(0, 42%) 1fr;gap: 14px;}
+    .hs_box .chi_gcl_txt h3{font-size: var(--f18, 1.1rem);letter-spacing: .08em;margin: 2px 0 2px;}
+    .hs_box .chi_gcl_txt b, .hs_box .chi_gcl_txt p{font-size: var(--f14);}
 }
-
-/* 「預約制」印章：ink-stamp（來自動畫組合包），改用網站酒紅色 */
-.chi_g01_event{position: relative;}
-.hs_box .chi_seal{--ink: var(--color-Main);position: absolute;top: -22px;right: 24px;display: grid;place-items: center;width: 64px;aspect-ratio: 1;padding: 5px;border: 3px solid var(--ink) !important;border-radius: 8px;box-shadow: inset 0 0 0 2px var(--color-bg), inset 0 0 0 4px var(--ink);background: var(--color-bg);color: var(--ink);font-family: var(--Seriffont);font-size: var(--f16);font-weight: 700;font-style: normal;line-height: 1.05;letter-spacing: .08em;writing-mode: vertical-rl;rotate: -8deg;opacity: .92;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 120px;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 120px;}
-.chi_seal::after{content: "";position: absolute;inset: -6px;border: 2px solid var(--ink);border-radius: inherit;opacity: 0;}
-.chi_seal_wait:not(.in) .chi_seal{opacity: 0;}
-.chi_seal_wait.in .chi_seal{animation: chi_stamp .5s cubic-bezier(.3, 1.35, .5, 1) .15s both;}
-.chi_seal_wait.in .chi_seal::after{animation: chi_ring .7s ease-out .43s both;}
-.chi_seal_wait.in{animation: chi_bump .32s ease-out .41s;}
-@keyframes chi_stamp{0%{opacity: 0;scale: 2.6;rotate: -26deg;filter: blur(3px);}55%{opacity: 1;scale: .88;rotate: -6deg;filter: none;}75%{scale: 1.04;}100%{opacity: .92;scale: 1;rotate: -8deg;}}
-@keyframes chi_ring{0%{opacity: .5;scale: .85;}100%{opacity: 0;scale: 1.45;}}
-@keyframes chi_bump{35%{translate: 0 3px;}70%{translate: 0 -1px;}}
