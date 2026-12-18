@@ -70,6 +70,7 @@ def put(path, parts, attrs=None):
 # ---------- 共用選單與頁尾（直接寫進每頁 HTML，不靠 JS 產生） ----------
 # 改選單或頁尾只要改這裡，存檔後所有頁面（含作品頁、404）會一起更新。
 FB = 'https://www.facebook.com/p/Chiuflorist-100071734697100/'
+MAP = 'https://maps.app.goo.gl/vDrGoTvrZcqEives8'   # Google 地圖（商家檔案）
 FB_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3H17v3.5h-2.2a1 1 0 0 0-1 1V10H17l-.5 3.5h-2.7V21h-3.6v-7.5H8V10h2.2V7a4 4 0 0 1 4-4z"/></svg>'
 IG_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>'
 NAV = [  # (連結, 中文, 英文, 是否顯示在上方選單)
@@ -123,7 +124,8 @@ def footer_html():
         '<p class="ch_footer_addr">台中市西屯區・工作室採預約制</p>'
         '<p class="ch_footer_sns">'
         f'<a href="{IG}" target="_blank" rel="noopener">Instagram</a><span aria-hidden="true">·</span>'
-        f'<a href="{FB}" target="_blank" rel="noopener">Facebook</a></p>'
+        f'<a href="{FB}" target="_blank" rel="noopener">Facebook</a><span aria-hidden="true">·</span>'
+        f'<a href="{MAP}" target="_blank" rel="noopener">Google 地圖</a></p>'
         f'<div class="ch_footer_c"><p>© {YEAR} CHIU.FLORIST. All rights reserved.</p>'
         '<p>Taichung, Taiwan<span class="ch_footer_time" hidden></span></p></div>'
         '</div></footer>')
