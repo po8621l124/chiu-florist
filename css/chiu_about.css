@@ -176,13 +176,14 @@
 .cha_g05{margin-top: clamp(56px, 6vw, 80px);}
 .hs_box .cha_g01_sub{display: flex;align-items: baseline;gap: 12px;margin-bottom: 18px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f22);letter-spacing: .16em;}
 .hs_box .cha_g01_sub i{font-family: var(--Corfont);font-size: var(--f20);color: var(--color-Sub-txt);letter-spacing: .02em;}
-.cha_g02 > li{position: relative;display: grid;grid-template-columns: 130px minmax(0, 1fr);column-gap: 24px;padding: 24px 0;border-top: 1px solid var(--color-line) !important;}
-.cha_g02 > li:last-child{border-bottom: 1px solid var(--color-line) !important;}
-.cha_g02 > li::before{content: '';position: absolute;left: 0;top: -1px;width: 100%;height: 1px;background: var(--color-Sub);transform-origin: left;transform: scaleX(0);transition: transform 1s var(--sf_ease, ease);}
-.cha_g02 .on::before{transform: scaleX(1);}
-.cha_g02:not(.is-step) > li::before{transform: scaleX(1);}
-.hs_box .cha_g02 b{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f20);line-height: 1.6;letter-spacing: .04em;color: var(--color-Sub-lg);white-space: nowrap;transition: color .6s;}
-.hs_box .cha_g02 .on b{color: var(--color-Main);}
+/* 歷程：左側細線＋小圓點，年份小字在職稱上方；捲到時圓點依序亮起 */
+.cha_g02{margin-top: 26px;}
+.cha_g02 > li{position: relative;padding: 0 0 34px 30px;}
+.cha_g02 > li:last-child{padding-bottom: 0;}
+.cha_g02 > li::before{content: '';position: absolute;left: 0;top: 7px;width: 9px;height: 9px;border-radius: 50%;box-sizing: border-box;border: 1px solid var(--color-Sub);background: var(--color-bg);z-index: 1;transition: background-color .5s, scale .5s var(--sf_ease, ease);}
+.cha_g02 > li:not(:last-child)::after{content: '';position: absolute;left: 4px;top: 16px;bottom: -7px;width: 1px;background: var(--color-line);}
+.cha_g02 .on::before, .cha_g02:not(.is-step) > li::before{background: var(--color-Sub);}
+.hs_box .cha_g02 b{display: block;margin-bottom: 4px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f14);line-height: 1.6;letter-spacing: .16em;color: var(--color-Sub-lg);}
 .hs_box .cha_g02 h4{margin-bottom: 6px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f18);line-height: 1.6;letter-spacing: .06em;}
 .hs_box .cha_g02 p{font-size: var(--f14);line-height: 1.9;color: var(--colorText-sub);}
 @media (max-width: 768px) {
@@ -192,8 +193,6 @@
     .hs_box .cha_g01_q::before{font-size: 72px;height: 28px;}
 }
 @media (max-width: 1024px) {
-    /* 右欄變窄：歷程改成年份在上 */
-    .cha_g02 > li{grid-template-columns: 1fr;row-gap: 4px;padding: 22px 0;}
     .cha_g04 li{padding: 0 14px;}
     .hs_box .cha_g04 b{font-size: var(--f16);}
     .hs_box .cha_g04 span{font-size: 13px;}
