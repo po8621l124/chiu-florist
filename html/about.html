@@ -98,11 +98,8 @@
                     <h3 class="cha_g01_sub" data-animate-in="up">職人歷程 <i>Experience</i></h3>
                     <ol class="cha_g02">
                         <li><b>2014</b><div><h4>Bellavita HoneyDANIELS 花藝師</h4><p>奠定扎實的花藝技術基礎，開始接觸花禮設計與空間營造。</p></div></li>
-                        <li class="cha_g02_dual">
-                            <span class="cha_g02_note">同期兼任<i>Concurrent</i></span>
-                            <div class="cha_g02_row"><b>2017 – 2020</b><div><h4>LOUIS VUITTON 花藝講師</h4><p>規劃品牌 VIP 花藝課程，結合時尚語彙與花卉設計，呈現空間的儀式感。</p></div></div>
-                            <div class="cha_g02_row"><b>2018 – 2020</b><div><h4>獨立花藝品牌設計師暨專案經理（深圳）</h4><p>主導視覺美學統籌、商務項目開發與花藝教學；負責華為、騰訊深圳園區與辦公大樓的空間花藝，並統籌大型企業活動的花藝策展與現場執行。</p></div></div>
-                        </li>
+                        <li><b>2017 – 2020</b><div><h4>LOUIS VUITTON 花藝講師</h4><p>規劃品牌 VIP 花藝課程，結合時尚語彙與花卉設計，呈現空間的儀式感。</p></div></li>
+                        <li><b>2018 – 2020</b><div><h4>獨立花藝品牌設計師暨專案經理（深圳）</h4><p>主導視覺美學統籌、商務項目開發與花藝教學；負責華為、騰訊深圳園區與辦公大樓的空間花藝，並統籌大型企業活動的花藝策展與現場執行。</p></div></li>
                         <li><b>2021</b><div><h4>PRADA 花藝講師</h4><p>受邀擔任品牌花藝課程講師，分享時尚與花藝結合的空間美學。</p></div></li>
                         <li><b>2023 – 至今</b><div><h4>CHIU.FLORIST 主理人</h4><p>立足台中西屯區，專注於空間美學規劃與訂製花禮，讓生活美學與品牌故事在作品中相遇。</p></div></li>
                     </ol>
@@ -279,7 +276,7 @@
     (function () {
         var list = document.querySelector('.cha_g02');
         if (!list) return;
-        var rows = [].slice.call(list.querySelectorAll(':scope > li:not(.cha_g02_dual), .cha_g02_row'));
+        var rows = [].slice.call(list.children);
         list.classList.add('is-step');
         if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
             return rows.forEach(function (r) { r.classList.add('on'); });
