@@ -148,26 +148,13 @@
         <div class="cha_f01">
             <div class="ch_title cen" data-animate-in="down">
                 <div class="ch_en">Collaborations</div>
-                <h2>合作與經歷</h2>
+                <h2>品牌合作</h2>
             </div>
-            <div class="cha_f02">
-                <div>
-                    <h3><i>With CHIU.FLORIST</i>品牌合作</h3>
-                    <ul>
-                        <li data-animate-in="up"><span>晶漾金飾・鑽石</span><i>Boutique Showcase</i></li>
-                        <li data-animate-in="up"><span>Arsham 皇家波斯地毯</span><i>Workshop Collaboration</i></li>
-                        <li data-animate-in="up"><span>灰熊綠展</span><i>Gryzzly Green Art Fair</i></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3><i>Founder’s Experience</i>主理人過往經歷</h3>
-                    <ul>
-                        <li data-animate-in="up"><span>PRADA</span><i>品牌花藝課程講師</i></li>
-                        <li data-animate-in="up"><span>LOUIS VUITTON</span><i>品牌 VIP 花藝課程講師</i></li>
-                        <li data-animate-in="up"><span>華為・騰訊</span><i>深圳園區與辦公大樓空間花藝</i></li>
-                    </ul>
-                </div>
-            </div>
+            <ul class="cha_f02">
+                <li data-animate-in="up"><span>晶漾金飾・鑽石</span><i>Boutique Showcase</i></li>
+                <li data-animate-in="up"><span>Arsham 皇家波斯地毯</span><i>Workshop Collaboration</i></li>
+                <li data-animate-in="up"><span>灰熊綠展</span><i>Gryzzly Green Art Fair</i></li>
+            </ul>
         </div>
     </section>
 
@@ -254,9 +241,16 @@
         var list = document.querySelector('.cha_e02');
         if (!list) return;
         var items = [].slice.call(list.children), n = items.length;
-        function measure() {   /* 第一個圓圈中心到最後一個圓圈中心的距離（橫排時用） */
-            var a = items[0].querySelector('i').getBoundingClientRect(), b = items[n - 1].querySelector('i').getBoundingClientRect();
-            list.style.setProperty('--len', Math.max(0, b.left - a.left) + 'px');
+        var vmq = matchMedia('(max-width: 1024px)');
+        function measure() {   /* 第一個圓圈中心到最後一個圓圈中心的距離：桌機量橫向，平板以下量直向 */
+            var L = list.getBoundingClientRect(), a = items[0].querySelector('i').getBoundingClientRect(), b = items[n - 1].querySelector('i').getBoundingClientRect();
+            if (vmq.matches) {
+                list.style.setProperty('--top', (a.top + a.height / 2 - L.top) + 'px');
+                list.style.setProperty('--len', Math.max(0, b.top - a.top) + 'px');
+            } else {
+                list.style.removeProperty('--top');
+                list.style.setProperty('--len', Math.max(0, b.left - a.left) + 'px');
+            }
         }
         function set(p) {
             list.style.setProperty('--p', p);
@@ -265,6 +259,7 @@
         list.classList.add('is-step');
         measure();
         addEventListener('resize', measure);
+        addEventListener('load', measure);
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return set(1);
         var raf = 0;
         function update() {
@@ -277,24 +272,23 @@
     })();
 </script>
 <script>
-    /* 主理人：經歷金線跟著捲動長（桌機橫向、平板以下直向），經過的年份亮起。減少動態時直接全部顯示 */
+    /* 主理人：職人歷程中間一條線，金線跟著捲動往下長，經過的年份亮起。減少動態時直接全部顯示 */
     (function () {
         var list = document.querySelector('.cha_g02');
         if (!list) return;
-        var items = [].slice.call(list.children), mq = matchMedia('(max-width: 1024px)');
+        var items = [].slice.call(list.children);
         list.classList.add('is-step');
         function set(p) {
             list.style.setProperty('--p', p);
-            var r = list.getBoundingClientRect(), v = mq.matches;
-            items.forEach(function (li) { li.classList.toggle('on', p * (v ? r.height : r.width) >= (v ? li.offsetTop + 30 : li.offsetLeft + 4)); });
+            var h = list.getBoundingClientRect().height;
+            items.forEach(function (li) { li.classList.toggle('on', p * h >= li.offsetTop + 12); });
         }
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return set(1);
         var raf = 0;
         function update() {
             raf = 0;
             var r = list.getBoundingClientRect();
-            var p = mq.matches ? (innerHeight * 0.6 - r.top) / r.height : (innerHeight * 0.85 - r.top) / (innerHeight * 0.45);
-            set(Math.max(0, Math.min(1, p)));
+            set(Math.max(0, Math.min(1, (innerHeight * 0.6 - r.top) / r.height)));
         }
         addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
         addEventListener('resize', update);
