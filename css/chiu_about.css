@@ -164,18 +164,19 @@
 .cha_g01_bio p + p{margin-top: 12px;}
 .hs_box .cha_g01_bio p{font-size: var(--f15);line-height: 2;color: var(--colorText-sub);}
 .hs_box .cha_g01_bio .cha_g01_sign{margin-top: 16px;font-family: var(--Corfont);font-style: italic;font-size: var(--f20);color: var(--color-Sub-txt);}
-/* 亮點帶：照片＋文字下方整排三格 */
-/* 職人歷程：與上方同一組欄寬。左欄標題＋三個亮點（sticky），右欄履歷表格（年份｜職稱＋說明） */
-.cha_g06{max-width: 1300px;width: 100%;margin: clamp(80px, 9vw, 140px) auto 0;display: grid;grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);gap: clamp(32px, 6vw, 100px);align-items: start;}
-.cha_g06_side{position: sticky;top: 110px;}
-.hs_box .cha_g01_sub{display: flex;align-items: baseline;gap: 12px;margin-bottom: 30px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f26);letter-spacing: .16em;}
-.hs_box .cha_g01_sub i{font-family: var(--Corfont);font-size: var(--f22);color: var(--color-Sub-txt);letter-spacing: .02em;}
-.cha_g04 li{display: flex;justify-content: space-between;align-items: baseline;gap: 16px;padding: 20px 0;border-top: 1px solid var(--color-line) !important;}
-.cha_g04 li:last-child{border-bottom: 1px solid var(--color-line) !important;}
-.hs_box .cha_g04 b{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f24);line-height: 1.4;letter-spacing: .06em;color: var(--color-Main);white-space: nowrap;}
+/* 資歷：名字下方一排三格，像頭銜 */
+.cha_g04{display: grid;grid-template-columns: repeat(3, auto);justify-content: start;margin: -8px 0 34px;}
+.cha_g04 li{display: flex;flex-direction: column;gap: 2px;padding: 0 22px;}
+.cha_g04 li:first-child{padding-left: 0;}
+.cha_g04 li + li{border-left: 1px solid var(--color-line) !important;}
+.hs_box .cha_g04 b{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f18);line-height: 1.5;letter-spacing: .06em;color: var(--color-Main);white-space: nowrap;}
 .hs_box .cha_g04 b i{color: var(--color-Sub);font-style: normal;}
-.hs_box .cha_g04 span{font-size: var(--f15);letter-spacing: .12em;color: var(--color-Sub-txt);text-align: right;}
-.cha_g02 > li:not(.cha_g02_dual), .cha_g02_row{position: relative;display: grid;grid-template-columns: 140px minmax(0, 1fr);column-gap: 28px;padding: 28px 0;border-top: 1px solid var(--color-line) !important;}
+.hs_box .cha_g04 span{font-size: var(--f14);letter-spacing: .1em;color: var(--color-Sub-txt);white-space: nowrap;}
+/* 職人歷程：接在右欄理念下方，照片在左側一路 sticky */
+.cha_g05{margin-top: clamp(56px, 6vw, 80px);}
+.hs_box .cha_g01_sub{display: flex;align-items: baseline;gap: 12px;margin-bottom: 18px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f22);letter-spacing: .16em;}
+.hs_box .cha_g01_sub i{font-family: var(--Corfont);font-size: var(--f20);color: var(--color-Sub-txt);letter-spacing: .02em;}
+.cha_g02 > li:not(.cha_g02_dual), .cha_g02_row{position: relative;display: grid;grid-template-columns: 130px minmax(0, 1fr);column-gap: 24px;padding: 24px 0;border-top: 1px solid var(--color-line) !important;}
 .cha_g02 > li:last-child{border-bottom: 1px solid var(--color-line) !important;}
 .cha_g02 > li:not(.cha_g02_dual)::before, .cha_g02_row::before{content: '';position: absolute;left: 0;top: -1px;width: 100%;height: 1px;background: var(--color-Sub);transform-origin: left;transform: scaleX(0);transition: transform 1s var(--sf_ease, ease);}
 .cha_g02 .on::before{transform: scaleX(1);}
@@ -190,31 +191,25 @@
 .hs_box .cha_g02_dual .cha_g02_note i{font-family: var(--Corfont);font-size: var(--f15);letter-spacing: .04em;font-style: italic;}
 .cha_g02_dual .cha_g02_row:first-of-type{border-top: 0 !important;}
 .cha_g02_dual .cha_g02_row:first-of-type::before{display: none;}
-.cha_g02_dual .cha_g02_row{grid-template-columns: 120px minmax(0, 1fr);}
+.cha_g02_dual .cha_g02_row{grid-template-columns: 110px minmax(0, 1fr);}
 @media (max-width: 768px) {
     .cha_g01{grid-template-columns: 1fr;max-width: 640px;}
     .cha_g01 .cha_g01_img{position: relative;top: auto;}
-    .hs_box .cha_g04 b{font-size: var(--f20);}
     .hs_box .cha_g01_q{font-size: var(--f24);}
     .hs_box .cha_g01_q::before{font-size: 72px;height: 28px;}
 }
 @media (max-width: 1024px) {
-    /* 職人歷程：改上下排，三個亮點橫排一列 */
-    .cha_g06{grid-template-columns: 1fr;max-width: 760px;gap: 36px;}
-    .cha_g06_side{position: static;}
-    .cha_g04{display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));border-top: 1px solid var(--color-line) !important;border-bottom: 1px solid var(--color-line) !important;}
-    .cha_g04 li, .cha_g04 li:last-child{flex-direction: column;align-items: center;gap: 6px;padding: 22px 10px;border: 0 !important;text-align: center;}
-    .cha_g04 li + li, .cha_g04 li + li:last-child{border-left: 1px solid var(--color-line) !important;}
-    .hs_box .cha_g04 span{text-align: center;}
-}
-@media (max-width: 768px) {
-    .cha_g06{margin-top: 70px;}
-    .cha_g04{grid-template-columns: 1fr;}
-    .cha_g04 li, .cha_g04 li:last-child{flex-direction: row;justify-content: space-between;align-items: baseline;padding: 16px 0;text-align: left;}
-    .cha_g04 li + li, .cha_g04 li + li:last-child{border-left: 0 !important;border-top: 1px solid var(--color-line) !important;}
-    .hs_box .cha_g04 span{text-align: right;}
-    .hs_box .cha_g01_sub{font-size: var(--f22);margin-bottom: 22px;}
+    /* 右欄變窄：歷程改成年份在上 */
     .cha_g02 > li:not(.cha_g02_dual), .cha_g02_row, .cha_g02_dual .cha_g02_row{grid-template-columns: 1fr;row-gap: 4px;padding: 22px 0;}
     .cha_g02_dual{padding: 0 16px 4px;}
+    .cha_g04 li{padding: 0 14px;}
+    .hs_box .cha_g04 b{font-size: var(--f16);}
+    .hs_box .cha_g04 span{font-size: 13px;}
 }
+@media (max-width: 768px) {
+    .cha_g04{grid-template-columns: repeat(3, minmax(0, 1fr));margin-bottom: 28px;}
+    .cha_g04 li, .cha_g04 li:first-child{padding: 0 6px;align-items: center;text-align: center;}
+    .hs_box .cha_g04 b, .hs_box .cha_g04 span{white-space: normal;}
+}
+
 
