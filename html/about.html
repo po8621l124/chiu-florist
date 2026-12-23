@@ -70,13 +70,19 @@
 
     <section class="cha_g" id="founder">
         <div class="cha_g01">
-            <figure class="cha_g01_img" data-animate-in="fadeIn"><img src="../image/chiu/harvey.webp" srcset="../image/chiu/480/harvey.webp 480w, ../image/chiu/960/harvey.webp 960w, ../image/chiu/harvey.webp 1147w" sizes="(max-width: 768px) 100vw, 40vw" alt="CHIU.FLORIST 主理人 Harvey 與花藝作品" width="1147" height="1529" loading="lazy"></figure>
+            <figure class="cha_g01_img" data-animate-in="fadeIn"><img src="../image/chiu/harvey.webp" srcset="../image/chiu/480/harvey.webp 480w, ../image/chiu/960/harvey.webp 960w, ../image/chiu/harvey.webp 1147w" sizes="(max-width: 992px) 100vw, 50vw" alt="CHIU.FLORIST 主理人 Harvey 與花藝作品" width="1147" height="1529" loading="lazy"></figure>
             <div class="cha_g01_txt">
                 <div class="ch_title" data-animate-in="left">
                     <div class="ch_en">Founder</div>
                     <h2>Harvey<small>主理人・花藝設計師</small></h2>
                 </div>
-                <p class="cha_g01_lead">專注於植物在自然界中流動的生命力，把花藝當作空間與人之間的對話。始終保有習花的初衷，用心完成每一件有靈魂的作品。</p>
+                <p class="cha_g01_q" data-animate-in="up"><span class="ch_s">贈人花兒，</span><span class="ch_s">手留餘香。</span></p>
+                <p class="cha_g01_lead" data-animate-in="up">專注於植物在自然界中流動的生命力，把花藝當作空間與人之間的對話。始終保有習花的初衷，用心完成每一件有靈魂的作品。</p>
+                <ul class="cha_g04">
+                    <li data-animate-in="up"><b>PRADA<i> × </i>LV</b><span>品牌花藝講師</span></li>
+                    <li data-animate-in="up"><b>華為<i> × </i>騰訊</b><span>深圳園區空間花藝</span></li>
+                    <li data-animate-in="up"><b>2014</b><span>起投入花藝</span></li>
+                </ul>
                 <h3 class="cha_g01_sub">職人歷程 <i>Experience</i></h3>
                 <ol class="cha_g02">
                     <li><b>2023 – 至今</b><div><h4>CHIU.FLORIST 主理人</h4><p>立足台中西屯區，專注於空間美學規劃與訂製花禮，讓生活美學與品牌故事在作品中相遇。</p></div></li>
@@ -87,14 +93,11 @@
                 </ol>
             </div>
         </div>
-        <div class="cha_g03">
-            <p class="cha_g03_q"><span class="ch_s">贈人花兒，</span><span class="ch_s">手留餘香。</span></p>
-            <div class="cha_g03_txt">
-                <p>這是我花藝之路的起點，也是心中的志業。在與奶奶的談話中，我體悟到這份職業不只是裝飾空間，更是在為人創造一份福報。</p>
-                <p>我喜歡植物在自然中流動的生命力與姿態，希望花藝保有最純粹、最自然的樣貌，而不是一件件規格化的商品。</p>
-                <p>CHIU.FLORIST 選擇慢一點、少一點，把心力留給每一件作品，為你打造真正展現生命力、成為空間靈魂的花藝。</p>
-                <p class="cha_g03_sign">— Harvey</p>
-            </div>
+        <div class="cha_g03" data-animate-in="up">
+            <p>這是我花藝之路的起點，也是心中的志業。在與奶奶的談話中，我體悟到這份職業不只是裝飾空間，更是在為人創造一份福報。</p>
+            <p>我喜歡植物在自然中流動的生命力與姿態，希望花藝保有最純粹、最自然的樣貌，而不是一件件規格化的商品。</p>
+            <p>CHIU.FLORIST 選擇慢一點、少一點，把心力留給每一件作品，為你打造真正展現生命力、成為空間靈魂的花藝。</p>
+            <p class="cha_g03_sign">— Harvey</p>
         </div>
     </section>
 
@@ -246,6 +249,35 @@
             set(Math.max(0, Math.min(1, (line - r.top) / Math.max(r.height, innerHeight * 0.35))));
         }
         addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+        update();
+    })();
+</script>
+<script>
+    /* 主理人：經歷金線跟著捲動長、經過的年份亮起；照片輕微視差。減少動態時直接全部顯示、不視差 */
+    (function () {
+        var list = document.querySelector('.cha_g02'), fig = document.querySelector('.cha_g01_img');
+        if (!list) return;
+        var items = [].slice.call(list.children);
+        list.classList.add('is-step');
+        function set(p) {
+            list.style.setProperty('--p', p);
+            var h = list.getBoundingClientRect().height;
+            items.forEach(function (li) { li.classList.toggle('on', p * h >= li.offsetTop + 30); });
+        }
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return set(1);
+        fig && fig.classList.add('is-px');
+        var raf = 0;
+        function update() {
+            raf = 0;
+            var r = list.getBoundingClientRect(), line = innerHeight * 0.6;
+            set(Math.max(0, Math.min(1, (line - r.top) / r.height)));
+            if (fig) {   /* 照片在畫面中的位置 -1～1，換成 ±4% 位移 */
+                var f = fig.getBoundingClientRect(), c = (f.top + f.height / 2 - innerHeight / 2) / (innerHeight / 2 + f.height / 2);
+                fig.style.setProperty('--py', (Math.max(-1, Math.min(1, c)) * -4).toFixed(2) + '%');
+            }
+        }
+        addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+        addEventListener('resize', update);
         update();
     })();
 </script>

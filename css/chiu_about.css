@@ -147,34 +147,57 @@
     .cha_e02 > li:has(+ li.on)::before{background: var(--color-Sub);}   /* 直排：走到下一步，中間那段線變金色 */
 }
 
-/* 主理人：照片＋簡介＋職人歷程時間軸，下方引言 */
+/* 主理人（B 版）：左大圖當主角，右側 名字→引言→簡介→亮點→經歷時間軸，下方理念收尾 */
 .cha_g{padding: calc(var(--pdy) * 1.1) var(--pdx) calc(var(--pdy) * 1.2);background: var(--color-bg2);}
-.cha_g01{max-width: 1400px;width: 100%;margin: auto;display: grid;grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);gap: clamp(40px, 6vw, 100px);align-items: start;}
-.cha_g01 .cha_g01_img{position: sticky;top: 120px;}
-.cha_g01_img img{display: block;width: 100%;height: auto;}
-.cha_g01_txt .ch_title{margin-bottom: 28px;}
-.hs_box .cha_g01_txt h2 small{display: block;margin-top: 10px;font-family: var(--Seriffont);font-size: var(--f18, 1.1rem);letter-spacing: .2em;color: var(--colorText-sub);font-weight: 400;}
-.hs_box .cha_g01_lead{font-size: var(--f18);line-height: 2;}
-.hs_box .cha_g01_sub{display: flex;align-items: baseline;gap: 12px;margin: 48px 0 8px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f20);letter-spacing: .2em;}
+.cha_g01{max-width: 1400px;width: 100%;margin: auto;display: grid;grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);gap: clamp(40px, 6vw, 110px);align-items: start;}
+.cha_g01 .cha_g01_img{position: sticky;top: 110px;overflow: hidden;width: min(100%, calc((100svh - 150px) * .75));justify-self: end;}   /* 寬度上限＝整張照片放得進視窗高度 */
+.cha_g01_img img{display: block;width: 100%;height: auto;position: relative;z-index: 1;}   /* 圖片在進場遮罩（figure::before）之上 */
+.cha_g01_img.is-px img{scale: 1.1;translate: 0 var(--py, 0);will-change: translate;}   /* 視差：放大一點，位移時不露邊 */
+.cha_g01_txt .ch_title{margin-bottom: 30px;}
+.hs_box .cha_g01_txt h2{font-size: clamp(2.6rem, 4.4vw, 4rem);}
+.hs_box .cha_g01_txt h2 small{display: block;margin-top: 12px;font-family: var(--Seriffont);font-size: var(--f18);letter-spacing: .2em;color: var(--colorText-sub);font-weight: 400;}
+.hs_box .cha_g01_q{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f35);line-height: 1.6;letter-spacing: .14em;color: var(--color-Main);margin-bottom: 26px;}
+.hs_box .cha_g01_q::before{content: '“';display: block;font-family: var(--Corfont);font-size: 100px;line-height: .6;height: 40px;color: var(--color-Sub);}
+.hs_box .cha_g01_q .ch_s{display: inline-block;}
+.hs_box .cha_g01_lead{font-size: var(--f18);line-height: 2;color: var(--colorText-sub);}
+.cha_g04{display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));margin-top: 40px;border-top: 1px solid var(--color-line) !important;border-bottom: 1px solid var(--color-line) !important;}
+.cha_g04 li{padding: 24px 18px;display: flex;flex-direction: column;gap: 8px;}
+.cha_g04 li + li{border-left: 1px solid var(--color-line) !important;}
+.cha_g04 li:first-child{padding-left: 0;}
+.hs_box .cha_g04 b{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f20);line-height: 1.4;letter-spacing: .08em;color: var(--color-Main);white-space: nowrap;}
+.hs_box .cha_g04 b i{color: var(--color-Sub);font-style: normal;}
+.hs_box .cha_g04 span{font-size: var(--f15);letter-spacing: .12em;color: var(--color-Sub-txt);}
+.hs_box .cha_g01_sub{display: flex;align-items: baseline;gap: 12px;margin: 52px 0 10px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f20);letter-spacing: .2em;}
 .hs_box .cha_g01_sub i{font-family: var(--Corfont);font-size: var(--f18);color: var(--color-Sub-txt);letter-spacing: .04em;}
-.cha_g02 li{display: grid;grid-template-columns: 130px 1fr;gap: 20px;padding: 22px 0;border-bottom: 1px solid var(--color-line) !important;}
-.hs_box .cha_g02 b{font-family: "Jost", sans-serif;font-weight: 400;font-size: var(--f15);letter-spacing: .08em;color: var(--color-Sub-txt);padding-top: 3px;}
-.hs_box .cha_g02 h4{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f18, 1.1rem);letter-spacing: .12em;margin-bottom: 6px;}
+.cha_g02{position: relative;}
+.cha_g02 li{position: relative;display: grid;grid-template-columns: 130px 1fr;gap: 20px;padding: 22px 0;border-bottom: 1px solid var(--color-line) !important;}
+.hs_box .cha_g02 b{font-family: "Jost", sans-serif;font-weight: 400;font-size: var(--f15);letter-spacing: .08em;color: var(--color-Sub-txt);padding-top: 3px;transition: color .4s;}
+.hs_box .cha_g02 h4{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f18);letter-spacing: .12em;margin-bottom: 6px;}
 .hs_box .cha_g02 p{font-size: var(--f15);color: var(--colorText-sub);}
-.cha_g03{max-width: 1000px;margin: clamp(60px, 7vw, 110px) auto 0;display: grid;grid-template-columns: auto 1fr;gap: clamp(30px, 5vw, 80px);align-items: start;}
-.hs_box .cha_g03_q{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f35);line-height: 1.6;letter-spacing: .14em;color: var(--color-Main);}
-.hs_box .cha_g03_q::before{content: '“';display: block;font-family: var(--Corfont);font-size: 110px;line-height: .6;height: 46px;color: var(--color-Sub);}
-.hs_box .cha_g03_q .ch_s{display: block;}
-.cha_g03_txt p + p{margin-top: 16px;}
-.hs_box .cha_g03_txt p{line-height: 2;}
-.hs_box .cha_g03_txt .cha_g03_sign{font-family: var(--Corfont);font-style: italic;font-size: var(--f20);color: var(--color-Sub-txt);text-align: right;}
+/* 時間軸：左側細線＋金線（--p 由 JS 依捲動給 0～1），經過的年份圓點變金色 */
+.cha_g02.is-step{padding-left: 30px;}
+.cha_g02.is-step::before, .cha_g02.is-step::after{content: '';position: absolute;left: 4px;top: 0;width: 1px;}
+.cha_g02.is-step::before{bottom: 0;background: var(--color-line);}
+.cha_g02.is-step::after{height: calc(var(--p, 0) * 100%);background: var(--color-Sub);}
+.cha_g02.is-step li::before{content: '';position: absolute;left: -30px;top: 30px;width: 9px;height: 9px;border-radius: 50%;background: var(--color-bg2);border: 1px solid var(--color-line);z-index: 1;transition: background-color .4s, border-color .4s, scale .4s var(--sf_ease, ease);}
+.cha_g02.is-step li.on::before{background: var(--color-Sub);border-color: var(--color-Sub);scale: 1.2;}
+.hs_box .cha_g02.is-step li.on b{color: var(--color-Main);}
+.cha_g03{max-width: 760px;margin: clamp(70px, 8vw, 120px) auto 0;text-align: center;}
+.cha_g03 p + p{margin-top: 16px;}
+.hs_box .cha_g03 p{line-height: 2.1;}
+.hs_box .cha_g03 .cha_g03_sign{margin-top: 26px;font-family: var(--Corfont);font-style: italic;font-size: var(--f20);color: var(--color-Sub-txt);}
 @media (max-width: 992px) {
     .cha_g01{grid-template-columns: 1fr;max-width: 720px;}
-    .cha_g01 .cha_g01_img{position: static;top: auto;max-width: 480px;}
-    .cha_g03{grid-template-columns: 1fr;max-width: 720px;gap: 24px;}
+    .cha_g01 .cha_g01_img{position: static;top: auto;width: 100%;}
 }
 @media (max-width: 576px) {
+    .cha_g04{grid-template-columns: 1fr;}
+    .cha_g04 li{padding: 18px 0;flex-direction: row;align-items: baseline;justify-content: space-between;gap: 12px;}
+    .cha_g04 li + li{border-left: 0 !important;border-top: 1px solid var(--color-line) !important;}
+    .hs_box .cha_g04 b{font-size: var(--f20);}
     .cha_g02 li{grid-template-columns: 1fr;gap: 4px;padding: 18px 0;}
-    .hs_box .cha_g03_q{font-size: var(--f26);}
-    .hs_box .cha_g03_q::before{font-size: 80px;height: 34px;}
+    .cha_g02.is-step li::before{top: 25px;}
+    .hs_box .cha_g01_q{font-size: var(--f26);}
+    .hs_box .cha_g01_q::before{font-size: 80px;height: 32px;}
+    .cha_g03{text-align: left;}
 }
