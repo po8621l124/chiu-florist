@@ -216,6 +216,7 @@
 .hs_box .chi_g .ch_btn:not(.fill):not(:hover, :focus-visible) span{color: #765A33;}   /* 課程區底色較深，金字加深維持對比 */
 html.is-xmas-over .chi_e:not(.chi_n){display: none;}   /* 聖誕節過後首頁收起聖誕區塊，明年改日期後自動出現 */
 html.is-ny-over :is(.chi_n, .chi_a_ny){display: none;}
+html:not(.is-ny-over) .chi_a_consult{display: none;}   /* 新年預購期間主視覺只留一顆按鈕（右上角已有預約諮詢），元宵後恢復 */
 /* 主視覺上方的新年預購入口（元宵後跟著收起） */
 .hs_box .chi_a_ny{display: inline-flex;align-items: center;gap: 12px;min-height: 44px;padding: 8px 20px 8px 16px;margin-bottom: 26px;border: 1px solid rgba(226,195,143,.6);border-radius: 999px;background: rgba(82,14,10,.55);backdrop-filter: blur(6px);color: #F4EFE6;font-size: var(--f15);letter-spacing: .15em;transition: background .3s, border-color .3s;}
 .hs_box .chi_a_ny span{color: inherit;font-size: inherit;letter-spacing: inherit;}
