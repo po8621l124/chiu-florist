@@ -137,6 +137,37 @@
 .chi_e_dots{display: none;justify-content: center;gap: 10px;margin-top: 26px;}
 .chi_e_dots button{width: 8px;height: 8px;border-radius: 8px;background: rgba(244,239,230,.3);cursor: pointer;transition: width .4s var(--ease), background-color .4s;}
 .chi_e_dots button.is-active{width: 28px;background: var(--color-Sub);}
+/* 新年花禮：香檳米金底＋朱紅點綴（和聖誕的深酒紅區分）；沿用聖誕區塊的版型 */
+.chi_n{--ny_red: #A8322A;background: linear-gradient(160deg, #F4E9D4 0%, #EADBBF 100%);}
+.chi_n::before{background: radial-gradient(circle at 85% 8%, rgba(255,248,230,.95) 0%, rgba(255,248,230,0) 45%), radial-gradient(circle at 0% 100%, rgba(168,50,42,.07) 0%, rgba(168,50,42,0) 50%);}
+.hs_box .chi_n .chi_e01_head > p{color: var(--colorText-sub);}
+.chi_n .chi_e02 > li{background: rgba(255,252,246,.72);border-color: rgba(180,141,85,.35) !important;box-shadow: 0 10px 30px rgba(120,80,30,.06);}
+.chi_n .chi_e02 > li:hover{border-color: var(--color-Sub) !important;}
+.chi_n .chi_e02 figure{background: rgba(50,47,45,.05);}
+.hs_box .chi_n .chi_e02_txt b{color: var(--ny_red);}
+.hs_box .chi_n .chi_e02_txt h3{color: var(--color-Main);}
+.hs_box .chi_n .chi_e02_txt h3 em{color: var(--color-Sub-txt);}
+.chi_n .chi_e02_txt dl, .chi_n .chi_e03{border-top-color: var(--color-line) !important;}
+.chi_n :is(.chi_e02_txt, .chi_e03) :is(dt, dd){color: var(--colorText-sub);}
+.chi_n :is(.chi_e02_txt, .chi_e03) dt{color: var(--color-Sub-txt);}
+.chi_n .chi_e02_txt dd.price{color: var(--color-Main);}
+.hs_box .chi_n .chi_e02_more{color: var(--ny_red);border-bottom-color: rgba(168,50,42,.4) !important;}
+.hs_box .chi_n .chi_e02_more:is(:hover, :focus-visible){color: var(--color-Main);border-bottom-color: var(--color-Main) !important;}
+.chi_n .chi_e_badge{border-color: rgba(168,50,42,.55) !important;background: rgba(255,252,246,.5);}
+.hs_box .chi_n .chi_e_badge span{color: var(--colorText);}
+.hs_box .chi_n .chi_e_badge b{color: var(--ny_red);}
+.chi_n .chi_e_dots button{background: rgba(50,47,45,.2);}
+.chi_n .chi_e_dots button.is-active{background: var(--ny_red);}
+.chi_n .ch_btn{border-color: var(--ny_red) !important;}
+.chi_n .ch_btn::before{background: var(--ny_red);}
+.hs_box .chi_n .ch_btn span{color: var(--ny_red);}
+.chi_n .ch_btn i{background: var(--ny_red);}
+.chi_n .ch_btn i::after{border-color: var(--ny_red);}
+.chi_n .ch_btn.fill{background: var(--ny_red);}
+.chi_n .ch_btn.fill::before{background: var(--color-Main);}
+.hs_box .chi_n .ch_btn.fill span, .hs_box .chi_n .ch_btn:is(:hover, :focus-visible) span{color: #fff;}
+.chi_n .ch_btn.fill i, .chi_n .ch_btn:is(:hover, :focus-visible) i{background: #fff;}
+.chi_n .ch_btn.fill i::after, .chi_n .ch_btn:is(:hover, :focus-visible) i::after{border-color: #fff;}
 
 /* --- Media Queries --- */
 @media (max-width: 1440px) {
