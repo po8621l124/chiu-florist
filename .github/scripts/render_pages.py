@@ -594,15 +594,17 @@ def ny_item(i, p):
     rows += [(k, p[f], '') for k, f in (('課程', 'lesson'), ('尺寸', 'size'), ('材質', 'material')) if p.get(f)]
     dl = ''.join(f'\n                            <dt>{k}</dt><dd{c}>{esc(v)}</dd>' for k, v, c in rows)
     paras = ''.join(f'\n                        <p>{esc(l)}</p>' for l in lines(p.get('desc')))
-    pic = img(p, "(max-width: 1200px) 100vw, 1150px", '《' + p['name'] + '》' + p['category'])
+    pic = img(p, "(max-width: 1100px) 100vw, 1000px", '《' + p['name'] + '》' + p['category'])
     return (f'<article class="chx_item" id="{ny_slug(p)}">\n'
+            f'                <div class="chx_item_txt chx_item_head" data-animate-in="up">\n'
+            f'                    <b>{esc(p["category"])}</b>\n'
+            f'                    <h3>《 {esc(p["name"])} 》<em>{esc(p["name_en"])}</em></h3>\n'
+            f'                </div>\n'
             f'                <div class="chx_item_img" data-animate-in="fadeIn">\n'
             f'                    <span class="chx_item_no" aria-hidden="true">{i:02d}</span>\n'
             f'                    <figure>{pic}</figure>\n'
             f'                </div>\n'
             f'                <div class="chx_item_txt" data-animate-in="up">\n'
-            f'                    <b>{esc(p["category"])}</b>\n'
-            f'                    <h3>《 {esc(p["name"])} 》<em>{esc(p["name_en"])}</em></h3>\n'
             f'                    <div class="chx_item_desc">{paras}\n                    </div>\n'
             f'                    <div class="chx_item_info">\n'
             f'                        <dl>{dl}\n                        </dl>\n'
