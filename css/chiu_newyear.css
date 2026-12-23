@@ -11,6 +11,20 @@
 /* 類別標籤 */
 .hs_box.nyx .chx_item_txt > b{background: var(--wine);}
 
+/* c 商品：照片是橫的、介紹文偏長 → 大圖在上，下方左欄介紹、右欄價格與預訂 */
+.nyx .chx_item, .nyx .chx_item:nth-of-type(even){grid-template-columns: 1fr;gap: clamp(30px, 3.5vw, 50px);max-width: 1150px;margin-left: auto;margin-right: auto;}
+.nyx .chx_item:nth-of-type(even) .chx_item_img{order: 0;}
+.nyx .chx_item_txt{display: grid;grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);column-gap: clamp(40px, 6vw, 90px);align-items: start;}
+.nyx .chx_item_txt > :is(b, h3){grid-column: 1 / -1;justify-self: start;}
+.hs_box.nyx .chx_item_desc p{color: var(--colorText-sub);line-height: 2;}
+.hs_box.nyx .chx_item_desc p + p{margin-top: 14px;}
+.nyx .chx_item_desc, .nyx .chx_item_info{margin-top: 24px;}
+.nyx .chx_item_info dl{margin: 0 0 30px;}
+@media (max-width: 1024px) {
+    .nyx .chx_item, .nyx .chx_item:nth-of-type(even){max-width: 760px;}
+    .nyx .chx_item_txt{grid-template-columns: 1fr;}
+}
+
 /* f 結尾：朱砂紅底，左側淡淡放年花照片（同聖誕頁做法），往右淡出 */
 .nyx .chx_f{background: var(--wine2);}
 .nyx .chx_f::before{background: url(../image/chiu/w_ny_gold.webp) left center / cover no-repeat;opacity: .28;-webkit-mask-image: linear-gradient(90deg, #000 0%, #000 25%, transparent 58%);mask-image: linear-gradient(90deg, #000 0%, #000 25%, transparent 58%);}

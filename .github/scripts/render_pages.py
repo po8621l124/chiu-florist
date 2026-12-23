@@ -592,9 +592,9 @@ def ny_item(i, p):
     url = f'https://www.instagram.com/p/{p["instagram"]}/' if p.get('instagram') else IG
     rows = [('售價', f'NT$ {int(p["price"]):,}', ' class="price"')]
     rows += [(k, p[f], '') for k, f in (('課程', 'lesson'), ('尺寸', 'size'), ('材質', 'material')) if p.get(f)]
-    dl = ''.join(f'\n                        <dt>{k}</dt><dd{c}>{esc(v)}</dd>' for k, v, c in rows)
-    paras = ''.join(f'\n                    <p>{esc(l)}</p>' for l in lines(p.get('desc')))
-    pic = img(p, "(max-width: 1024px) 100vw, 55vw", '《' + p['name'] + '》' + p['category'])
+    dl = ''.join(f'\n                            <dt>{k}</dt><dd{c}>{esc(v)}</dd>' for k, v, c in rows)
+    paras = ''.join(f'\n                        <p>{esc(l)}</p>' for l in lines(p.get('desc')))
+    pic = img(p, "(max-width: 1200px) 100vw, 1150px", '《' + p['name'] + '》' + p['category'])
     return (f'<article class="chx_item" id="{ny_slug(p)}">\n'
             f'                <div class="chx_item_img" data-animate-in="fadeIn">\n'
             f'                    <span class="chx_item_no" aria-hidden="true">{i:02d}</span>\n'
@@ -602,11 +602,14 @@ def ny_item(i, p):
             f'                </div>\n'
             f'                <div class="chx_item_txt" data-animate-in="up">\n'
             f'                    <b>{esc(p["category"])}</b>\n'
-            f'                    <h3>《 {esc(p["name"])} 》<em>{esc(p["name_en"])}</em></h3>{paras}\n'
-            f'                    <dl>{dl}\n                    </dl>\n'
-            f'                    <div class="ch_btns">\n'
-            f'                        <a class="ch_btn fill ny-season-on" href="{IG}" target="_blank" rel="noopener" data-order="{esc(p["name"])}"><span>預訂《{esc(p["name"])}》</span><i></i></a>\n'
-            f'                        <a class="ch_btn" href="{url}" target="_blank" rel="noopener"><span>看 IG 貼文</span><i></i></a>\n'
+            f'                    <h3>《 {esc(p["name"])} 》<em>{esc(p["name_en"])}</em></h3>\n'
+            f'                    <div class="chx_item_desc">{paras}\n                    </div>\n'
+            f'                    <div class="chx_item_info">\n'
+            f'                        <dl>{dl}\n                        </dl>\n'
+            f'                        <div class="ch_btns">\n'
+            f'                            <a class="ch_btn fill ny-season-on" href="{IG}" target="_blank" rel="noopener" data-order="{esc(p["name"])}"><span>預訂《{esc(p["name"])}》</span><i></i></a>\n'
+            f'                            <a class="ch_btn" href="{url}" target="_blank" rel="noopener"><span>看 IG 貼文</span><i></i></a>\n'
+            f'                        </div>\n'
             f'                    </div>\n'
             f'                </div>\n'
             f'            </article>')
