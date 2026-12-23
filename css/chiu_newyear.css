@@ -1,0 +1,60 @@
+/* html/newyear.html 專用樣式：沿用聖誕頁版型（chiu_christmas.css），配色改成米白底＋少量朱紅 */
+.nyx{--ny_red: #A8322A;}
+
+/* 主視覺是淺色底：選單一開始就用深色字（同單一作品頁） */
+.nyx_page .ch_header:not(.is-scrolled) :is(.ch_logo span, .ch_nav a, .ch_hd_ig, .ch_hd_btn, .ch_burger){color: var(--colorText);}
+.nyx_page .ch_header:not(.is-scrolled) .ch_nav a[aria-current="page"] b{color: var(--color-Sub-txt);}
+body.nyx_page.menu-open .ch_header :is(.ch_logo span, .ch_burger){color: var(--colorText-whi);}
+
+/* a 主視覺：米白底、深色字 */
+.nyx .chx_a{background: var(--color-bg);}
+.nyx .chx_a::before{background: radial-gradient(circle at 85% 15%, rgba(180,141,85,.10) 0%, rgba(180,141,85,0) 45%);}
+.hs_box.nyx .chx_script{color: var(--color-Sub-lg);}
+.hs_box.nyx .chx_a h1{color: var(--colorText);}
+.hs_box.nyx .chx_a h1 small{color: var(--colorText-sub);}
+.hs_box.nyx .chx_lead{color: var(--colorText-sub);}
+.nyx .chx_badge{border-color: rgba(180,141,85,.7) !important;}
+.hs_box.nyx .chx_badge span{color: var(--colorText);}
+.hs_box.nyx .chx_badge b{color: var(--ny_red);}
+.hs_box.nyx .chx_closed{border-left-color: var(--color-Sub) !important;background: var(--color-bg2);color: var(--colorText);}
+.hs_box.nyx .chx_cd > span{color: var(--colorText-sub);}
+.nyx .chx_cd li{background: #FFFDF9;border-color: var(--color-line) !important;}
+.hs_box.nyx .chx_cd b{color: var(--color-Main);}
+.hs_box.nyx .chx_cd i{color: var(--colorText-sub);}
+.hs_box.nyx .chx_cd_end{color: var(--color-Sub-txt);}
+.hs_box.nyx .chx_a .ch_btn:not(.fill) span{color: var(--color-Sub-txt);}
+.hs_box.nyx .chx_a .ch_btn:not(.fill):is(:hover, :focus-visible) span{color: #fff;}
+.nyx .chx_a .ch_btn:not(.fill){border-color: var(--color-Sub) !important;}
+.nyx .chx_a .ch_btn:not(.fill) i{background: var(--color-Sub);}
+.nyx .chx_a .ch_btn:not(.fill) i::after{border-color: var(--color-Sub);}
+.nyx .chx_a .ch_btn:not(.fill):is(:hover, :focus-visible) i{background: #fff;}
+.nyx .chx_a .ch_btn:not(.fill):is(:hover, :focus-visible) i::after{border-color: #fff;}
+.nyx .chx_a_img::before{border-color: rgba(180,141,85,.45) !important;}
+.nyx .chx_a_img figure{box-shadow: 0 24px 50px rgba(60,40,20,.14);}
+
+/* 朱紅只用在「私訊預訂」實心按鈕 */
+.nyx .ch_btn.fill{background: var(--ny_red);border-color: var(--ny_red) !important;}
+.nyx .ch_btn.fill::before{background: var(--color-Main);}
+.nyx .chx_item_txt .ch_btns{margin-top: 0;}
+
+/* b 資訊列：主視覺也是米白，用上框線分開 */
+.nyx .chx_b01{border-top: 1px solid var(--color-line) !important;}
+
+/* f 結尾：深一階米色底 */
+.nyx .chx_f{background: var(--color-bg2);border-bottom: 0 !important;}
+.nyx .chx_f::before, .nyx .chx_f::after{display: none;}
+.hs_box.nyx .chx_f h2{color: var(--colorText);}
+.hs_box.nyx .chx_f p{color: var(--colorText-sub);}
+.hs_box.nyx .chx_f .ch_btn:not(.fill) span{color: var(--color-Sub-txt);}
+.hs_box.nyx .chx_f .ch_btn:not(.fill):is(:hover, :focus-visible) span{color: #fff;}
+.nyx .chx_f .ch_btn:not(.fill){border-color: var(--color-Sub) !important;}
+.nyx .chx_f .ch_btn:not(.fill) i{background: var(--color-Sub);}
+.nyx .chx_f .ch_btn:not(.fill) i::after{border-color: var(--color-Sub);}
+.nyx .chx_f .ch_btn:not(.fill):is(:hover, :focus-visible) i{background: #fff;}
+.nyx .chx_f .ch_btn:not(.fill):is(:hover, :focus-visible) i::after{border-color: #fff;}
+
+/* 手機底部預購列 */
+@media (max-width: 768px) {
+    .nyx_page .chx_bar p b{color: var(--colorText-whi);}
+    .nyx_page .chx_bar a{background: var(--ny_red, #A8322A);}
+}

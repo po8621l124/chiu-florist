@@ -541,8 +541,20 @@ ny_switch = ("<script>(function(){var n=Date.now(),c=document.documentElement.cl
              f"if(n>Date.parse('{ny_hide}T23:59:59+08:00'))c.add('is-ny-over');}})();</script>")
 
 
+ny_ids = {}
+for _p in ny['products']:
+    _b = slug(_p)
+    _s, _n = _b, 2
+    while _s in ny_ids.values():
+        _s, _n = f'{_b}-{_n}', _n + 1
+    ny_ids[id(_p)] = _s
+
+
+def ny_slug(p):
+    return ny_ids[id(p)]
+
+
 def ny_card(p):
-    url = f'https://www.instagram.com/p/{p["instagram"]}/' if p.get('instagram') else IG
     rows = [('售價', f'NT$ {int(p["price"]):,}', ' class="price ny-season-on"', ' class="ny-season-on"')]
     rows += [(k, p[f], '', '') for k, f in (('課程', 'lesson'), ('尺寸', 'size'), ('材質', 'material')) if p.get(f)]
     pic = img(p, "(max-width: 1024px) 85vw, 33vw", '《' + p['name'] + '》' + p['category'])
@@ -553,7 +565,7 @@ def ny_card(p):
             f'                        <b>{esc(p["category"])}</b>\n'
             f'                        <h3>《 {esc(p["name"])} 》<em>{esc(p["name_en"])}</em></h3>\n'
             f'                        <dl>{dl}\n                        </dl>\n'
-            f'                        <a class="chi_e02_more" href="{url}" target="_blank" rel="noopener">看 IG 完整介紹<span class="ch_sr">：{esc(p["name"])}</span></a>\n'
+            f'                        <a class="chi_e02_more" href="newyear.html#{ny_slug(p)}">看完整介紹<span class="ch_sr">：{esc(p["name"])}</span></a>\n'
             f'                    </div>\n'
             f'                </li>')
 
@@ -570,6 +582,79 @@ put('html/index.html', {
     'ny:home_hide': '' if ny.get('show_home', True) else '<style>.chi_n{display: none;}</style>',
     'ship:inline': esc(inline),
 })
+
+ny_page = ny.get('show_page', True)
+ny_count = '一兩三四五六七八九十'[len(ny['products']) - 1] if len(ny['products']) <= 10 else str(len(ny['products']))
+NY_NOW_EB, NY_NOW_END = NOW > ny_eb, NOW > ny_end
+
+
+def ny_item(i, p):
+    url = f'https://www.instagram.com/p/{p["instagram"]}/' if p.get('instagram') else IG
+    rows = [('售價', f'NT$ {int(p["price"]):,}', ' class="price"')]
+    rows += [(k, p[f], '') for k, f in (('課程', 'lesson'), ('尺寸', 'size'), ('材質', 'material')) if p.get(f)]
+    dl = ''.join(f'\n                        <dt>{k}</dt><dd{c}>{esc(v)}</dd>' for k, v, c in rows)
+    paras = ''.join(f'\n                    <p>{esc(l)}</p>' for l in lines(p.get('desc')))
+    pic = img(p, "(max-width: 1024px) 100vw, 55vw", '《' + p['name'] + '》' + p['category'])
+    return (f'<article class="chx_item" id="{ny_slug(p)}">\n'
+            f'                <div class="chx_item_img" data-animate-in="fadeIn">\n'
+            f'                    <span class="chx_item_no" aria-hidden="true">{i:02d}</span>\n'
+            f'                    <figure>{pic}</figure>\n'
+            f'                </div>\n'
+            f'                <div class="chx_item_txt" data-animate-in="up">\n'
+            f'                    <b>{esc(p["category"])}</b>\n'
+            f'                    <h3>《 {esc(p["name"])} 》<em>{esc(p["name_en"])}</em></h3>{paras}\n'
+            f'                    <dl>{dl}\n                    </dl>\n'
+            f'                    <div class="ch_btns">\n'
+            f'                        <a class="ch_btn fill ny-season-on" href="{IG}" target="_blank" rel="noopener" data-order="{esc(p["name"])}"><span>預訂《{esc(p["name"])}》</span><i></i></a>\n'
+            f'                        <a class="ch_btn" href="{url}" target="_blank" rel="noopener"><span>看 IG 貼文</span><i></i></a>\n'
+            f'                    </div>\n'
+            f'                </div>\n'
+            f'            </article>')
+
+
+ny_names = '、'.join(f'《{p["name"]}》' for p in ny['products'])
+ny_y = esc(ny['year'])
+if NY_NOW_END:
+    ny_kind, ny_desc = '新年花禮', f'CHIU.FLORIST {ny["year"]} 新年花禮系列：{ny_names}。本季預購已結束，新的節慶作品會在 Instagram 搶先公布。'
+elif NY_NOW_EB:
+    ny_kind, ny_desc = '新年花禮預購', f'CHIU.FLORIST {ny["year"]} 新年花禮預購：{ny_names}。取件 {md(ny["pickup_start"])} – {md(ny_end)}，台中宅配・自取，預購狀況請私訊詢問。'
+else:
+    ny_kind, ny_desc = '新年花禮預購', f'CHIU.FLORIST {ny["year"]} 新年花禮預購：{ny_names}。{md(ny_eb)} 前預訂{ny["discount"]}，台中宅配・自取。'
+ny_ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'CHIU.FLORIST {ny["year"]} {ny_kind}',
+         'itemListElement': [{'@type': 'ListItem', 'position': i, 'item': {
+             '@type': 'Product', 'name': f'《{p["name"]}》{p["category"]}', 'image': share_img(p),
+             'brand': {'@type': 'Brand', 'name': 'CHIU.FLORIST'},
+             'offers': {'@type': 'Offer', 'price': str(int(p['price'])), 'priceCurrency': 'TWD',
+                        'availability': 'https://schema.org/' + ('SoldOut' if NY_NOW_END else 'PreOrder'),
+                        'url': f'{SITE}/html/newyear.html#{ny_slug(p)}'}}}
+             for i, p in enumerate(ny['products'], 1)]}
+ny_head = [
+    '<!-- 以下由 render_pages.py 依 data/newyear.json 產生；日期請在後台「新年花禮」修改 -->',
+    *([] if ny_page else ['<meta name="robots" content="noindex, follow">']),
+    f'<title>{ny_y} {ny_kind}｜台中過年花禮・年節掛飾・新年花藝課程｜CHIU.FLORIST</title>',
+    ny_switch,
+    f'<meta name="description" content="{esc(ny_desc)}">',
+    f'<meta property="og:title" content="{ny_y} {ny_kind}｜CHIU.FLORIST 台中花藝工作室">',
+    f'<meta property="og:description" content="{esc(ny_desc)}">',
+    f'<meta property="og:image" content="{share_img(ny["products"][0])}">',
+    '<script type="application/ld+json">\n' + json.dumps(ny_ld, ensure_ascii=False) + '\n</script>',
+]
+put('html/newyear.html', {
+    'ny:head': '\n' + ''.join(f'\t{h}\n' for h in ny_head) + '\t',
+    'ny:year': ny_y,
+    'ny:lead': ''.join(f'<span class="ch_s">{esc(l)}</span>' for l in lines(ny['lead'])),
+    'ny:eb_label': f'{md(ny_eb, True)}前預訂',
+    'ny:eb_short': md(ny_eb) + ' 前',
+    'ny:discount': esc(ny['discount']),
+    'ny:count': ny_count,
+    'ny:pickup': f'{md(ny["pickup_start"], True)}– {md(ny_end, True)}',
+    'ny:pickup_plain': f'{md(ny["pickup_start"])} – {md(ny_end)}',
+    'ny:lesson': esc(ny.get('lesson_note', '')),
+    'ny:hero_img': img(ny['products'][0], '(max-width: 1024px) 100vw, 55vw', '《' + ny['products'][0]['name'] + '》' + ny['products'][0]['category'], 'fetchpriority="high"'),
+    'ny:products': block([ny_item(i, p) for i, p in enumerate(ny['products'], 1)], 12).replace('</article>\n            <article', '</article>\n\n            <article'),
+    'ship:lines': ship_parts['ship:lines'],
+    'ship:notes_p': ship_parts['ship:notes_p'],
+}, attrs={r'(data-deadline=")[^"]*(")': f'{ny_eb}T23:59:59+08:00'})
 
 # ---------- 所有固定頁面套用共用選單與頁尾 ----------
 for path in sorted(f'html/{n}' for n in os.listdir('html') if n.endswith('.html') and not n.startswith('work-')) + ['404.html']:
@@ -596,7 +681,7 @@ def lastmod(path):
 
 
 urls = ''.join(f'  <url><loc>{SITE}/html/{p}</loc><lastmod>{lastmod(f"html/{p}")}</lastmod></url>\n'
-               for p in [f'{n}.html' for n in ('index', 'about', 'works', 'lessons', 'contact') + (('christmas',) if xmas_page else ())] + list(pages))
+               for p in [f'{n}.html' for n in ('index', 'about', 'works', 'lessons', 'contact') + (('christmas',) if xmas_page else ()) + (('newyear',) if ny_page else ())] + list(pages))
 sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
 with open('sitemap.xml', encoding='utf-8') as f:

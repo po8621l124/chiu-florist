@@ -160,6 +160,10 @@ content:
         label: 首頁顯示新年花禮區
         type: boolean
         description: 取消勾選，首頁就不會出現（過了「首頁收起日」也會自動收起）
+      - name: show_page
+        label: 新年內頁上線
+        type: boolean
+        description: 取消勾選時，新年頁不會被 Google 收錄、也不會出現在網站地圖；明年檔期再勾選回來
       - name: year
         label: 年份
         type: string
@@ -212,6 +216,7 @@ content:
           - { name: lesson, label: 課程費用, type: string, description: "例如「NT$ 3,980」，沒有課程就留空" }
           - { name: size, label: 尺寸, type: string }
           - { name: material, label: 材質, type: string }
+          - { name: desc, label: 介紹, type: text, description: "每一行是一段" }
           - { name: instagram, label: IG 貼文代碼, type: string, description: "貼文網址 instagram.com/p/ 後面那串，例如 DhK2cwTESYb" }
           - { name: width, type: number, hidden: true }
           - { name: height, type: number, hidden: true }
