@@ -579,7 +579,7 @@ put('html/index.html', {
     'ny:pickup': f'{md(ny["pickup_start"], True)}– {md(ny_end, True)}',
     'ny:lesson': esc(ny.get('lesson_note', '')),
     'ny:cards': block([ny_card(p) for p in ny['products']], 16),
-    'ny:home_hide': '' if ny.get('show_home', True) else '<style>.chi_n{display: none;}</style>',
+    'ny:home_hide': '' if ny.get('show_home', True) else '<style>.chi_n,.chi_a_ny{display: none;}</style>',
     'ship:inline': esc(inline),
 })
 
