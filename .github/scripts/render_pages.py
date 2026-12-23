@@ -373,9 +373,13 @@ for i, it in enumerate(collab_items):
         f'            </article>\n'
         f'        </div>')
 # 清單是空的（後台全部刪掉）就整個區塊隱藏
+faq_items = load('faq').get('items') or []
+faq_ld = ('<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+    {'@type': 'Question', 'name': it['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': '\n'.join(lines(it['a']))}} for it in faq_items]},
+    ensure_ascii=False) + '</script>') if faq_items else ''
 faq_out = block(faq, 16) if faq else '<style>.chl_f{display: none;}</style>'
 collab_out = block(collab, 8) if collab else '<style>#collab{display: none;}</style>'
-put('html/lessons.html', {'faq:list': faq_out, 'collab:list': collab_out})
+put('html/lessons.html', {'faq:list': faq_out, 'collab:list': collab_out, 'faq:ld': faq_ld})
 
 # ---------- 聖誕預購（聖誕頁、首頁宣傳區） ----------
 fx = load('festival')
@@ -526,7 +530,9 @@ put('html/index.html', {
     **index_parts,
     **{k: v for k, v in fest.items() if k in ('fest:switch', 'fest:year', 'fest:lead', 'fest:eb_label', 'fest:discount', 'fest:pickup_slash')},
     'fest:home_cards': block(home_cards, 16),
-    'fest:home_hide': '' if fx.get('show_home', True) else '<style>.chi_e:not(.chi_n){display: none;}</style>',
+    # 後台關掉：整塊包進 <template>，畫面和搜尋引擎都看不到（不只是 CSS 隱藏）
+    'fest:home_hide': '' if fx.get('show_home', True) else '<template>',
+    'fest:home_end': '' if fx.get('show_home', True) else '</template>',
     'ship:inline': esc(inline),
 })
 
@@ -579,7 +585,8 @@ put('html/index.html', {
     'ny:pickup': f'{md(ny["pickup_start"], True)}– {md(ny_end, True)}',
     'ny:lesson': esc(ny.get('lesson_note', '')),
     'ny:cards': block([ny_card(p) for p in ny['products']], 16),
-    'ny:home_hide': '' if ny.get('show_home', True) else '<style>.chi_n,.chi_a_ny{display: none;}.hs_box .chi_a_consult{display: inline-flex !important;}</style>',
+    'ny:home_hide': '' if ny.get('show_home', True) else '<style>.chi_n,.chi_a_ny{display: none;}.hs_box .chi_a_consult{display: inline-flex !important;}</style><template>',
+    'ny:home_end': '' if ny.get('show_home', True) else '</template>',
     'ship:inline': esc(inline),
 })
 
@@ -628,11 +635,24 @@ else:
 ny_ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'CHIU.FLORIST {ny["year"]} {ny_kind}',
          'itemListElement': [{'@type': 'ListItem', 'position': i, 'item': {
              '@type': 'Product', 'name': f'《{p["name"]}》{p["category"]}', 'image': share_img(p),
+             'description': (lines(p.get('desc')) or [p['name']])[0],
              'brand': {'@type': 'Brand', 'name': 'CHIU.FLORIST'},
              'offers': {'@type': 'Offer', 'price': str(int(p['price'])), 'priceCurrency': 'TWD',
                         'availability': 'https://schema.org/' + ('SoldOut' if NY_NOW_END else 'PreOrder'),
                         'url': f'{SITE}/html/newyear.html#{ny_slug(p)}'}}}
              for i, p in enumerate(ny['products'], 1)]}
+# 新年頁問答（給 AI 搜尋引用；文字都取自頁面上的預訂方式與訂購須知，改那邊時這裡一起改）
+ny_qa = [] if NY_NOW_END else [
+    ('新年花禮怎麼預訂？', '透過 Instagram 或 Facebook 私訊，告訴我們款式、數量與取件方式。我們會回覆確認訂單內容，並說明後續流程。'),
+    *([] if NY_NOW_EB else [('新年花禮有早鳥優惠嗎？', f'{ny_eb[:4]}/{md(ny_eb)} 前預訂{ny["discount"]}。')]),
+    ('新年花禮什麼時候取件？', f'取件區間為 {ny_end[:4]}/{md(ny["pickup_start"])} – {ny_end[:4]}/{md(ny_end)}。'),
+    ('可以宅配嗎？運費怎麼算？', f'提供宅配與自取，運費另計。{free}。'),
+    ('自取地點在哪裡？', '自取地點請私訊詢問。可告知期望日期，我們將盡力為你安排。'),
+    ('下單後可以退換嗎？', '花材皆使用當季新鮮花材，花器與材料皆屬特別訂購／製。因需提前預定材料，下單後恕不退換；手工製作繁複，恕不接受急單。'),
+    *([('有新年花藝課程嗎？', ny['lesson_note'] + '。')] if ny.get('lesson_note') else []),
+]
+ny_faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+    {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in ny_qa]}
 ny_head = [
     '<!-- 以下由 render_pages.py 依 data/newyear.json 產生；日期請在後台「新年花禮」修改 -->',
     *([] if ny_page else ['<meta name="robots" content="noindex, follow">']),
@@ -643,6 +663,7 @@ ny_head = [
     f'<meta property="og:description" content="{esc(ny_desc)}">',
     f'<meta property="og:image" content="{share_img(ny["products"][0])}">',
     '<script type="application/ld+json">\n' + json.dumps(ny_ld, ensure_ascii=False) + '\n</script>',
+    *(['<script type="application/ld+json">' + json.dumps(ny_faq, ensure_ascii=False) + '</script>'] if ny_qa else []),
 ]
 put('html/newyear.html', {
     'ny:head': '\n' + ''.join(f'\t{h}\n' for h in ny_head) + '\t',
@@ -670,6 +691,49 @@ for path in sorted(f'html/{n}' for n in os.listdir('html') if n.endswith('.html'
         with open(path, 'w', encoding='utf-8', newline='') as f:
             f.write(out)
         print('已更新', path)
+
+# ---------- llms.txt（給 AI 搜尋看的品牌簡介；內容取自網站現有文字，網址跟著 SITE 走） ----------
+season = []
+if ny_page:
+    season.append(f'- [{ny["year"]} 新年花禮]({SITE}/html/newyear.html)：過年花禮與年節掛飾預購、取件與配送說明')
+if xmas_page:
+    season.append(f'- [聖誕花禮]({SITE}/html/christmas.html)：聖誕花禮預購、取件與配送說明')
+llms = f"""# CHIU.FLORIST
+
+> CHIU.FLORIST 是一間位於台中市西屯區的花藝工作室，以「The Art of Florals and Spaces」為名，從花藝出發，延伸到空間規劃、婚禮佈置與花藝課程。工作室採預約制，所有諮詢與訂購都透過 Instagram 或 Facebook 私訊。
+
+主理人 Harvey（主理人・花藝設計師），2014 年起投入花藝，曾任 Bellavita HoneyDANIELS 花藝師、LOUIS VUITTON 與 PRADA 品牌花藝講師，並在深圳負責華為、騰訊園區與辦公大樓的空間花藝；2023 年起擔任 CHIU.FLORIST 主理人。
+
+## 服務項目
+
+- 訂製花禮：生日、紀念日與節慶花禮，依送禮對象與心意量身設計。
+- 婚慶活動視覺佈置：證婚捧花、婚紗拍攝花束，到整場活動的視覺佈置。
+- 商業軟裝空間設計：櫥窗、店面與展演空間的花藝佈置與擺飾選品。
+- 植物美學・企業商用週花：為企業與商業空間定期更換季節花藝，讓空間保有生命力。
+- 花藝課程：節慶主題花藝課、花藝饗宴（與鹽與胡椒餐館合作）與親子花藝，採預約包班，不對外公開招生。
+- 專屬黃銅家飾選品：親自挑選的黃銅花器與家飾。
+
+## 主要頁面
+
+- [首頁]({SITE}/html/index.html)：品牌介紹、服務項目、作品精選
+- [關於]({SITE}/html/about.html)：品牌理念、主理人 Harvey 與職人歷程、品牌合作、服務流程
+- [作品集]({SITE}/html/works.html)：訂製花禮、婚禮、空間佈置、商業週花、活動與課程作品
+- [花藝課程]({SITE}/html/lessons.html)：課程形式、預約流程、常見問題
+- [聯絡]({SITE}/html/contact.html)：諮詢方式與訂購須知
+{chr(10).join(season)}
+
+## 聯絡
+
+- 地區：台中市西屯區（工作室採預約制，地址請私訊詢問）
+- Instagram：https://www.instagram.com/chiu.florist/
+- Facebook：https://www.facebook.com/p/Chiuflorist-100071734697100/
+"""
+llms = llms.replace('\n\n\n## 聯絡', '\n\n## 聯絡')
+old = open('llms.txt', encoding='utf-8').read() if os.path.exists('llms.txt') else ''
+if llms != old:
+    with open('llms.txt', 'w', encoding='utf-8', newline='\n') as f:
+        f.write(llms)
+    print('已更新 llms.txt')
 
 # ---------- sitemap.xml（lastmod＝頁面最後修改日；這次被改到的頁面填今天） ----------
 import subprocess

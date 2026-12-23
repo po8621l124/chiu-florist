@@ -1,0 +1,29 @@
+# CHIU.FLORIST
+
+> CHIU.FLORIST 是一間位於台中市西屯區的花藝工作室，以「The Art of Florals and Spaces」為名，從花藝出發，延伸到空間規劃、婚禮佈置與花藝課程。工作室採預約制，所有諮詢與訂購都透過 Instagram 或 Facebook 私訊。
+
+主理人 Harvey（主理人・花藝設計師），2014 年起投入花藝，曾任 Bellavita HoneyDANIELS 花藝師、LOUIS VUITTON 與 PRADA 品牌花藝講師，並在深圳負責華為、騰訊園區與辦公大樓的空間花藝；2023 年起擔任 CHIU.FLORIST 主理人。
+
+## 服務項目
+
+- 訂製花禮：生日、紀念日與節慶花禮，依送禮對象與心意量身設計。
+- 婚慶活動視覺佈置：證婚捧花、婚紗拍攝花束，到整場活動的視覺佈置。
+- 商業軟裝空間設計：櫥窗、店面與展演空間的花藝佈置與擺飾選品。
+- 植物美學・企業商用週花：為企業與商業空間定期更換季節花藝，讓空間保有生命力。
+- 花藝課程：節慶主題花藝課、花藝饗宴（與鹽與胡椒餐館合作）與親子花藝，採預約包班，不對外公開招生。
+- 專屬黃銅家飾選品：親自挑選的黃銅花器與家飾。
+
+## 主要頁面
+
+- [首頁](https://po8621l124.github.io/chiu-florist/html/index.html)：品牌介紹、服務項目、作品精選
+- [關於](https://po8621l124.github.io/chiu-florist/html/about.html)：品牌理念、主理人 Harvey 與職人歷程、品牌合作、服務流程
+- [作品集](https://po8621l124.github.io/chiu-florist/html/works.html)：訂製花禮、婚禮、空間佈置、商業週花、活動與課程作品
+- [花藝課程](https://po8621l124.github.io/chiu-florist/html/lessons.html)：課程形式、預約流程、常見問題
+- [聯絡](https://po8621l124.github.io/chiu-florist/html/contact.html)：諮詢方式與訂購須知
+- [2027 新年花禮](https://po8621l124.github.io/chiu-florist/html/newyear.html)：過年花禮與年節掛飾預購、取件與配送說明
+
+## 聯絡
+
+- 地區：台中市西屯區（工作室採預約制，地址請私訊詢問）
+- Instagram：https://www.instagram.com/chiu.florist/
+- Facebook：https://www.facebook.com/p/Chiuflorist-100071734697100/
