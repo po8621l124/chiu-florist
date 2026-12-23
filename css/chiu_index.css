@@ -137,31 +137,12 @@
 .chi_e_dots{display: none;justify-content: center;gap: 10px;margin-top: 26px;}
 .chi_e_dots button{width: 8px;height: 8px;border-radius: 8px;background: rgba(244,239,230,.3);cursor: pointer;transition: width .4s var(--ease), background-color .4s;}
 .chi_e_dots button.is-active{width: 28px;background: var(--color-Sub);}
-/* 新年花禮：米白底（同全站）＋少量朱紅（只用在折扣文字與「私訊預訂」按鈕），讓照片當主角 */
-.chi_n{--ny_red: #A8322A;background: var(--color-bg);border-top: 1px solid var(--color-line) !important;}
-.chi_n::before{display: none;}
-.hs_box .chi_n .chi_e01_head > p{color: var(--colorText-sub);}
-.chi_n .chi_e02 > li{background: #FFFDF9;border-color: var(--color-line) !important;}
-.chi_n .chi_e02 > li:hover{border-color: var(--color-Sub) !important;}
-.chi_n .chi_e02 figure{background: var(--color-bg2);}
-.hs_box .chi_n .chi_e02_txt b{color: var(--color-Sub-txt);}
-.hs_box .chi_n .chi_e02_txt h3{color: var(--colorText);}
-.hs_box .chi_n .chi_e02_txt h3 em{color: var(--color-Sub-txt);}
-.chi_n .chi_e02_txt dl, .chi_n .chi_e03{border-top-color: var(--color-line) !important;}
-.chi_n :is(.chi_e02_txt, .chi_e03) :is(dt, dd){color: var(--colorText-sub);}
-.chi_n :is(.chi_e02_txt, .chi_e03) dt{color: var(--color-Sub-txt);}
-.chi_n .chi_e02_txt dd.price{color: var(--color-Main);}
-.hs_box .chi_n .chi_e02_more{color: var(--color-Sub-txt);border-bottom-color: rgba(131,100,58,.4) !important;}
-.hs_box .chi_n .chi_e02_more:is(:hover, :focus-visible){color: var(--color-Main);border-bottom-color: var(--color-Main) !important;}
-.chi_n .chi_e_badge{border-color: rgba(180,141,85,.7) !important;}
-.hs_box .chi_n .chi_e_badge span{color: var(--colorText);}
-.hs_box .chi_n .chi_e_badge b{color: var(--ny_red);}
-.chi_n .chi_e_dots button{background: rgba(50,47,45,.2);}
-.chi_n .chi_e_dots button.is-active{background: var(--color-Sub);}
-.hs_box .chi_n .ch_btn:not(.fill) span{color: var(--color-Sub-txt);}
-.hs_box .chi_n .ch_btn:not(.fill):is(:hover, :focus-visible) span{color: #fff;}
-.chi_n .ch_btn.fill{background: var(--ny_red);border-color: var(--ny_red) !important;}
-.chi_n .ch_btn.fill::before{background: var(--color-Main);}
+/* 新年花禮：朱砂紅底＋金（比聖誕的酒紅更暖、更亮）＋淡金古錢紋；其餘沿用聖誕區塊的深色版型 */
+.chi_n{background: radial-gradient(circle at 80% 15%, #A3281C 0%, #7A1A12 45%, #520E0A 100%);}
+.chi_n::before{background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23E2C38F' stroke-width='.8'%3E%3Ccircle cx='0' cy='0' r='24'/%3E%3Ccircle cx='48' cy='0' r='24'/%3E%3Ccircle cx='0' cy='48' r='24'/%3E%3Ccircle cx='48' cy='48' r='24'/%3E%3Ccircle cx='24' cy='24' r='24'/%3E%3C/g%3E%3C/svg%3E") center / 48px 48px repeat;opacity: .09;}
+.chi_n .chi_e02 > li{background: rgba(40,6,4,.32);border-color: rgba(226,195,143,.35) !important;}
+.hs_box .chi_n .chi_e_badge b, .hs_box .chi_n .chi_e02_txt b{color: #E2C38F;}
+.chi_n .chi_e_badge{border-color: rgba(226,195,143,.75) !important;}
 
 /* --- Media Queries --- */
 @media (max-width: 1440px) {
