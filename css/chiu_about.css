@@ -146,3 +146,35 @@
     .cha_e02 > li::before{transition: background-color .4s;}
     .cha_e02 > li:has(+ li.on)::before{background: var(--color-Sub);}   /* 直排：走到下一步，中間那段線變金色 */
 }
+
+/* 主理人：照片＋簡介＋職人歷程時間軸，下方引言 */
+.cha_g{padding: calc(var(--pdy) * 1.1) var(--pdx) calc(var(--pdy) * 1.2);background: var(--color-bg2);}
+.cha_g01{max-width: 1400px;width: 100%;margin: auto;display: grid;grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);gap: clamp(40px, 6vw, 100px);align-items: start;}
+.cha_g01 .cha_g01_img{position: sticky;top: 120px;}
+.cha_g01_img img{display: block;width: 100%;height: auto;}
+.cha_g01_txt .ch_title{margin-bottom: 28px;}
+.hs_box .cha_g01_txt h2 small{display: block;margin-top: 10px;font-family: var(--Seriffont);font-size: var(--f18, 1.1rem);letter-spacing: .2em;color: var(--colorText-sub);font-weight: 400;}
+.hs_box .cha_g01_lead{font-size: var(--f18);line-height: 2;}
+.hs_box .cha_g01_sub{display: flex;align-items: baseline;gap: 12px;margin: 48px 0 8px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f20);letter-spacing: .2em;}
+.hs_box .cha_g01_sub i{font-family: var(--Corfont);font-size: var(--f18);color: var(--color-Sub-txt);letter-spacing: .04em;}
+.cha_g02 li{display: grid;grid-template-columns: 130px 1fr;gap: 20px;padding: 22px 0;border-bottom: 1px solid var(--color-line) !important;}
+.hs_box .cha_g02 b{font-family: "Jost", sans-serif;font-weight: 400;font-size: var(--f15);letter-spacing: .08em;color: var(--color-Sub-txt);padding-top: 3px;}
+.hs_box .cha_g02 h4{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f18, 1.1rem);letter-spacing: .12em;margin-bottom: 6px;}
+.hs_box .cha_g02 p{font-size: var(--f15);color: var(--colorText-sub);}
+.cha_g03{max-width: 1000px;margin: clamp(60px, 7vw, 110px) auto 0;display: grid;grid-template-columns: auto 1fr;gap: clamp(30px, 5vw, 80px);align-items: start;}
+.hs_box .cha_g03_q{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f35);line-height: 1.6;letter-spacing: .14em;color: var(--color-Main);}
+.hs_box .cha_g03_q::before{content: '“';display: block;font-family: var(--Corfont);font-size: 110px;line-height: .6;height: 46px;color: var(--color-Sub);}
+.hs_box .cha_g03_q .ch_s{display: block;}
+.cha_g03_txt p + p{margin-top: 16px;}
+.hs_box .cha_g03_txt p{line-height: 2;}
+.hs_box .cha_g03_txt .cha_g03_sign{font-family: var(--Corfont);font-style: italic;font-size: var(--f20);color: var(--color-Sub-txt);text-align: right;}
+@media (max-width: 992px) {
+    .cha_g01{grid-template-columns: 1fr;max-width: 720px;}
+    .cha_g01 .cha_g01_img{position: static;top: auto;max-width: 480px;}
+    .cha_g03{grid-template-columns: 1fr;max-width: 720px;gap: 24px;}
+}
+@media (max-width: 576px) {
+    .cha_g02 li{grid-template-columns: 1fr;gap: 4px;padding: 18px 0;}
+    .hs_box .cha_g03_q{font-size: var(--f26);}
+    .hs_box .cha_g03_q::before{font-size: 80px;height: 34px;}
+}

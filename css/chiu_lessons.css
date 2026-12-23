@@ -159,3 +159,7 @@
     .chl_e02 li{grid-template-columns: 40px 1fr;gap: 12px;}
     .QA_function dt button{gap: 12px;}
 }
+
+/* 介紹：講師資歷一行，連到關於頁的主理人 */
+.hs_box .chl_b01_teacher{margin-top: 18px;padding-left: 14px;border-left: 2px solid var(--color-Sub) !important;font-size: var(--f15);color: var(--colorText-sub);}
+.hs_box .chl_b01_teacher a{display: inline-block;margin-left: 8px;padding: 10px 0;margin-top: -10px;margin-bottom: -10px;color: var(--color-Sub-txt);text-decoration: underline;text-underline-offset: 4px;}
