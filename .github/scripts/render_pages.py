@@ -486,8 +486,10 @@ else:
     kind = '聖誕花禮預購'
     desc = f'CHIU.FLORIST {fx["year"]} 聖誕花禮預購：{names}。{eb_short}預訂{fx["discount"]}，台中宅配・自取。'
     og_desc = f'{cats}{count}款預購中。{eb_short}預訂{fx["discount"]}。'
+xmas_page = fx.get('show_page', True)
 head = [
     '<!-- 以下由 render_pages.py 依 data/festival.json 產生；檔期日期請在後台「聖誕預購」修改 -->',
+    *([] if xmas_page else ['<meta name="robots" content="noindex, follow">']),
     f'<title>{year} {kind}｜台中聖誕花圈・聖誕桌花・聖誕樹花禮｜CHIU.FLORIST</title>',
     switch,
     f'<meta name="description" content="{esc(desc)}">',
@@ -524,7 +526,48 @@ put('html/index.html', {
     **index_parts,
     **{k: v for k, v in fest.items() if k in ('fest:switch', 'fest:year', 'fest:lead', 'fest:eb_label', 'fest:discount', 'fest:pickup_slash')},
     'fest:home_cards': block(home_cards, 16),
-    'fest:home_hide': '' if fx.get('show_home', True) else '<style>.chi_e{display: none;}</style>',
+    'fest:home_hide': '' if fx.get('show_home', True) else '<style>.chi_e:not(.chi_n){display: none;}</style>',
+    'ship:inline': esc(inline),
+})
+
+# ---------- 新年花禮（首頁宣傳區；後台「新年花禮」修改） ----------
+ny = load('newyear')
+if not ny.get('products'):
+    raise SystemExit('newyear.json 至少要有一款商品')
+ny_eb, ny_end, ny_hide = (str(ny[k])[:10] for k in ('early_bird_end', 'pickup_end', 'hide_after'))
+ny_switch = ("<script>(function(){var n=Date.now(),c=document.documentElement.classList;"
+             f"if(n>Date.parse('{ny_eb}T23:59:59+08:00'))c.add('is-ny-eb-end');"
+             f"if(n>Date.parse('{ny_end}T23:59:59+08:00'))c.add('is-ny-season-end');"
+             f"if(n>Date.parse('{ny_hide}T23:59:59+08:00'))c.add('is-ny-over');}})();</script>")
+
+
+def ny_card(p):
+    url = f'https://www.instagram.com/p/{p["instagram"]}/' if p.get('instagram') else IG
+    rows = [('售價', f'NT$ {int(p["price"]):,}', ' class="price ny-season-on"', ' class="ny-season-on"')]
+    rows += [(k, p[f], '', '') for k, f in (('課程', 'lesson'), ('尺寸', 'size'), ('材質', 'material')) if p.get(f)]
+    pic = img(p, "(max-width: 1024px) 85vw, 33vw", '《' + p['name'] + '》' + p['category'])
+    dl = ''.join(f'\n                            <dt{dc}>{k}</dt><dd{c}>{esc(v)}</dd>' for k, v, c, dc in rows)
+    return (f'<li data-animate-in="up" data-tilt>\n'
+            f'                    <figure>{pic}</figure>\n'
+            f'                    <div class="chi_e02_txt">\n'
+            f'                        <b>{esc(p["category"])}</b>\n'
+            f'                        <h3>《 {esc(p["name"])} 》<em>{esc(p["name_en"])}</em></h3>\n'
+            f'                        <dl>{dl}\n                        </dl>\n'
+            f'                        <a class="chi_e02_more" href="{url}" target="_blank" rel="noopener">看 IG 完整介紹<span class="ch_sr">：{esc(p["name"])}</span></a>\n'
+            f'                    </div>\n'
+            f'                </li>')
+
+
+put('html/index.html', {
+    'ny:switch': ny_switch,
+    'ny:year': esc(ny['year']),
+    'ny:lead': ''.join(f'<span class="ch_s">{esc(l)}</span>' for l in lines(ny['lead'])),
+    'ny:eb_label': f'{md(ny_eb, True)}前預訂',
+    'ny:discount': esc(ny['discount']),
+    'ny:pickup': f'{md(ny["pickup_start"], True)}– {md(ny_end, True)}',
+    'ny:lesson': esc(ny.get('lesson_note', '')),
+    'ny:cards': block([ny_card(p) for p in ny['products']], 16),
+    'ny:home_hide': '' if ny.get('show_home', True) else '<style>.chi_n{display: none;}</style>',
     'ship:inline': esc(inline),
 })
 
@@ -553,7 +596,7 @@ def lastmod(path):
 
 
 urls = ''.join(f'  <url><loc>{SITE}/html/{p}</loc><lastmod>{lastmod(f"html/{p}")}</lastmod></url>\n'
-               for p in [f'{n}.html' for n in ('index', 'about', 'works', 'lessons', 'contact', 'christmas')] + list(pages))
+               for p in [f'{n}.html' for n in ('index', 'about', 'works', 'lessons', 'contact') + (('christmas',) if xmas_page else ())] + list(pages))
 sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
 with open('sitemap.xml', encoding='utf-8') as f:

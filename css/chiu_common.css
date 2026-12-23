@@ -242,6 +242,8 @@ figure [class^="anima_"]{transition: filter .7s ease .05s, opacity .7s ease .05s
 html.is-eb-end .eb-on, html:not(.is-eb-end) .eb-off, html.is-season-end .season-on, html:not(.is-season-end) .season-off{display: none !important;}
 /* 預購結束到聖誕節：顯示「私訊補訂」（late-on）；聖誕節過後換回結束文字（late-off） */
 html:not(.is-season-end) .late-on, html.is-xmas-over .late-on, html.is-season-end:not(.is-xmas-over) .late-off{display: none !important;}
+/* 新年花禮：早鳥截止（is-ny-eb-end）、最後取件日過後（is-ny-season-end） */
+html.is-ny-eb-end .ny-eb-on, html:not(.is-ny-eb-end) .ny-eb-off, html.is-ny-season-end .ny-season-on, html:not(.is-ny-season-end) .ny-season-off{display: none !important;}
 .cen{text-align: center;}
 /* 避免掉字：段落最後一行不留單字、標題各行長度平均 */
 .hs_box :is(p, dd, li, label){text-wrap: pretty;}

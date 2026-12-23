@@ -104,6 +104,9 @@
 .chi_e02_txt dt{color: var(--color-Sub);}
 .chi_e02_txt dt::before{content: '⊸ ';}
 .chi_e02_txt dd.price{font-family: var(--Corfont);font-size: var(--f26);color: var(--colorText-whi);line-height: 1.2;}
+.hs_box .chi_e02_more{align-self: flex-start;margin-top: auto;padding-top: 20px;font-size: var(--f14);letter-spacing: .14em;color: var(--color-Sub);text-decoration: none;border-bottom: 1px solid rgba(180,141,85,.45) !important;transition: color .3s, border-color .3s;}
+.chi_e02_more::after{content: ' →';}
+.hs_box .chi_e02_more:is(:hover, :focus-visible){color: var(--colorText-whi);border-color: var(--colorText-whi) !important;}
 .chi_e03{display: flex;justify-content: space-between;align-items: center;gap: 30px;flex-wrap: wrap;margin-top: 50px;padding-top: 40px;border-top: 1px solid rgba(244,239,230,.14) !important;}
 .chi_e03 dl{display: grid;grid-template-columns: auto 1fr;gap: 8px 24px;}
 .chi_e03 :is(dt, dd){font-family: var(--Sansfont);font-size: var(--f15);letter-spacing: .1em;line-height: 1.8;color: rgba(244,239,230,.8);}
@@ -205,7 +208,8 @@
 @media (max-width: 380px) {
 }
 .hs_box .chi_g .ch_btn:not(.fill):not(:hover, :focus-visible) span{color: #765A33;}   /* 課程區底色較深，金字加深維持對比 */
-html.is-xmas-over .chi_e{display: none;}   /* 聖誕節過後首頁收起聖誕區塊，明年改日期後自動出現 */
+html.is-xmas-over .chi_e:not(.chi_n){display: none;}   /* 聖誕節過後首頁收起聖誕區塊，明年改日期後自動出現 */
+html.is-ny-over .chi_n{display: none;}   /* 新年花禮：過了後台設定的收起日（元宵節）首頁自動收起 */
 
 /* 服務項目：hover-preview（來自動畫組合包）
    桌機有滑鼠：一行一個的清單，滑過時作品照片浮在游標旁並跟著移動；手機、平板維持一般圖文卡片 */

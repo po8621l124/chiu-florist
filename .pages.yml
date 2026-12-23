@@ -93,6 +93,10 @@ content:
         label: 首頁顯示聖誕宣傳區
         type: boolean
         description: 檔期結束後可以取消勾選，首頁就不會再出現
+      - name: show_page
+        label: 聖誕內頁上線
+        type: boolean
+        description: 取消勾選時，聖誕頁不會被 Google 收錄、也不會出現在網站地圖；明年檔期再勾選回來
       - name: year
         label: 年份
         type: string
@@ -139,6 +143,76 @@ content:
           - { name: size, label: 尺寸, type: string, description: "例如「約 48 × 30 cm」" }
           - { name: material, label: 材質, type: string }
           - { name: desc, label: 介紹, type: text }
+          - { name: width, type: number, hidden: true }
+          - { name: height, type: number, hidden: true }
+
+  - name: newyear
+    label: 新年花禮
+    type: file
+    path: data/newyear.json
+    format: json
+    operations: false
+    fields:
+      - name: _note
+        type: text
+        hidden: true
+      - name: show_home
+        label: 首頁顯示新年花禮區
+        type: boolean
+        description: 取消勾選，首頁就不會出現（過了「首頁收起日」也會自動收起）
+      - name: year
+        label: 年份
+        type: string
+        required: true
+        description: 例如 2027，會出現在標題「2027 新年花禮預購」
+      - name: lead
+        label: 引言
+        type: text
+        description: 每一行在網頁上會盡量保持在同一行、不從中間斷開
+      - name: early_bird_end
+        label: 早鳥優惠截止日
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+        description: 過了這天，首頁會自動改成「早鳥優惠已截止」
+      - name: discount
+        label: 早鳥優惠內容
+        type: string
+        description: 例如「單件 9.5 折・2 件 9 折」
+      - { name: pickup_start, label: 取件開始日, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - name: pickup_end
+        label: 取件結束日
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+        description: 過了這天，首頁會改成「本季預購已結束」並隱藏售價
+      - name: hide_after
+        label: 首頁收起日
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+        description: 過了這天，首頁的新年花禮區自動收起（例如元宵節）
+      - name: lesson_note
+        label: 花藝課程說明
+        type: string
+      - name: products
+        label: 花禮商品（順序＝網站上的順序）
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
+        fields:
+          - { name: name, label: 中文名稱, type: string, required: true, description: "不用加《》" }
+          - { name: name_en, label: 英文名稱, type: string, required: true }
+          - { name: category, label: 類別, type: string, required: true, description: "例如「過年花禮」" }
+          - { name: image, label: 照片, type: image, required: true, description: "建議 16:9 橫式照片，存檔後系統會自動處理尺寸" }
+          - { name: price, label: 售價（數字）, type: number, required: true, description: "只填數字，例如 3880" }
+          - { name: lesson, label: 課程費用, type: string, description: "例如「NT$ 3,980」，沒有課程就留空" }
+          - { name: size, label: 尺寸, type: string }
+          - { name: material, label: 材質, type: string }
+          - { name: instagram, label: IG 貼文代碼, type: string, description: "貼文網址 instagram.com/p/ 後面那串，例如 DhK2cwTESYb" }
           - { name: width, type: number, hidden: true }
           - { name: height, type: number, hidden: true }
 

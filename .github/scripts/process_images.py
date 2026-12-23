@@ -1,5 +1,5 @@
 """後台存檔後整理照片：轉 webp、限制長邊、產生 480/960 縮圖、回填 width/height。
-處理 data/ 裡所有帶 image 欄位的項目（作品、合作課程紀錄、聖誕花禮）。"""
+處理 data/ 裡所有帶 image 欄位的項目（作品、合作課程紀錄、聖誕花禮、新年花禮）。"""
 import json
 import os
 from PIL import Image, ImageOps
@@ -9,7 +9,7 @@ MAX_SIDE = 2000
 THUMBS = (480, 960)  # 原圖寬超過 1.15 倍才做，和頁面 srcset 的判斷一致
 
 # 檔案 → 放照片項目的清單欄位
-SOURCES = {'data/works.json': 'works', 'data/collab.json': 'items', 'data/festival.json': 'products'}
+SOURCES = {'data/works.json': 'works', 'data/collab.json': 'items', 'data/festival.json': 'products', 'data/newyear.json': 'products'}
 
 
 def process(item, where):
