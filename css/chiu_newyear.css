@@ -22,6 +22,8 @@
 .hs_box.nyx .chx_item_desc p + p{margin-top: 14px;}
 .nyx .chx_item_desc, .nyx .chx_item_info{margin-top: 6px;}
 .nyx .chx_item_info dl{margin: 0 0 30px;}
+.nyx .chx_item_info .ch_btns{flex-direction: column;align-items: stretch;gap: 12px;}   /* 預訂、看 IG 兩顆按鈕同寬 */
+.nyx .chx_item_info .ch_btn{justify-content: center;}
 @media (max-width: 1024px) {
     .nyx .chx_item, .nyx .chx_item:nth-of-type(even){max-width: 760px;}
     .nyx .chx_item_txt{grid-template-columns: 1fr;}
