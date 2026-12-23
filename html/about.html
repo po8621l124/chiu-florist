@@ -277,11 +277,11 @@
     })();
 </script>
 <script>
-    /* 主理人：經歷金線跟著捲動長（桌機橫向、手機直向），經過的年份亮起。減少動態時直接全部顯示 */
+    /* 主理人：經歷金線跟著捲動長（桌機橫向、平板以下直向），經過的年份亮起。減少動態時直接全部顯示 */
     (function () {
         var list = document.querySelector('.cha_g02');
         if (!list) return;
-        var items = [].slice.call(list.children), mq = matchMedia('(max-width: 768px)');
+        var items = [].slice.call(list.children), mq = matchMedia('(max-width: 1024px)');
         list.classList.add('is-step');
         function set(p) {
             list.style.setProperty('--p', p);
