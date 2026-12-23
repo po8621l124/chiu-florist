@@ -180,10 +180,13 @@
 .cha_g02{margin-top: 26px;}
 .cha_g02 > li{position: relative;padding: 0 0 34px 30px;}
 .cha_g02 > li:last-child{padding-bottom: 0;}
-.cha_g02 > li::before{content: '';position: absolute;left: 0;top: 7px;width: 9px;height: 9px;border-radius: 50%;box-sizing: border-box;border: 1px solid var(--color-Sub);background: var(--color-bg);z-index: 1;transition: background-color .5s, scale .5s var(--sf_ease, ease);}
-.cha_g02 > li:not(:last-child)::after{content: '';position: absolute;left: 4px;top: 16px;bottom: -7px;width: 1px;background: var(--color-line);}
-.cha_g02 .on::before, .cha_g02:not(.is-step) > li::before{background: var(--color-Sub);}
-.hs_box .cha_g02 b{display: block;margin-bottom: 4px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f14);line-height: 1.6;letter-spacing: .16em;color: var(--color-Sub-lg);}
+.cha_g02 > li::before{content: '';position: absolute;left: 0;top: 7px;width: 9px;height: 9px;border-radius: 50%;box-sizing: border-box;border: 1px solid var(--color-Sub-lg);background: var(--color-bg);z-index: 1;transition: background-color .5s, scale .5s var(--sf_ease, ease), box-shadow .5s;}
+/* 線段：灰底，亮起時金色從上往下畫到下一個圓點 */
+.cha_g02 > li:not(:last-child)::after{content: '';position: absolute;left: 4px;top: 16px;bottom: -7px;width: 1px;background: linear-gradient(var(--color-Sub), var(--color-Sub)) no-repeat top / 100% 0% var(--color-line);transition: background-size 1.2s var(--sf_ease, ease) .2s;}
+.cha_g02 .on::before, .cha_g02:not(.is-step) > li::before{background: var(--color-Sub);border-color: var(--color-Sub);scale: 1.3;box-shadow: 0 0 0 4px rgba(154, 118, 70, .15);}
+.cha_g02 .on::after, .cha_g02:not(.is-step) > li::after{background-size: 100% 100%;}
+.hs_box .cha_g02 b{display: block;margin-bottom: 4px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f14);line-height: 1.6;letter-spacing: .16em;color: var(--color-Sub-lg);transition: color .5s;}
+.hs_box .cha_g02 .on b{color: var(--color-Main);}
 .hs_box .cha_g02 h4{margin-bottom: 6px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f18);line-height: 1.6;letter-spacing: .06em;}
 .hs_box .cha_g02 p{font-size: var(--f14);line-height: 1.9;color: var(--colorText-sub);}
 @media (max-width: 768px) {
