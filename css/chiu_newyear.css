@@ -31,7 +31,7 @@
 }
 
 /* f 結尾：朱砂紅底，左側淡淡放年花照片（同聖誕頁做法），往右淡出 */
-.nyx .chx_f{background: var(--wine2);margin: clamp(40px, 5vw, 80px) var(--pdx);border-bottom: 0 !important;box-shadow: 0 0 0 1px rgba(226,195,143,.55), 0 0 0 9px var(--color-bg), 0 0 0 10px rgba(226,195,143,.35);}   /* 紅包卡片（同首頁新年區塊） */
+.nyx .chx_f{background: var(--wine2);margin: clamp(40px, 5vw, 80px) clamp(14px, 2.5vw, 40px);padding: clamp(40px, 4.5vw, 72px) clamp(22px, 4vw, 64px);border-bottom: 0 !important;box-shadow: 0 0 0 1px rgba(226,195,143,.55), 0 0 0 9px var(--color-bg), 0 0 0 10px rgba(226,195,143,.35);}   /* 紅包卡片（同首頁新年區塊） */
 .nyx .chx_f::before{background: url(../image/chiu/w_ny_gold.webp) left center / cover no-repeat;opacity: .28;-webkit-mask-image: linear-gradient(90deg, #000 0%, #000 25%, transparent 58%);mask-image: linear-gradient(90deg, #000 0%, #000 25%, transparent 58%);}
 .nyx .chx_f::after{background: var(--ny_pattern) center / 48px 48px repeat;opacity: .07;}
 
