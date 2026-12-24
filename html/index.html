@@ -130,6 +130,20 @@
                     </div>
                 </li>
                 <li data-animate-in="up" data-tilt>
+                    <figure><img src="../image/chiu/w_ny_purple.webp" srcset="../image/chiu/480/w_ny_purple.webp 480w, ../image/chiu/960/w_ny_purple.webp 960w, ../image/chiu/w_ny_purple.webp 1374w" sizes="(max-width: 1024px) 85vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="《紫氣東來・霞光凝韻》過年花禮" width="1374" height="773" loading="lazy"></figure>
+                    <div class="chi_e02_txt">
+                        <b>過年花禮</b>
+                        <h3>《 紫氣東來・霞光凝韻 》<em>Season of Abundance</em></h3>
+                        <dl>
+                            <dt class="ny-season-on">售價</dt><dd class="price ny-season-on">NT$ 5,580</dd>
+                            <dt>課程</dt><dd>NT$ 5,680</dd>
+                            <dt>尺寸</dt><dd>約 60 × 70 × 50 cm</dd>
+                            <dt>材質</dt><dd>晚霞粉釉圓瓷瓶</dd>
+                        </dl>
+                        <a class="chi_e02_more" href="newyear.html#season-of-abundance-2">看完整介紹<span class="ch_sr">：紫氣東來・霞光凝韻</span></a>
+                    </div>
+                </li>
+                <li data-animate-in="up" data-tilt>
                     <figure><img src="../image/chiu/w_ny_hang.webp" srcset="../image/chiu/480/w_ny_hang.webp 480w, ../image/chiu/960/w_ny_hang.webp 960w, ../image/chiu/w_ny_hang.webp 1241w" sizes="(max-width: 1024px) 85vw, 33vw" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="《喜至福來・松柏迎春》過年掛飾" width="1241" height="698" loading="lazy"></figure>
                     <div class="chi_e02_txt">
                         <b>過年掛飾</b>
@@ -140,7 +154,7 @@
                             <dt>尺寸</dt><dd>約 50 × 40 cm</dd>
                             <dt>材質</dt><dd>靛藍與緋紅雙色結飾、真實松與柏枝葉、喜至福來吊牌</dd>
                         </dl>
-                        <a class="chi_e02_more" href="newyear.html#season-of-abundance-2">看完整介紹<span class="ch_sr">：喜至福來・松柏迎春</span></a>
+                        <a class="chi_e02_more" href="newyear.html#season-of-abundance-3">看完整介紹<span class="ch_sr">：喜至福來・松柏迎春</span></a>
                     </div>
                 </li>
             <!--/ny:cards--></ul>
@@ -552,7 +566,7 @@
         }, { passive: true });
     })();
 
-    /* 節慶花禮（新年、聖誕）：手機滑動圓點 */
+    /* 節慶花禮（新年、聖誕）：滑動圓點；新年區桌機另有左右箭頭 */
     [].forEach.call(document.querySelectorAll('.chi_e'), function (sec) {
         var list = sec.querySelector('.chi_e02');
         var wrap = sec.querySelector('.chi_e_dots');
@@ -564,11 +578,21 @@
             b.addEventListener('click', function () { list.scrollTo({ left: li.offsetLeft - list.offsetLeft, behavior: 'smooth' }); });
             wrap.appendChild(b); return b;
         });
+        /* 桌機左右箭頭（只在 CSS 顯示的區塊看得到） */
+        function arrow(dir, label, txt) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'chi_e_arrow'; b.setAttribute('aria-label', label); b.textContent = txt;
+            b.addEventListener('click', function () { list.scrollBy({ left: dir * (items[0].offsetWidth + parseFloat(getComputedStyle(list).columnGap || 0)), behavior: 'smooth' }); });
+            return b;
+        }
+        var prev = arrow(-1, '上一款', '‹'), next = arrow(1, '下一款', '›');
+        wrap.insertBefore(prev, wrap.firstChild); wrap.appendChild(next);
         function update() {
             var best = 0, min = Infinity;
             items.forEach(function (li, i) { var d = Math.abs(li.offsetLeft - list.offsetLeft - list.scrollLeft); if (d < min) { min = d; best = i; } });
             if (list.scrollLeft + list.clientWidth >= list.scrollWidth - 4) best = items.length - 1;
             btns.forEach(function (b, i) { b.classList.toggle('is-active', i === best); });
+            prev.disabled = list.scrollLeft <= 4; next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 4;
         }
         list.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update);
