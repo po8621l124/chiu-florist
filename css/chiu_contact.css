@@ -30,7 +30,7 @@
 .chc_field.full{grid-column: 1 / -1;}
 .hs_box .chc_field > label, .hs_box .chc_field > b{font-family: var(--Seriffont);font-size: var(--f15);letter-spacing: .15em;font-weight: 500;}
 .hs_box .chc_field em{color: var(--color-Main-txt);font-size: inherit;margin-left: 2px;}
-.chc_field :is(input, select, textarea){width: 100%;font-family: var(--Sansfont);font-size: 16px;letter-spacing: .05em;color: var(--colorText);background: transparent;border-bottom: 1px solid rgba(50,47,45,.3) !important;padding: 10px 2px;border-radius: 0;transition: border-color .3s, background-color .3s;-webkit-appearance: none;appearance: none;}
+.chc_field :is(input, select, textarea){width: 100%;font-family: var(--Sansfont);font-size: 16px;letter-spacing: .05em;color: var(--colorText);background: transparent;border-bottom: 1px solid rgba(239,230,218,.45) !important;padding: 10px 2px;border-radius: 0;transition: border-color .3s, background-color .3s;-webkit-appearance: none;appearance: none;}
 .chc_field select{background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B48D55' stroke-width='1.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 4px center / 16px no-repeat;padding-right: 28px;cursor: pointer;}
 .chc_field textarea{min-height: 140px;resize: vertical;line-height: 1.8;}
 .chc_field :is(input, select, textarea):focus{border-color: var(--color-Sub) !important;background-color: rgba(180,141,85,.06);}
@@ -48,7 +48,7 @@
 .chc_types input{position: absolute;opacity: 0;width: 1px;height: 1px;}
 .hs_box .chc_types label span{display: block;text-align: center;white-space: nowrap;padding: 9px 6px;border: 1px solid rgba(239,230,218,.25);border-radius: 40px;font-size: var(--f15);letter-spacing: .12em;transition: background-color .3s, color .3s, border-color .3s;}
 .hs_box .chc_types label:hover span{border-color: var(--color-Sub);}
-.hs_box .chc_types input:checked + span{background: var(--color-dark);border-color: var(--color-dark);color: var(--colorText-whi);}
+.hs_box .chc_types input:checked + span{background: var(--color-Sub);border-color: var(--color-Sub);color: var(--color-dark2);font-weight: 500;}
 .chc_types input:focus-visible + span{outline: 2px solid var(--color-Sub);outline-offset: 2px;}
 .chc_submit{grid-column: 1 / -1;display: flex;align-items: center;justify-content: space-between;gap: 20px;flex-wrap: wrap;margin-top: 10px;}
 .hs_box .chc_submit p{font-size: var(--f14);color: var(--colorText-sub);max-width: 360px;line-height: 1.7;}
