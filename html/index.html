@@ -566,39 +566,47 @@
         }, { passive: true });
     })();
 
-    /* 節慶花禮（新年、聖誕）：滑動圓點；新年區桌機另有左右箭頭 */
+    /* 節慶花禮（新年、聖誕）輪播：‹ 圓點 01 / 04 ›；一個點＝一款，目前那一款加金框 */
     [].forEach.call(document.querySelectorAll('.chi_e'), function (sec) {
         var list = sec.querySelector('.chi_e02');
         var wrap = sec.querySelector('.chi_e_dots');
         if (!list || !wrap) return;
-        var items = [].slice.call(list.children);
-        var btns = items.map(function (li, i) {
-            var b = document.createElement('button');
-            b.type = 'button'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 款');
-            b.addEventListener('click', function () { var x = li.offsetLeft - list.offsetLeft; if (x < list.scrollLeft || x + li.offsetWidth > list.scrollLeft + list.clientWidth + 1) list.scrollTo({ left: x, behavior: 'smooth' }); });
-            wrap.appendChild(b); return b;
-        });
-        /* 桌機左右箭頭（只在 CSS 顯示的區塊看得到） */
-        function arrow(dir, label, txt) {
-            var b = document.createElement('button');
-            b.type = 'button'; b.className = 'chi_e_arrow'; b.setAttribute('aria-label', label); b.textContent = txt;
-            b.addEventListener('click', function () { list.scrollBy({ left: dir * (items[0].offsetWidth + parseFloat(getComputedStyle(list).columnGap || 0)), behavior: 'smooth' }); });
-            return b;
+        var items = [].slice.call(list.children), cur = 0, lock = 0;
+        var total = (items.length < 10 ? '0' : '') + items.length;
+        function pos(i) { return items[i].offsetLeft - list.offsetLeft; }
+        function shown(i) { var x = pos(i), w = items[i].offsetWidth; return x + w * 0.1 >= list.scrollLeft && x + w * 0.9 <= list.scrollLeft + list.clientWidth; }
+        function go(i) {
+            cur = Math.max(0, Math.min(items.length - 1, i));
+            lock = Date.now() + 900;   /* 平滑捲動途中不要重新判斷目前款式 */
+            list.scrollTo({ left: pos(cur), behavior: 'smooth' });
+            paint();
         }
-        var prev = arrow(-1, '上一款', '‹'), next = arrow(1, '下一款', '›');
-        wrap.insertBefore(prev, wrap.firstChild); wrap.appendChild(next);
-        /* 一個點＝一款；畫面上看得到的款式，對應的點就亮起 */
-        function update() {
-            var l = list.scrollLeft, r = l + list.clientWidth;
-            btns.forEach(function (b, i) {
-                var x = items[i].offsetLeft - list.offsetLeft, w = items[i].offsetWidth;
-                b.classList.toggle('is-active', x + w * 0.1 >= l && x + w * 0.9 <= r);
-            });
-            prev.disabled = list.scrollLeft <= 4; next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 4;
+        function btn(cls, label, fn) {
+            var b = document.createElement('button');
+            b.type = 'button'; if (cls) b.className = cls; b.setAttribute('aria-label', label);
+            b.addEventListener('click', fn); return b;
         }
-        list.addEventListener('scroll', update, { passive: true });
-        window.addEventListener('resize', update);
-        update();
+        var prev = btn('chi_e_arrow prev', '上一款', function () { go(cur - 1); });
+        wrap.appendChild(prev);
+        var dots = items.map(function (li, i) { return wrap.appendChild(btn('', '第 ' + (i + 1) + ' 款', function () { go(i); })); });
+        var count = document.createElement('span'); count.className = 'chi_e_count'; count.setAttribute('aria-live', 'polite');
+        wrap.appendChild(count);
+        var next = wrap.appendChild(btn('chi_e_arrow next', '下一款', function () { go(cur + 1); }));
+        function paint() {
+            dots.forEach(function (b, i) { b.classList.toggle('is-active', i === cur); });
+            items.forEach(function (li, i) { li.classList.toggle('is-current', i === cur); });
+            count.innerHTML = '<b>' + (cur < 9 ? '0' : '') + (cur + 1) + '</b> / ' + total;
+            prev.disabled = cur === 0; next.disabled = cur === items.length - 1;
+        }
+        /* 手指滑動或觸控板捲動：目前款式被捲出畫面，就換成畫面上最靠近的那一款 */
+        list.addEventListener('scroll', function () {
+            if (Date.now() < lock || shown(cur)) return;
+            var vis = items.map(function (li, i) { return i; }).filter(shown);
+            if (!vis.length) return;
+            cur = pos(cur) < list.scrollLeft ? vis[0] : vis[vis.length - 1];
+            paint();
+        }, { passive: true });
+        paint();
     });
 
 </script>

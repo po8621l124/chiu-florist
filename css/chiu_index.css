@@ -137,14 +137,20 @@
 .chi_e_dots{display: none;justify-content: center;gap: 10px;margin-top: 26px;}
 .chi_e_dots button{width: 8px;height: 8px;border-radius: 8px;background: rgba(244,239,230,.3);cursor: pointer;transition: width .4s var(--ease), background-color .4s;}
 .chi_e_dots button.is-active{width: 28px;background: var(--color-Sub);}
-.chi_e_dots .chi_e_arrow{display: none;}
-@media (min-width: 1025px) {   /* 新年花禮：桌機也改輪播，一次 3 款，左右箭頭＋圓點 */
+/* 輪播控制列：‹ 圓點 01 / 04 › ，所有寬度都顯示 */
+.chi_e_dots{align-items: center;}
+.chi_e_dots .chi_e_arrow{position: relative;flex: 0 0 auto;width: 44px;height: 44px;border-radius: 50%;margin: 0 10px;background: rgba(226,195,143,.12);border: 1px solid #E2C38F !important;color: #E2C38F;transition: background-color .3s, color .3s, opacity .3s;}
+.chi_e_dots .chi_e_arrow::before{content: '';position: absolute;top: 50%;left: 50%;width: 9px;height: 9px;border-left: 1.5px solid currentColor;border-bottom: 1.5px solid currentColor;transform: translate(-30%, -50%) rotate(45deg);}
+.chi_e_dots .chi_e_arrow.next::before{transform: translate(-70%, -50%) rotate(-135deg);}
+.chi_e_dots .chi_e_arrow:is(:hover, :focus-visible):not(:disabled){background: #E2C38F;color: #520E0A;}
+.chi_e_dots .chi_e_arrow:disabled{opacity: .3;cursor: default;}
+.chi_e_count{margin-left: 8px;font-family: var(--Corfont);font-size: var(--f18);letter-spacing: .12em;color: rgba(244,239,230,.8);white-space: nowrap;font-variant-numeric: tabular-nums;}
+.chi_e_count b{color: #E2C38F;font-weight: 500;}
+.chi_e .chi_e02 > li.is-current{border-color: rgba(226,195,143,.95) !important;}   /* 目前那一款 */
+@media (min-width: 1025px) {   /* 新年花禮：桌機也改輪播，一次 3 款 */
     .hs_box .chi_n .chi_e02{display: flex;gap: 30px;overflow-x: auto;scroll-snap-type: x mandatory;scrollbar-width: none;}
     .chi_n .chi_e02 > li{flex: 0 0 calc((100% - 60px) / 3);scroll-snap-align: start;}
-    .chi_n .chi_e_dots{display: flex;align-items: center;margin-top: 32px;}
-    .chi_n .chi_e_dots .chi_e_arrow{display: inline-flex;align-items: center;justify-content: center;width: 44px;height: 44px;border-radius: 50%;margin: 0 14px;background: transparent;border: 1px solid rgba(226,195,143,.55) !important;color: #E2C38F;font-size: 18px;line-height: 1;transition: background-color .3s, color .3s, opacity .3s;}
-    .chi_n .chi_e_dots .chi_e_arrow:is(:hover, :focus-visible):not(:disabled){background: #E2C38F;color: #520E0A;}
-    .chi_n .chi_e_dots .chi_e_arrow:disabled{opacity: .3;cursor: default;}
+    .chi_n .chi_e_dots{display: flex;margin-top: 32px;}
 }
 /* 新年花禮：朱砂紅底＋金（比聖誕的酒紅更暖、更亮）＋淡金古錢紋；其餘沿用聖誕區塊的深色版型 */
 .chi_n{background: radial-gradient(circle at 80% 15%, #A3281C 0%, #7A1A12 45%, #520E0A 100%);margin: clamp(40px, 5vw, 80px) clamp(14px, 2.5vw, 40px);padding: clamp(40px, 4.5vw, 72px) clamp(22px, 4vw, 64px);box-shadow: 0 0 0 1px rgba(226,195,143,.55), 0 0 0 9px var(--color-bg), 0 0 0 10px rgba(226,195,143,.35);}   /* 紅包卡片：不滿版，外圈一細一粗兩道金框，像放在深色木桌上的紅包 */
