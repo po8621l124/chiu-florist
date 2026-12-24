@@ -146,7 +146,8 @@
 .chi_e_dots .chi_e_arrow:disabled{opacity: .3;cursor: default;}
 .chi_e_count{margin-left: 8px;font-family: var(--Corfont);font-size: var(--f18);letter-spacing: .12em;color: rgba(244,239,230,.8);white-space: nowrap;font-variant-numeric: tabular-nums;}
 .chi_e_count b{color: #E2C38F;font-weight: 500;}
-.chi_e .chi_e02 > li.is-current{border-color: rgba(226,195,143,.95) !important;}   /* 目前那一款 */
+.hs_box .chi_e .chi_e02.is-loop{overflow: visible;scroll-snap-type: none;}   /* 循環模式：由程式移動，外層裁切 */
+.chi_e01:has(> .chi_e02.is-loop){overflow: hidden;}
 @media (min-width: 1025px) {   /* 新年花禮：桌機也改輪播，一次 3 款 */
     .hs_box .chi_n .chi_e02{display: flex;gap: 30px;overflow-x: auto;scroll-snap-type: x mandatory;scrollbar-width: none;}
     .chi_n .chi_e02 > li{flex: 0 0 calc((100% - 60px) / 3);scroll-snap-align: start;}
