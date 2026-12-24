@@ -76,7 +76,7 @@
 .chi_d02_txt > span::before{content: '';position: absolute;left: 0;bottom: 0;z-index: 1;width: 0;height: 1px;background: var(--color-Sub);transition: width .5s var(--ease);}
 .chi_d02_txt > span svg{width: 14px;height: 14px;color: var(--color-Sub);transition: transform .5s var(--ease);}
 .chi_d02 a:is(:hover, :focus-visible) figure img{transform: scale(1.04);}
-.hs_box .chi_d02 a:is(:hover, :focus-visible) h3{color: var(--color-Main);}
+.hs_box .chi_d02 a:is(:hover, :focus-visible) h3{color: var(--color-Main-txt);}
 .chi_d02 a:is(:hover, :focus-visible) .chi_d02_txt > span::before{width: 100%;}
 .chi_d02 a:is(:hover, :focus-visible) .chi_d02_txt > span svg{transform: translateX(5px);}
 
@@ -213,7 +213,6 @@
 }
 @media (max-width: 380px) {
 }
-.hs_box .chi_g .ch_btn:not(.fill):not(:hover, :focus-visible) span{color: #765A33;}   /* 課程區底色較深，金字加深維持對比 */
 html.is-xmas-over .chi_e:not(.chi_n){display: none;}   /* 聖誕節過後首頁收起聖誕區塊，明年改日期後自動出現 */
 html.is-ny-over :is(.chi_n, .chi_a_ny){display: none;}
 html:not(.is-ny-over) .chi_a_consult{display: none;}   /* 新年預購期間主視覺只留一顆按鈕（右上角已有預約諮詢），元宵後恢復 */
@@ -279,7 +278,7 @@ html:not(.is-ny-over) .chi_a_consult{display: none;}   /* 新年預購期間主�
 .hs_box .chi_gcl_txt b{display: block;font-family: var(--Corfont);font-style: italic;font-weight: 400;font-size: var(--f16);letter-spacing: .06em;color: var(--color-Sub-txt);}
 .hs_box .chi_gcl_txt h3{margin: 4px 0 6px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f22);letter-spacing: .15em;line-height: 1.5;transition: color .4s;}
 .hs_box .chi_gcl_txt p{font-size: var(--f15);line-height: 1.8;color: var(--colorText-sub);}
-.hs_box .chi_gcl a:is(:hover, :focus-visible) h3{color: var(--color-Main);}
+.hs_box .chi_gcl a:is(:hover, :focus-visible) h3{color: var(--color-Main-txt);}
 .chi_g01_btns{justify-content: center;margin-top: clamp(40px, 4vw, 56px);}
 @media (max-width: 768px) {
     .chi_gcl{grid-template-columns: 1fr;gap: 32px;max-width: 560px;margin: 0 auto;}

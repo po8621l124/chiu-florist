@@ -38,7 +38,7 @@
 .chwd_nav a:hover img{transform: scale(1.08);}
 .hs_box .chwd_nav small{display: block;font-family: var(--Corfont);font-style: italic;font-size: var(--f18);color: var(--color-Sub-txt);}
 .hs_box .chwd_nav span{display: block;font-family: var(--Seriffont);font-size: var(--f16);letter-spacing: .1em;line-height: 1.7;margin-top: 4px;transition: color .3s;}
-.hs_box .chwd_nav a:hover span{color: var(--color-Main);}
+.hs_box .chwd_nav a:hover span{color: var(--color-Main-txt);}
 .chwd_b01 > .ch_title{margin-bottom: clamp(36px, 4vw, 54px);}
 .chwd_rel{display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: clamp(20px, 3vw, 40px);}
 .chwd_rel figure img{aspect-ratio: 1 / 1;object-fit: cover;}

@@ -45,7 +45,7 @@
 .hs_box .chx_b01 em{display: block;font-family: var(--Corfont);font-style: italic;font-size: var(--f18);color: var(--color-Sub-txt);letter-spacing: .04em;}
 .hs_box .chx_b01 h2{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f20);letter-spacing: .15em;margin: 6px 0 10px;}
 .hs_box .chx_b01 p{font-size: var(--f15);color: var(--colorText-sub);line-height: 1.9;}
-.hs_box .chx_b01 p b{font-weight: 500;color: var(--color-Main);}
+.hs_box .chx_b01 p b{font-weight: 500;color: var(--color-Main-txt);}
 
 /* c 三款花禮 */
 .chx_c{padding: calc(var(--pdy) * 1.1) var(--pdx) var(--pdy);}
@@ -68,7 +68,7 @@
 .chx_item_txt dl{display: grid;grid-template-columns: auto 1fr;gap: 10px 22px;margin: 28px 0 30px;padding: 22px 0;border-top: 1px solid var(--color-line) !important;border-bottom: 1px solid var(--color-line) !important;}
 .chx_item_txt :is(dt, dd){font-family: var(--Sansfont);font-size: var(--f15);letter-spacing: .1em;line-height: 1.8;}
 .chx_item_txt dt{color: var(--color-Sub-txt);}
-.hs_box .chx_item_txt dd.price{font-family: var(--Corfont);font-size: var(--f26);font-weight: 500;line-height: 1.2;color: var(--color-Main);}
+.hs_box .chx_item_txt dd.price{font-family: var(--Corfont);font-size: var(--f26);font-weight: 500;line-height: 1.2;color: var(--color-Main-txt);}
 
 /* d 訂購流程 */
 .chx_d{padding: var(--pdy) var(--pdx);background: var(--color-bg2);}

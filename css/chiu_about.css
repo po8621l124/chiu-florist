@@ -6,7 +6,7 @@
 .cha_b{padding: calc(var(--pdy) * 1.3) var(--pdx);}
 .cha_b00{max-width: 1100px;margin: 0 auto clamp(70px, 9vw, 140px);text-align: center;}
 .hs_box .cha_b00_q{margin-top: clamp(36px, 4vw, 60px);font-family: var(--Seriffont);font-weight: 500;font-size: clamp(1.6rem, 3.4vw, 3.3rem);line-height: 1.75;letter-spacing: .14em;}
-.hs_box .cha_b00_q em{font: inherit;color: var(--color-Main);}
+.hs_box .cha_b00_q em{font: inherit;color: var(--color-Main-txt);}
 .cha_b00_q .ch_s{display: inline-block;}
 .hs_box .cha_b00_q :is(.ch_s, .c){font: inherit;letter-spacing: inherit;color: inherit;}   /* 蓋過全站 span 字級 */
 .cha_b00_q.is-split .c{opacity: .16;transition: opacity .5s ease;}
@@ -50,7 +50,7 @@
 .cha_f02 li{text-align: center;padding: 34px 16px;}
 .cha_f02 li + li{border-left: 1px solid var(--color-line) !important;}
 .hs_box .cha_f02 li span{display: block;font-family: var(--Seriffont);font-size: var(--f24);letter-spacing: .14em;transition: color .4s;}
-.hs_box .cha_f02 li:hover span{color: var(--color-Main);}
+.hs_box .cha_f02 li:hover span{color: var(--color-Main-txt);}
 .hs_box .cha_f02 li i{display: block;margin-top: 8px;font-family: var(--Corfont);font-style: italic;font-size: var(--f16);color: var(--colorText-sub);letter-spacing: .04em;}
 
 /* e 服務流程 */
@@ -81,7 +81,7 @@
 .cha_h_list li::before{content: '⋄';position: absolute;left: 0;top: 0;color: var(--color-Sub);}
 .cha_h_links{display: flex;flex-wrap: wrap;gap: 6px 22px;margin-bottom: 10px;}
 .hs_box .cha_h_links a{display: inline-block;padding: 6px 0;font-family: var(--Seriffont);font-size: var(--f15);letter-spacing: .12em;color: var(--color-Sub-txt);text-decoration: underline;text-underline-offset: 5px;}
-.hs_box .cha_h_links a:hover{color: var(--color-Main);}
+.hs_box .cha_h_links a:hover{color: var(--color-Main-txt);}
 .cha_h_card .ch_btn, .cha_h_card .ch_btns{margin-top: auto;}
 .hs_box .cha_h_card .ch_btn:not(.fill) span{color: var(--color-Sub-txt);}   /* 淺色卡片上用深一點的金，夠清楚 */
 .hs_box .cha_h_card .ch_btn:not(.fill):is(:hover, :focus-visible) span{color: #fff;}
@@ -156,7 +156,7 @@
 .cha_g01_txt .ch_title{margin-bottom: 28px;}
 .hs_box .cha_g01_txt h2{font-size: clamp(2.4rem, 4vw, 3.6rem);letter-spacing: .04em;}
 .hs_box .cha_g01_txt h2 small{display: block;margin-top: 10px;font-family: var(--Seriffont);font-size: var(--f16);letter-spacing: .12em;color: var(--colorText-sub);font-weight: 400;}
-.hs_box .cha_g01_q{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f30);line-height: 1.6;letter-spacing: .1em;color: var(--color-Main);margin-bottom: 22px;}
+.hs_box .cha_g01_q{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f30);line-height: 1.6;letter-spacing: .1em;color: var(--color-Main-txt);margin-bottom: 22px;}
 .hs_box .cha_g01_q::before{content: '“';display: block;font-family: var(--Corfont);font-size: 90px;line-height: .6;height: 36px;color: var(--color-Sub);}
 .hs_box .cha_g01_q .ch_s{display: inline-block;}
 .hs_box .cha_g01_lead{font-size: var(--f16);line-height: 2;}
@@ -169,7 +169,7 @@
 .cha_g04 li{display: flex;flex-direction: column;gap: 2px;padding: 0 22px;}
 .cha_g04 li:first-child{padding-left: 0;}
 .cha_g04 li + li{border-left: 1px solid var(--color-line) !important;}
-.hs_box .cha_g04 b{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f18);line-height: 1.5;letter-spacing: .06em;color: var(--color-Main);white-space: nowrap;}
+.hs_box .cha_g04 b{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f18);line-height: 1.5;letter-spacing: .06em;color: var(--color-Main-txt);white-space: nowrap;}
 .hs_box .cha_g04 b i{color: var(--color-Sub);font-style: normal;}
 .hs_box .cha_g04 span{font-size: var(--f14);letter-spacing: .1em;color: var(--color-Sub-txt);white-space: nowrap;}
 /* 職人歷程：接在右欄理念下方，照片在左側一路 sticky */
@@ -186,7 +186,7 @@
 .cha_g02 .on::before, .cha_g02:not(.is-step) > li::before{background: var(--color-Sub);border-color: var(--color-Sub);scale: 1.3;box-shadow: 0 0 0 4px rgba(154, 118, 70, .15);}
 .cha_g02 .on::after, .cha_g02:not(.is-step) > li::after{background-size: 100% 100%;}
 .hs_box .cha_g02 b{display: block;margin-bottom: 4px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f14);line-height: 1.6;letter-spacing: .16em;color: var(--color-Sub-lg);transition: color .5s;}
-.hs_box .cha_g02 .on b{color: var(--color-Main);}
+.hs_box .cha_g02 .on b{color: var(--color-Main-txt);}
 .hs_box .cha_g02 h4{margin-bottom: 6px;font-family: var(--Seriffont);font-weight: 500;font-size: var(--f18);line-height: 1.6;letter-spacing: .06em;}
 .hs_box .cha_g02 p{font-size: var(--f14);line-height: 1.9;color: var(--colorText-sub);}
 @media (max-width: 768px) {
