@@ -575,7 +575,7 @@
         var btns = items.map(function (li, i) {
             var b = document.createElement('button');
             b.type = 'button'; b.setAttribute('aria-label', '第 ' + (i + 1) + ' 款');
-            b.addEventListener('click', function () { list.scrollTo({ left: li.offsetLeft - list.offsetLeft, behavior: 'smooth' }); });
+            b.addEventListener('click', function () { var x = li.offsetLeft - list.offsetLeft; if (x < list.scrollLeft || x + li.offsetWidth > list.scrollLeft + list.clientWidth + 1) list.scrollTo({ left: x, behavior: 'smooth' }); });
             wrap.appendChild(b); return b;
         });
         /* 桌機左右箭頭（只在 CSS 顯示的區塊看得到） */
@@ -587,11 +587,13 @@
         }
         var prev = arrow(-1, '上一款', '‹'), next = arrow(1, '下一款', '›');
         wrap.insertBefore(prev, wrap.firstChild); wrap.appendChild(next);
+        /* 一個點＝一款；畫面上看得到的款式，對應的點就亮起 */
         function update() {
-            var best = 0, min = Infinity;
-            items.forEach(function (li, i) { var d = Math.abs(li.offsetLeft - list.offsetLeft - list.scrollLeft); if (d < min) { min = d; best = i; } });
-            if (list.scrollLeft + list.clientWidth >= list.scrollWidth - 4) best = items.length - 1;
-            btns.forEach(function (b, i) { b.classList.toggle('is-active', i === best); });
+            var l = list.scrollLeft, r = l + list.clientWidth;
+            btns.forEach(function (b, i) {
+                var x = items[i].offsetLeft - list.offsetLeft, w = items[i].offsetWidth;
+                b.classList.toggle('is-active', x + w * 0.1 >= l && x + w * 0.9 <= r);
+            });
             prev.disabled = list.scrollLeft <= 4; next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 4;
         }
         list.addEventListener('scroll', update, { passive: true });

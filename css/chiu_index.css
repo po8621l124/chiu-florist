@@ -167,9 +167,9 @@
     .hs_box .chi_d02_txt h3{font-size: var(--f20);letter-spacing: .1em;}
     .hs_box .chi_d02_txt p{font-size: var(--f14);}
     /* 聖誕：改橫向滑動，不再 2+1 落單 */
-    .hs_box .chi_e02{display: flex;max-width: none;gap: 20px;overflow-x: auto;scroll-snap-type: x mandatory;scrollbar-width: none;margin-right: calc(var(--pdx) * -1);padding-right: var(--pdx);}
+    .hs_box .chi_e02{display: flex;max-width: none;gap: 20px;overflow-x: auto;scroll-snap-type: x mandatory;scrollbar-width: none;}
     .chi_e02::-webkit-scrollbar{display: none;}
-    .chi_e02 > li{flex: 0 0 min(46%, 420px);scroll-snap-align: start;}
+    .chi_e02 > li{flex: 0 0 calc((100% - 20px) / 2);scroll-snap-align: start;}
     .chi_e_dots{display: flex;}
     .chi_b01_badge{display: none;}
 }
@@ -197,7 +197,7 @@
     .chi_d02 > li:nth-child(n){transition-delay: 0s !important;}
     .chi_d02_txt{padding-top: 16px;}
     .chi_e01_head{margin-bottom: 40px;}
-    .chi_e02 > li{flex-basis: min(80%, 380px);}
+    .chi_e02 > li{flex-basis: 100%;}   /* 手機一次一款、佔滿寬度 */
     .chi_e03{flex-direction: column;align-items: stretch;margin-top: 36px;padding-top: 30px;}
     .chi_e03 dl{grid-template-columns: 1fr;gap: 0;}
     .chi_e03 dd + dt{margin-top: 12px;}
