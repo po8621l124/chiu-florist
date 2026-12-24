@@ -16,7 +16,7 @@
 .hs_box .chc_info p a::before{content: '';position: absolute;inset: -12px -6px;}   /* 放大點擊範圍到 44px 以上，外觀不變 */
 .hs_box .chc_info p a:hover{color: var(--color-Main-txt);}
 
-.chc_b01_r{flex: 0 1 780px;background: var(--color-bg2);padding: clamp(30px, 4vw, 60px);box-shadow: 0 30px 60px -30px rgba(0,0,0,.5);}
+.chc_b01_r{flex: 0 1 780px;background: #F3ECE2;padding: clamp(30px, 4vw, 60px);box-shadow: 0 30px 60px -30px rgba(58,42,33,.3);}
 .hs_box .chc_form_head h3{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f26);letter-spacing: .15em;}
 /* 「不會寄出」提示 */
 .chc_notice{display: flex;align-items: flex-start;gap: 10px;margin-top: 16px;padding: 12px 16px;background: rgba(180,141,85,.1);border-left: 2px solid var(--color-Sub) !important;}
@@ -34,7 +34,7 @@
 .chc_field select{background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B48D55' stroke-width='1.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 4px center / 16px no-repeat;padding-right: 28px;cursor: pointer;}
 .chc_field textarea{min-height: 140px;resize: vertical;line-height: 1.8;}
 .chc_field :is(input, select, textarea):focus{border-color: var(--color-Sub) !important;background-color: rgba(180,141,85,.06);}
-.chc_field :is(input, select, textarea)::placeholder{color: rgba(239,230,218,.6);}   /* 比填入的字淡，深底上對比約 5:1 */
+.chc_field :is(input, select, textarea)::placeholder{color: rgba(50,47,45,.68);}   /* 對比約 4.5:1，仍比填入的字淡 */
 .chc_field [aria-invalid="true"]{border-color: #A3343B !important;}
 .hs_box .chc_err{font-size: var(--f14);color: #A3343B;min-height: 1em;line-height: 1.4;}
 .hs_box .chc_hint{font-size: var(--f14);color: var(--colorText-sub);text-align: right;line-height: 1.4;}
@@ -46,7 +46,7 @@
 .chc_types legend b{font-family: var(--Seriffont);}
 .chc_types label{position: relative;cursor: pointer;}
 .chc_types input{position: absolute;opacity: 0;width: 1px;height: 1px;}
-.hs_box .chc_types label span{display: block;text-align: center;white-space: nowrap;padding: 9px 6px;border: 1px solid rgba(239,230,218,.25);border-radius: 40px;font-size: var(--f15);letter-spacing: .12em;transition: background-color .3s, color .3s, border-color .3s;}
+.hs_box .chc_types label span{display: block;text-align: center;white-space: nowrap;padding: 9px 6px;border: 1px solid rgba(50,47,45,.25);border-radius: 40px;font-size: var(--f15);letter-spacing: .12em;transition: background-color .3s, color .3s, border-color .3s;}
 .hs_box .chc_types label:hover span{border-color: var(--color-Sub);}
 .hs_box .chc_types input:checked + span{background: var(--color-dark);border-color: var(--color-dark);color: var(--colorText-whi);}
 .chc_types input:focus-visible + span{outline: 2px solid var(--color-Sub);outline-offset: 2px;}

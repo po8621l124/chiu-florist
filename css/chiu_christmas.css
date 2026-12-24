@@ -76,7 +76,7 @@
 .chx_d01 > .ch_title{margin-bottom: 56px;}
 .chx_d02{display: grid;grid-template-columns: repeat(4, 1fr);gap: 30px;counter-reset: st;}
 .chx_d02 li{position: relative;padding-top: 30px;border-top: 1px solid var(--color-Sub) !important;}
-.hs_box .chx_d02 li > span{display: block;font-family: var(--Corfont);font-style: italic;font-size: var(--f45);line-height: 1;color: var(--color-Sub);}
+.hs_box .chx_d02 li > span{display: block;font-family: var(--Corfont);font-style: italic;font-size: var(--f45);line-height: 1;color: var(--color-Sub-lg);}
 .hs_box .chx_d02 h3{font-family: var(--Seriffont);font-weight: 500;font-size: var(--f20);letter-spacing: .15em;margin: 16px 0 8px;}
 .hs_box .chx_d02 p{font-size: var(--f15);color: var(--colorText-sub);}
 
