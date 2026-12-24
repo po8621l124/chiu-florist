@@ -2,7 +2,7 @@
 .nyx{--wine: #7A1A12;--wine2: #520E0A;--cinnabar: #A3281C;--ny_pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23E2C38F' stroke-width='.8'%3E%3Ccircle cx='0' cy='0' r='24'/%3E%3Ccircle cx='48' cy='0' r='24'/%3E%3Ccircle cx='0' cy='48' r='24'/%3E%3Ccircle cx='48' cy='48' r='24'/%3E%3Ccircle cx='24' cy='24' r='24'/%3E%3C/g%3E%3C/svg%3E");}
 
 /* a 主視覺：朱砂紅漸層＋古錢紋 */
-.nyx .chx_a{background: radial-gradient(circle at 80% 30%, var(--cinnabar) 0%, var(--wine) 45%, var(--wine2) 100%);}
+.nyx .chx_a{background: radial-gradient(ellipse at 80% 30%, rgba(163,40,28,.6) 0%, rgba(163,40,28,0) 60%), linear-gradient(180deg, #5C1A13 0%, #4E1712 calc(100% - 140px), #2E231D 100%);}   /* 酒紅咖啡，底部淡入咖啡底 */
 .nyx .chx_a::before{background: var(--ny_pattern) center / 48px 48px repeat;opacity: .09;}
 
 /* 標題旁的「預購」小字 */
@@ -30,7 +30,7 @@
 }
 
 /* f 結尾：朱砂紅底，左側淡淡放年花照片（同聖誕頁做法），往右淡出 */
-.nyx .chx_f{background: var(--wine2);}
+.nyx .chx_f{background: linear-gradient(180deg, #2E231D 0, #4E1712 120px, #4E1712 calc(100% - 100px), #1E1713 100%);}   /* 上接咖啡底、下接頁尾 */
 .nyx .chx_f::before{background: url(../image/chiu/w_ny_gold.webp) left center / cover no-repeat;opacity: .28;-webkit-mask-image: linear-gradient(90deg, #000 0%, #000 25%, transparent 58%);mask-image: linear-gradient(90deg, #000 0%, #000 25%, transparent 58%);}
 .nyx .chx_f::after{background: var(--ny_pattern) center / 48px 48px repeat;opacity: .07;}
 

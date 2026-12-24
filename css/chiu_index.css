@@ -138,9 +138,9 @@
 .chi_e_dots button{width: 8px;height: 8px;border-radius: 8px;background: rgba(244,239,230,.3);cursor: pointer;transition: width .4s var(--ease), background-color .4s;}
 .chi_e_dots button.is-active{width: 28px;background: var(--color-Sub);}
 /* 新年花禮：朱砂紅底＋金（比聖誕的酒紅更暖、更亮）＋淡金古錢紋；其餘沿用聖誕區塊的深色版型 */
-.chi_n{background: radial-gradient(circle at 80% 15%, #A3281C 0%, #7A1A12 45%, #520E0A 100%);}
+.chi_n{background: radial-gradient(ellipse at 78% 18%, rgba(163,40,28,.55) 0%, rgba(163,40,28,0) 60%), linear-gradient(180deg, #2E231D 0, #4E1712 140px, #5C1A13 50%, #4E1712 calc(100% - 140px), #2E231D 100%);}   /* 酒紅咖啡：上下淡入咖啡底，右上留朱紅光暈 */
 .chi_n::before{background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23E2C38F' stroke-width='.8'%3E%3Ccircle cx='0' cy='0' r='24'/%3E%3Ccircle cx='48' cy='0' r='24'/%3E%3Ccircle cx='0' cy='48' r='24'/%3E%3Ccircle cx='48' cy='48' r='24'/%3E%3Ccircle cx='24' cy='24' r='24'/%3E%3C/g%3E%3C/svg%3E") center / 48px 48px repeat;opacity: .09;}
-.chi_n .chi_e02 > li{background: rgba(40,6,4,.32);border-color: rgba(226,195,143,.35) !important;}
+.chi_n .chi_e02 > li{background: rgba(30,10,6,.35);border-color: rgba(226,195,143,.35) !important;}
 .hs_box .chi_n .chi_e_badge b, .hs_box .chi_n .chi_e02_txt b{color: #E2C38F;}
 .chi_n .chi_e_badge{border-color: rgba(226,195,143,.75) !important;}
 
