@@ -204,7 +204,6 @@
     .chi_d02 > li:nth-child(n){transition-delay: 0s !important;}
     .chi_d02_txt{padding-top: 16px;}
     .chi_e01_head{margin-bottom: 40px;}
-    .chi_e02 > li{flex-basis: 100%;}   /* 手機一次一款、佔滿寬度 */
     .chi_e03{flex-direction: column;align-items: stretch;margin-top: 36px;padding-top: 30px;}
     .chi_e03 dl{grid-template-columns: 1fr;gap: 0;}
     .chi_e03 dd + dt{margin-top: 12px;}
@@ -213,6 +212,9 @@
     .hs_box .chi_a_script{font-size: var(--f30);}
     .hs_box .chi_a01 > p{font-size: var(--f16);letter-spacing: .12em;}
     .chi_a_tags{margin: 18px 0 30px;}
+}
+@media (max-width: 640px) {
+    .chi_e02 > li{flex-basis: 100%;}   /* 手機一次一款、佔滿寬度（641 以上一次兩款） */
 }
 @media (max-width: 480px) {
     /* 服務卡：小螢幕只留編號、英文、標題，點卡片進頁面 */
